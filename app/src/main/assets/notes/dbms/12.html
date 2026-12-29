@@ -1,0 +1,352 @@
+<div class="chap-head"><div class="chap-num">12</div><div><div class="chap-kicker">Chapter 12</div><h1>Object, client/server and distributed databases</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> <strong>Object</strong>
+databases store data with their methods, <strong>client/server</strong>
+systems divide the work, and <strong>distributed</strong> databases
+divide the data.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 10 questions, most of them in ACP
+2011: encapsulation, three tiers, replication, commit protocol and
+modular growth. ACP 2024 asked about persistent objects. Server
+processes and client interfaces are in the ACP syllabus only.</p>
+<h2 id="object-oriented-databases">Object-oriented databases</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Object</strong></td>
+<td>Data <strong>and methods</strong> together</td>
+</tr>
+<tr>
+<td><strong>Class</strong></td>
+<td>Description common to similar objects</td>
+</tr>
+<tr>
+<td><strong>Encapsulation</strong></td>
+<td><strong>Hiding the inner details</strong> of an object (ACP
+2011)</td>
+</tr>
+<tr>
+<td><strong>Inheritance</strong></td>
+<td>A class takes over from another class</td>
+</tr>
+<tr>
+<td><strong>Polymorphism</strong></td>
+<td>The same method name works differently in different classes</td>
+</tr>
+<tr>
+<td><strong>Persistence</strong></td>
+<td>The object <strong>stays after the program ends</strong>; it is on
+disk, not in volatile memory (ACP 2024)</td>
+</tr>
+<tr>
+<td><strong>OID</strong></td>
+<td>Identity given by the system; does not depend on the values</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>OODB against RDB:</strong> the object database also defines
+the <strong>methods</strong> in the structure, the relational one does
+not (ACP 2014). Both allow relationships and indexes.</li>
+<li>Best for <strong>complex data</strong>: design drawings, maps,
+multimedia, web content (ACP 2011). They have not replaced relational
+systems.</li>
+<li><strong>ODMG</strong> standard: <strong>ODL</strong> defines
+classes, <strong>OQL</strong> asks queries.</li>
+<li>A <strong>class-scope</strong> operation works on the whole class,
+such as "count all students". Query and update operations work on one
+object, and a <strong>constructor</strong> makes a new one. (ACP 2011
+asked which applies to a class; the question was later deleted.)</li>
+</ul>
+<h3 id="between-the-two-worlds">Between the two worlds</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Idea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Object-relational</strong> (ORDBMS)</td>
+<td>A relational DBMS with own types, inheritance, arrays:
+<code>CREATE TYPE</code></td>
+</tr>
+<tr>
+<td><strong>ORM</strong>, such as Hibernate</td>
+<td>A tool that converts objects to rows and back</td>
+</tr>
+<tr>
+<td><strong>Impedance mismatch</strong></td>
+<td>Objects and tables have different structures</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>BLOB</strong>: large binary data. <strong>CLOB</strong>: long
+text.</p>
+<h2 id="clientserver">Client/server</h2>
+<figure><img src="diagrams/tiers.svg" alt="Two tiers and three tiers"><figcaption>Two tiers and three tiers</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Two tiers</th>
+<th>Three tiers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layers</td>
+<td>Client, database server</td>
+<td><strong>One client layer, two server layers</strong> (ACP 2011)</td>
+</tr>
+<tr>
+<td>Business logic</td>
+<td>mostly in the client (<strong>fat</strong> client)</td>
+<td>in the <strong>application server</strong> (<strong>thin</strong>
+client)</td>
+</tr>
+<tr>
+<td>A new version</td>
+<td>on every client</td>
+<td>on the server only</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>client reaches the database</td>
+<td>client never touches the database</td>
+</tr>
+</tbody>
+</table></div>
+<p>A database server sends only the <strong>result</strong>. A file
+server sends the whole file, so the network has more to carry.</p>
+<h3 id="middleware">Middleware</h3>
+<p>Software between client and server that hides their differences.</p>
+<ul>
+<li><strong>ODBC, JDBC:</strong> one interface for many DBMSs, with a
+<strong>driver</strong> for each.</li>
+<li><strong>RPC:</strong> calls a procedure on another machine as if it
+were local.</li>
+<li><strong>TP monitor:</strong> shares a few server processes among
+many clients.</li>
+<li><strong>Message queue:</strong> delivers messages even if the
+receiver is busy.</li>
+</ul>
+<h3 id="the-server-and-its-operating-system">The server and its
+operating system</h3>
+<p>The server needs a <strong>multi-user, multi-process</strong>
+operating system with memory protection.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Good</th>
+<th>Bad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>One process per client</strong></td>
+<td>simple, safe</td>
+<td>much memory</td>
+</tr>
+<tr>
+<td><strong>Multithreaded</strong></td>
+<td>light, fast switching</td>
+<td>an error in one thread may harm all</td>
+</tr>
+<tr>
+<td><strong>Pool of workers</strong></td>
+<td>best for many idle clients</td>
+<td>needs a dispatcher</td>
+</tr>
+</tbody>
+</table></div>
+<p>Processes of a DBMS server share the buffer and the lock table in
+<strong>shared memory</strong>:</p>
+<ul>
+<li><strong>Server process</strong>: runs queries. <strong>Database
+writer</strong>: writes changed blocks. <strong>Log writer</strong>:
+writes the log.</li>
+<li><strong>Checkpoint process</strong>: makes checkpoints.
+<strong>Process monitor</strong>: cleans up after a failed process.</li>
+</ul>
+<p><strong>The client interface</strong> takes input, sends requests,
+and shows results and errors. Check input on the client for quick help,
+and <strong>again on the server</strong> for safety.</p>
+<h2 id="distributed-databases">Distributed databases</h2>
+<p>One <strong>logical</strong> database, stored at several sites.</p>
+<p><strong>Advantages:</strong> <strong>modular growth</strong> (ACP
+2011), local control, fast local access, better availability.
+<strong>Disadvantages:</strong> complex software, security, keeping
+copies equal.</p>
+<h3 id="dividing-and-copying">Dividing and copying</h3>
+<figure><img src="diagrams/fragments.svg" alt="Horizontal and vertical fragments of one table"><figcaption>Horizontal and vertical fragments of one table</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>How</th>
+<th>Put together with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Horizontal</strong></td>
+<td>rows (selection)</td>
+<td><strong>union</strong></td>
+</tr>
+<tr>
+<td><strong>Vertical</strong></td>
+<td>columns, <strong>always with the key</strong> (projection)</td>
+<td><strong>join</strong></td>
+</tr>
+<tr>
+<td><strong>Replication</strong></td>
+<td><strong>copies at several sites</strong> (ACP 2011)</td>
+<td>not needed</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>A correct fragmentation is <strong>complete, disjoint</strong> and
+can be <strong>reconstructed</strong>.</li>
+<li>Replication: reading is faster and safer, updating is more
+costly.</li>
+<li><strong>Transparency</strong> hides from the user <em>where</em>
+data are (location), <em>that there are copies</em> (replication) and
+<em>that a table is divided</em> (fragmentation).</li>
+</ul>
+<h3 id="kinds-and-approaches">Kinds and approaches</h3>
+<ul>
+<li><strong>Homogeneous</strong>: the same DBMS at all sites.
+<strong>Heterogeneous</strong>: different ones.
+<strong>Federated</strong>: independent databases joined together.</li>
+<li>Approaches: <strong>client/server, collaborating server,
+middleware</strong>, all three (ACP 2011).</li>
+<li>The main extra cost is the <strong>network</strong>. A
+<strong>semijoin</strong> sends only the join column first, then only
+the matching rows.</li>
+</ul>
+<h3 id="two-phase-commit-2pc">Two-phase commit (2PC)</h3>
+<figure><img src="diagrams/two-phase-commit.svg" alt="The two phases of a distributed commit"><figcaption>The two phases of a distributed commit</figcaption></figure>
+<p>All sites commit, or none does. Recovery in a distributed DBMS uses
+such a <strong>commit protocol</strong> (ACP 2011).</p>
+<ul>
+<li><strong>One "no", or no answer: abort everywhere.</strong></li>
+<li>Before "yes", a participant writes a <strong>ready</strong> record
+to its log.</li>
+<li>Weakness: <strong>blocking</strong>. If the coordinator fails, those
+that voted yes must wait. <strong>Three-phase commit</strong> tries to
+avoid this.</li>
+</ul>
+<blockquote class="warn">
+<p><strong>⚠️ Two different "two-phase" protocols</strong> Two-phase
+<strong>locking</strong>: growing and shrinking, for serialisability.
+Two-phase <strong>commit</strong>: voting and decision, for atomic
+commit at many sites.</p>
+</blockquote>
+<h3 id="copies-and-consistency">Copies and consistency</h3>
+<ul>
+<li><strong>Primary copy</strong>: updates go to one copy first.
+<strong>Majority</strong>: more than half of the copies are locked.</li>
+<li>With n copies, W written and R read: <strong>R + W &gt; n</strong>
+guarantees the newest value.</li>
+<li><strong>CAP theorem</strong>: consistency, availability, partition
+tolerance. If the network is divided, choose consistency or
+availability.</li>
+<li><strong>Eventual consistency</strong>: without new updates, all
+copies become equal after some time.</li>
+<li><strong>NoSQL</strong> kinds: key-value (Redis), document (MongoDB),
+wide-column (Cassandra), graph (Neo4j).</li>
+</ul>
+<h2 id="parallel-databases">Parallel databases</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Shared</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Shared memory</strong></td>
+<td>memory and disks</td>
+</tr>
+<tr>
+<td><strong>Shared disk</strong></td>
+<td>disks only</td>
+</tr>
+<tr>
+<td><strong>Shared nothing</strong></td>
+<td>nothing; grows best</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Speedup</strong> = time on the small system / time on the
+large system. <strong>Amdahl:</strong> with a serial part <em>s</em>,
+the speedup is never more than 1 / s.</p>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hiding inner details</td>
+<td>Encapsulation</td>
+</tr>
+<tr>
+<td>Object after the program ends</td>
+<td>Persistent</td>
+</tr>
+<tr>
+<td>OODB but not RDB</td>
+<td>Methods in the definition</td>
+</tr>
+<tr>
+<td>Three tiers</td>
+<td>One client layer, two server layers</td>
+</tr>
+<tr>
+<td>Copies at many sites</td>
+<td>Data replication</td>
+</tr>
+<tr>
+<td>Advantage of distribution</td>
+<td>Modular growth</td>
+</tr>
+<tr>
+<td>Recovery in a distributed DBMS</td>
+<td>Commit protocol</td>
+</tr>
+<tr>
+<td>Approaches to DDBMS</td>
+<td>Client/server, collaborating server, middleware</td>
+</tr>
+<tr>
+<td>Fragment by rows</td>
+<td>Horizontal, union</td>
+</tr>
+<tr>
+<td>Fragment by columns</td>
+<td>Vertical with the key, join</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Persistent means stored, so it is never only in volatile
+memory.</li>
+<li>Three tiers keep the logic on the application server.</li>
+<li>Vertical fragments always contain the key.</li>
+<li>Two-phase commit needs a "yes" from everyone.</li>
+</ul>
+</div>

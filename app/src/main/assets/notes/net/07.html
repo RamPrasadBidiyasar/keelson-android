@@ -1,0 +1,222 @@
+<div class="chap-head"><div class="chap-num">07</div><div><div class="chap-kicker">Chapter 7</div><h1>The transport layer: UDP, TCP and congestion</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> IP brings packets to a
+<strong>host</strong>. The transport layer brings data to the right
+<strong>process</strong>: quickly with <strong>UDP</strong>, reliably
+with <strong>TCP</strong>.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 16 questions, 2 in each 2024 paper.
+Favourites: three-way handshake, slow start, silly window, sockets,
+token bucket.</p>
+<h2 id="ports-and-sockets">Ports and sockets</h2>
+<ul>
+<li><strong>Port:</strong> <strong>16 bits</strong> (Programmer 2013).
+It leads the data <strong>to the right application</strong> (Programmer
+2011).</li>
+<li>0 to 1023: <strong>well-known</strong> ports. Clients get a
+temporary high port.</li>
+<li><strong>Socket = IP address + port</strong> (ACP 2024). Sender
+<strong>and</strong> receiver create one.</li>
+<li>A connection is named by <strong>both</strong> sockets, so one
+socket <strong>can serve several connections</strong> at once (ACP
+2024).</li>
+<li><strong>End-to-end delivery of the whole message</strong> and
+<strong>reliable transfer</strong> are the work of this layer (ACP 2014,
+Programmer 2024).</li>
+<li>The least a transport protocol must add to IP: <strong>end-to-end
+connectivity</strong> (Programmer 2011).</li>
+</ul>
+<p><em>Server calls:</em> socket, bind, listen, accept. <em>Client:</em>
+socket, connect.</p>
+<h2 id="udp-and-tcp">UDP and TCP</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>UDP</th>
+<th>TCP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Connection</td>
+<td><strong>no</strong></td>
+<td><strong>yes</strong></td>
+</tr>
+<tr>
+<td>Reliable, in order</td>
+<td>no</td>
+<td><strong>yes</strong></td>
+</tr>
+<tr>
+<td>Unit</td>
+<td>datagram, boundaries kept</td>
+<td><strong>byte stream</strong></td>
+</tr>
+<tr>
+<td>Header</td>
+<td><strong>8 bytes</strong></td>
+<td>20 to 60 bytes</td>
+</tr>
+<tr>
+<td>Flow, congestion control</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Multicast</td>
+<td>possible</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Used by</td>
+<td>DNS, DHCP, TFTP, SNMP, live sound</td>
+<td>HTTP, SMTP, FTP, TELNET</td>
+</tr>
+</tbody>
+</table></div>
+<figure><img src="diagrams/tcp-header.svg" alt="Header of a TCP segment; the numbers are bits"><figcaption>Header of a TCP segment; the numbers are bits</figcaption></figure>
+<ul>
+<li><strong>Sequence number:</strong> number of the <strong>first
+byte</strong> in the segment. TCP counts <strong>bytes</strong>.</li>
+<li><strong>ACK number:</strong> the <strong>next byte
+expected</strong>. <em>Example:</em> 5,001 with 1,000 bytes → ACK
+6,001.</li>
+<li><strong>Flags:</strong> SYN start, FIN end, RST break off, ACK, PSH
+at once, URG urgent.</li>
+<li><strong>MSS</strong> on Ethernet: 1,500 − 20 − 20 = 1,460
+bytes.</li>
+</ul>
+<h2 id="connection">Connection</h2>
+<figure><img src="diagrams/handshake.svg" alt="Three segments to start, four to end"><figcaption>Three segments to start, four to end</figcaption></figure>
+<ul>
+<li><strong>Three-way handshake</strong> (ACP 2011): it
+<strong>establishes the connection and synchronises sequence
+numbers</strong> (Programmer 2024).</li>
+<li>A <strong>SYN uses up one</strong> sequence number. Programmer 2013
+asked this, and its key says "No". The TCP standard says
+<strong>one</strong>.</li>
+<li><strong>SYN flood:</strong> attack with many half-open
+connections.</li>
+</ul>
+<p><em>Initial numbers from a clock (Programmer 2011):</em> packets live
+up to 64 s, so numbers must grow at 1/64 = <strong>0.015 per
+second</strong> at least.</p>
+<p><em>Headers and fragments (Programmer 2011, printed without its
+data):</em> message 180 bytes, TCP 20, a middle network with packets of
+100 bytes. 200 bytes = 80 + 80 + 40, each with 20 bytes of IP header:
+<strong>260 bytes</strong> arrive.</p>
+<h2 id="flow-control">Flow control</h2>
+<p>The receiver announces a <strong>window</strong> (rwnd): how much it
+can still take. Window 0: stop, but probe now and then.</p>
+<p><strong>Silly window syndrome (Programmer 2013):</strong> the sender
+writes slowly or the receiver reads slowly, so tiny segments travel.</p>
+<ul>
+<li>Sender: <strong>Nagle</strong>, collect while an ACK is
+missing.</li>
+<li>Receiver: <strong>Clark</strong>, no new window until much is
+free.</li>
+</ul>
+<p><strong>Timers:</strong> retransmission (RTO = SRTT + 4 × deviation),
+persistence, keepalive, TIME-WAIT. <strong>Karn:</strong> do not measure
+repeated segments; double the timeout.</p>
+<h2 id="congestion-control">Congestion control</h2>
+<p><strong>Flow control protects the receiver, congestion control the
+network.</strong> When TCP notices congestion, it <strong>reduces its
+sending rate</strong> (ACP 2024). The sender uses the
+<strong>smaller</strong> of receiver window and congestion window.</p>
+<figure><img src="diagrams/congestion.svg" alt="Threshold 16, a timeout, then three duplicate ACKs"><figcaption>Threshold 16, a timeout, then three duplicate ACKs</figcaption></figure>
+<ol type="1">
+<li><strong>Slow start:</strong> the window <strong>doubles</strong>
+each round trip, <strong>exponentially</strong>, up to the threshold
+(ACP 2014, Programmer 2013)</li>
+<li><strong>Congestion avoidance:</strong> + 1 segment each round trip,
+<strong>linearly</strong></li>
+<li><strong>Timeout:</strong> threshold = half the window, window =
+<strong>1</strong></li>
+<li><strong>Three duplicate ACKs:</strong> repeat at once (<strong>fast
+retransmit</strong>). Reno: window = <strong>half</strong>. Tahoe:
+window = 1</li>
+</ol>
+<p>This is <strong>AIMD</strong>: additive increase, multiplicative
+decrease.</p>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: "slow" start</strong> It starts small, but it grows
+fastest: exponentially.</p>
+</blockquote>
+<p><strong>In routers:</strong> choke packets, <strong>RED</strong>
+(drop a few early), <strong>ECN</strong> (mark).</p>
+<h2 id="traffic-shaping">Traffic shaping</h2>
+<figure><img src="diagrams/buckets.svg" alt="Two buckets"><figcaption>Two buckets</figcaption></figure>
+<p><em>Example (Programmer 2011):</em> bucket full with 16 Mb, filled at
+2 Mbps, sending at 10 Mbps.</p>
+<ul>
+<li>It loses 10 − 2 = 8 Mb per second: 16 / 8 = <strong>2
+seconds</strong>.</li>
+</ul>
+<p><strong>Longest burst = bucket / (output rate − token
+rate).</strong></p>
+<p><strong>Quality of service:</strong> reliability, delay,
+<strong>jitter</strong>, bandwidth. <strong>IntServ</strong> reserves
+for each flow (RSVP), <strong>DiffServ</strong> uses classes.</p>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port size</td>
+<td>16 bits</td>
+</tr>
+<tr>
+<td>Socket</td>
+<td>IP address + port</td>
+</tr>
+<tr>
+<td>End-to-end delivery</td>
+<td>Transport layer</td>
+</tr>
+<tr>
+<td>TCP set-up</td>
+<td>Three-way handshake</td>
+</tr>
+<tr>
+<td>Its purpose</td>
+<td>Connection, sequence numbers</td>
+</tr>
+<tr>
+<td>Slow start</td>
+<td>Exponential</td>
+</tr>
+<tr>
+<td>Congestion noticed</td>
+<td>Lower sending rate</td>
+</tr>
+<tr>
+<td>Tiny segments</td>
+<td>Silly window syndrome</td>
+</tr>
+<tr>
+<td>UDP header</td>
+<td>8 bytes</td>
+</tr>
+<tr>
+<td>ACK number</td>
+<td>Next byte expected</td>
+</tr>
+<tr>
+<td>Token bucket time</td>
+<td>Size / (out − in)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>TCP numbers bytes, not segments.</li>
+<li>Slow start doubles, congestion avoidance adds one.</li>
+<li>Timeout: back to 1. Three duplicate ACKs in Reno: half.</li>
+<li>Leaky bucket: even output. Token bucket: bursts allowed.</li>
+</ul>
+</div>

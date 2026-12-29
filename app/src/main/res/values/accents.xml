@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Accent overlays for Android's own controls (switches, time picker, cursor), one per colour theme and mode.
+     Generated from ui.Themes.brand(); BaseActivity applies the one in use. -->
+<resources>
+    <style name="Accent" />
+    <style name="Accent.indigo">
+        <item name="android:colorAccent">#FF3B3FB6</item>
+        <item name="android:colorPrimary">#FF3B3FB6</item>
+    </style>
+    <style name="Accent.indigo.Dark">
+        <item name="android:colorAccent">#FFA4A7F6</item>
+        <item name="android:colorPrimary">#FFA4A7F6</item>
+    </style>
+    <style name="Accent.teal">
+        <item name="android:colorAccent">#FF0D5861</item>
+        <item name="android:colorPrimary">#FF0D5861</item>
+    </style>
+    <style name="Accent.teal.Dark">
+        <item name="android:colorAccent">#FF78B8C1</item>
+        <item name="android:colorPrimary">#FF78B8C1</item>
+    </style>
+    <style name="Accent.plum">
+        <item name="android:colorAccent">#FF832D71</item>
+        <item name="android:colorPrimary">#FF832D71</item>
+    </style>
+    <style name="Accent.plum.Dark">
+        <item name="android:colorAccent">#FFDC98CF</item>
+        <item name="android:colorPrimary">#FFDC98CF</item>
+    </style>
+    <style name="Accent.slate">
+        <item name="android:colorAccent">#FF2A5180</item>
+        <item name="android:colorPrimary">#FF2A5180</item>
+    </style>
+    <style name="Accent.slate.Dark">
+        <item name="android:colorAccent">#FF92B0D6</item>
+        <item name="android:colorPrimary">#FF92B0D6</item>
+    </style>
+    <style name="Accent.clay">
+        <item name="android:colorAccent">#FF794020</item>
+        <item name="android:colorPrimary">#FF794020</item>
+    </style>
+    <style name="Accent.clay.Dark">
+        <item name="android:colorAccent">#FFD3A489</item>
+        <item name="android:colorPrimary">#FFD3A489</item>
+    </style>
+</resources>

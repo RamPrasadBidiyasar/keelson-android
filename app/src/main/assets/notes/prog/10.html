@@ -1,0 +1,597 @@
+<div class="chap-head"><div class="chap-num">10</div><div><div class="chap-kicker">Chapter 10</div><h1>.NET and visual programming</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> .NET languages are compiled
+to a common code, <strong>MSIL</strong>, and the <strong>CLR</strong>
+runs it, just as the JVM runs bytecode.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 14 questions: 8 in Programmer 2011,
+5 in 2013 and only 1 in 2024. The older papers liked C# collections. The
+newest one asks what .NET consists of.</p>
+<h2 id="the-framework">The framework</h2>
+<figure><img src="diagrams/clr.svg" alt="From source text to machine code"><figcaption>From source text to machine code</figcaption></figure>
+<p><strong>.NET consists mainly of the CLR and the .NET Framework class
+libraries</strong> (Programmer 2024). The JVM belongs to Java.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Short form</th>
+<th>Name</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CLR</strong></td>
+<td>Common Language Runtime</td>
+<td>runs the programs</td>
+</tr>
+<tr>
+<td><strong>MSIL</strong>, CIL</td>
+<td>Intermediate Language</td>
+<td>result of the compiler</td>
+</tr>
+<tr>
+<td><strong>JIT</strong></td>
+<td>Just-in-time compiler</td>
+<td>MSIL to machine code</td>
+</tr>
+<tr>
+<td><strong>CTS</strong></td>
+<td>Common Type System</td>
+<td>shared data types</td>
+</tr>
+<tr>
+<td><strong>CLS</strong></td>
+<td>Common Language Specification</td>
+<td><strong>rules for the .NET languages</strong> (Programmer 2013)</td>
+</tr>
+<tr>
+<td><strong>FCL</strong>, BCL</td>
+<td>Class library</td>
+<td>ready classes</td>
+</tr>
+<tr>
+<td><strong>GAC</strong></td>
+<td>Global Assembly Cache</td>
+<td>assemblies shared by programs</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Managed code</strong> runs under the CLR. It gets garbage
+collection, type checks and security.</li>
+<li>The garbage collector uses <strong>3 generations</strong>: 0, 1,
+2.</li>
+<li><code>int</code> in C# and <code>Integer</code> in VB.NET are both
+<strong>System.Int32</strong> (CTS).</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Java</th>
+<th>.NET</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JVM</td>
+<td>CLR</td>
+</tr>
+<tr>
+<td>bytecode</td>
+<td>MSIL</td>
+</tr>
+<tr>
+<td>package</td>
+<td>namespace</td>
+</tr>
+<tr>
+<td>JAR</td>
+<td>assembly</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="assembly">Assembly</h3>
+<p>An <strong>assembly</strong> is an EXE or DLL file. It holds MSIL,
+metadata, resources and the <strong>manifest</strong> (name, version,
+needed assemblies).</p>
+<ul>
+<li><strong>Private</strong> assembly: in the folder of one program.
+<strong>Shared</strong>: in the GAC, needs a <strong>strong
+name</strong>.</li>
+<li><code>ildasm.exe</code> shows the MSIL in it.</li>
+</ul>
+<h2 id="c-for-those-who-know-java">C# for those who know Java</h2>
+<p><strong>C# supports both procedural and object-oriented
+programming</strong> (Programmer 2013). Static methods allow a
+procedural style.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Java</th>
+<th>C#</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Use a package</td>
+<td>import</td>
+<td>using</td>
+</tr>
+<tr>
+<td>Inherit</td>
+<td>extends, implements</td>
+<td><code>:</code> for both</td>
+</tr>
+<tr>
+<td>Superclass</td>
+<td>super</td>
+<td>base</td>
+</tr>
+<tr>
+<td>No subclass</td>
+<td>final class</td>
+<td>sealed</td>
+</tr>
+<tr>
+<td>Constant</td>
+<td>final</td>
+<td>const, readonly</td>
+</tr>
+<tr>
+<td>Compare the text of strings</td>
+<td>equals()</td>
+<td><code>==</code> works</td>
+</tr>
+<tr>
+<td>Overriding</td>
+<td>by itself</td>
+<td><strong>virtual</strong> and <strong>override</strong> needed</td>
+</tr>
+<tr>
+<td>switch</td>
+<td>falls through</td>
+<td>does <strong>not compile</strong> without break</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: virtual</strong> Without <code>virtual</code>, the
+type of the <strong>variable</strong> decides in C#. In Java every
+ordinary method is virtual.</p>
+</blockquote>
+<h3 id="value-types-and-boxing">Value types and boxing</h3>
+<ul>
+<li><strong>Value types:</strong> numbers, bool, char, enum,
+<strong>struct</strong>. An assignment copies the value.</li>
+<li><strong>Reference types:</strong> class, string, array, delegate,
+interface.</li>
+</ul>
+<figure><img src="diagrams/boxing.svg" alt="Boxing copies the value"><figcaption>Boxing copies the value</figcaption></figure>
+<p><strong>Boxing = encapsulating a copy of a value type in an
+object</strong> (Programmer 2011). It happens without a cast.
+<strong>Unboxing</strong> needs a cast to the exact type:
+<code>int b = (int) o;</code></p>
+<h3 id="parameters">Parameters</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Value needed before</th>
+<th>Method changes the caller's variable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>ref</code></td>
+<td><strong>yes</strong></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>out</code></td>
+<td><strong>no</strong></td>
+<td>yes, must assign it</td>
+</tr>
+<tr>
+<td><code>params</code></td>
+<td></td>
+<td>any number of arguments</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="properties-delegates-events">Properties, delegates, events</h3>
+<pre><code>class Emp {
+  private int pay;
+  public int Pay {
+    get { return pay; }
+    set { if (value &gt; 0) pay = value; }
+  }
+}</code></pre>
+<ul>
+<li><code>e.Pay = 500</code> calls <strong>set</strong>, reading calls
+<strong>get</strong>. Without set the property is read only.</li>
+<li>A <strong>delegate</strong> holds references to methods. With
+<code>+=</code> it can hold several.</li>
+<li>An <strong>event</strong> is built on a delegate:
+<code>button.Click += handler;</code></li>
+</ul>
+<p><strong>Access:</strong> public, private (default for members),
+protected, <strong>internal</strong> (same assembly; Friend in
+VB.NET).</p>
+<h2 id="collections-systemcollections">Collections
+(System.Collections)</h2>
+<p>This part brought <strong>7 questions in Programmer
+2011</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Order</th>
+<th>Main members</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ArrayList</td>
+<td>index</td>
+<td>Add, Count, Capacity</td>
+</tr>
+<tr>
+<td><strong>Stack</strong></td>
+<td>LIFO</td>
+<td>Push, Pop, <strong>Peek</strong></td>
+</tr>
+<tr>
+<td><strong>Queue</strong></td>
+<td>FIFO</td>
+<td>Enqueue, Dequeue, Peek</td>
+</tr>
+<tr>
+<td>Hashtable</td>
+<td>no order</td>
+<td>key and value</td>
+</tr>
+<tr>
+<td>BitArray</td>
+<td>index</td>
+<td>bits</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Number of elements: <code>arr.Count</code></strong>
+(Programmer 2011). Capacity is the space that is reserved.</li>
+<li><strong>Capacity 4, fifth element added: the capacity becomes
+8</strong> (Programmer 2011). It doubles each time.</li>
+<li><strong>Ordered collections: Stack and Queue</strong> (Programmer
+2011).</li>
+<li><strong>Stack</strong> (Programmer 2011): good for evaluating
+expressions, can be read with an enumerator, Peek() shows the top. It is
+<strong>not</strong> FIFO, and its elements may have different
+types.</li>
+<li>Interfaces: IEnumerable, IEnumerator, IComparer,
+IDictionaryEnumerator. <strong>IDictionaryComparer does not
+exist</strong> (Programmer 2011).</li>
+<li><strong>ArrayList and IEnumerable</strong> (Programmer 2011): an
+inner class implements IEnumerator. It can access the members of
+ArrayList, but it needs a <strong>reference</strong> to the ArrayList
+object. An enumerator only <strong>reads</strong>.</li>
+<li>Collections use <strong>efficient algorithms</strong> and so improve
+performance (Programmer 2011). Their elements can be changed.</li>
+</ul>
+<p><em>Note:</em> RPSC published no key for the 2011 paper. The answers
+given here are ours.</p>
+<blockquote class="warn">
+<p><strong>⚠️ Trap</strong> A collection must not change while foreach
+goes through it: <strong>InvalidOperationException</strong>.</p>
+</blockquote>
+<p>The generic classes, such as <code>List&lt;int&gt;</code>, stand in
+System.Collections.Generic. They find wrong types at compile time and
+need no boxing.</p>
+<h2 id="vbnet-in-short">VB.NET in short</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>VB.NET</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Declare</td>
+<td><code>Dim n As Integer = 5</code></td>
+</tr>
+<tr>
+<td>Whole division, rest</td>
+<td><code>7 \ 2</code> is 3, <code>7 Mod 2</code> is 1</td>
+</tr>
+<tr>
+<td>Normal division</td>
+<td><code>7 / 2</code> is 3.5</td>
+</tr>
+<tr>
+<td>Power</td>
+<td><code>2 ^ 3</code> is 8</td>
+</tr>
+<tr>
+<td>Join texts</td>
+<td><code>&amp;</code></td>
+</tr>
+<tr>
+<td>Array</td>
+<td><code>Dim a(3)</code> has <strong>4</strong> elements</td>
+</tr>
+<tr>
+<td>No value returned</td>
+<td>Sub</td>
+</tr>
+<tr>
+<td>Value returned</td>
+<td>Function</td>
+</tr>
+<tr>
+<td>Parameters</td>
+<td>ByVal (default), ByRef</td>
+</tr>
+<tr>
+<td>This, base</td>
+<td>Me, MyBase</td>
+</tr>
+<tr>
+<td>Inherit</td>
+<td>Inherits</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>Option Explicit On</code> forces declarations.
+<code>ReDim Preserve</code> changes the size of an array and keeps the
+values.</p>
+<h2 id="visual-programming">Visual programming</h2>
+<p>Programs are built from <strong>forms</strong> and
+<strong>controls</strong> that are placed with the mouse. The program is
+<strong>event-driven</strong>: code runs when something happens.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Property</strong>: how it is</td>
+<td>Text, ForeColor, Enabled, Visible</td>
+</tr>
+<tr>
+<td><strong>Method</strong>: what it does</td>
+<td>Show(), Focus(), Clear()</td>
+</tr>
+<tr>
+<td><strong>Event</strong>: what happens to it</td>
+<td>Click, Load, KeyPress, Tick</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Icons are both the physical and the logical image of an
+object</strong> (Programmer 2013): the picture and its meaning.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Label, TextBox</td>
+<td>show text, type text</td>
+</tr>
+<tr>
+<td>Button</td>
+<td>start an action</td>
+</tr>
+<tr>
+<td><strong>RadioButton</strong></td>
+<td>exactly <strong>one</strong> of a group</td>
+</tr>
+<tr>
+<td><strong>CheckBox</strong></td>
+<td>any number</td>
+</tr>
+<tr>
+<td>ListBox, ComboBox</td>
+<td>choose from a list</td>
+</tr>
+<tr>
+<td>PictureBox</td>
+<td>picture</td>
+</tr>
+<tr>
+<td>Timer</td>
+<td>event Tick every Interval <strong>milliseconds</strong></td>
+</tr>
+<tr>
+<td>DataGridView</td>
+<td>rows and columns</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Load</strong> comes before the form is shown for the first
+time.</li>
+<li><strong>Name</strong> is used in the code, <strong>Text</strong> is
+seen by the user.</li>
+<li><code>ShowDialog()</code> opens a <strong>modal</strong> window: it
+must be closed first. <code>Show()</code> does not block.</li>
+<li>The work is done in an <strong>IDE</strong> (Integrated Development
+Environment), here Visual Studio.</li>
+</ul>
+<h2 id="adonet">ADO.NET</h2>
+<figure><img src="diagrams/ado.svg" alt="Two ways to the data"><figcaption>Two ways to the data</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>DataReader</th>
+<th>DataSet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Connection</td>
+<td>stays open</td>
+<td>not needed</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>one row</td>
+<td>all rows</td>
+</tr>
+<tr>
+<td>Direction</td>
+<td>forward only</td>
+<td>any</td>
+</tr>
+<tr>
+<td>Change data</td>
+<td>no</td>
+<td>yes, through the DataAdapter</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>SqlDataReader is faster and uses less memory</strong> than a
+DataSet (Programmer 2013).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Method of SqlCommand</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ExecuteReader()</td>
+<td>SELECT with rows</td>
+</tr>
+<tr>
+<td>ExecuteScalar()</td>
+<td>one value, as COUNT(*)</td>
+</tr>
+<tr>
+<td>ExecuteNonQuery()</td>
+<td>INSERT, UPDATE, DELETE</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="aspnet">ASP.NET</h2>
+<p>Web applications in .NET. A web form ends in <strong>.aspx</strong>,
+and the settings stand in <strong>Web.config</strong>.
+<strong>ViewState</strong> keeps the values of the controls between
+postbacks. <strong>IsPostBack</strong> is false at the first
+request.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Authentication</th>
+<th>Best for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Windows</strong></td>
+<td>intranet of a company</td>
+</tr>
+<tr>
+<td><strong>Forms</strong></td>
+<td>public web site with a login page</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="warn">
+<p><strong>⚠️ Doubtful official key</strong> (Programmer 2013) "Which
+authentication is best suited for a corporate network?" The key says
+<strong>Form</strong>. Microsoft recommends <strong>Windows</strong>
+authentication for an intranet, since all users have Windows accounts.
+We answer Windows.</p>
+</blockquote>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.NET consists of</td>
+<td>CLR and class libraries</td>
+</tr>
+<tr>
+<td>Compiler result</td>
+<td>MSIL</td>
+</tr>
+<tr>
+<td>MSIL to machine code</td>
+<td>JIT compiler</td>
+</tr>
+<tr>
+<td>Rules for languages</td>
+<td>CLS</td>
+</tr>
+<tr>
+<td>Shared types</td>
+<td>CTS</td>
+</tr>
+<tr>
+<td>Shared assemblies</td>
+<td>GAC, strong name</td>
+</tr>
+<tr>
+<td>Copy of a value in an object</td>
+<td>boxing</td>
+</tr>
+<tr>
+<td>Number of elements</td>
+<td>Count</td>
+</tr>
+<tr>
+<td>Capacity 4, fifth element</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Look at the top of a Stack</td>
+<td>Peek()</td>
+</tr>
+<tr>
+<td>One choice only</td>
+<td>RadioButton</td>
+</tr>
+<tr>
+<td>Fast, forward only</td>
+<td>DataReader</td>
+</tr>
+<tr>
+<td>Works without connection</td>
+<td>DataSet</td>
+</tr>
+<tr>
+<td>Login page on a public site</td>
+<td>Forms authentication</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>CLR = JVM, MSIL = bytecode, assembly = JAR.</li>
+<li>CLS holds rules, CTS holds types. The two are often mixed up.</li>
+<li>Boxing makes a <strong>copy</strong>.</li>
+<li>Count is what is there, Capacity is what fits.</li>
+<li>DataReader: connected and fast. DataSet: disconnected and
+flexible.</li>
+</ul>
+</div>

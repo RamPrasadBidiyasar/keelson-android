@@ -1,0 +1,219 @@
+<div class="chap-head"><div class="chap-num">02</div><div><div class="chap-kicker">Chapter 2</div><h1>Ideas of object-oriented programming</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> A <strong>class</strong> is
+the template, an <strong>object</strong> the thing. Four ideas hold it
+together: <strong>encapsulation, abstraction, inheritance,
+polymorphism</strong>.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 12 questions: <strong>4 in
+Programmer 2024, 8 in Programmer 2013</strong>. Mostly definitions.</p>
+<h2 id="class-and-object">Class and object</h2>
+<ul>
+<li><strong>Class: a template of the objects to be created</strong>, a
+<strong>blueprint</strong> that defines variables and methods common to
+all objects of a kind (both Programmer 2013).</li>
+<li><strong>Object:</strong> an instance, made by <code>new</code>.</li>
+<li>Java is the <strong>commonly used object-oriented language</strong>
+in the list Prolog, C, Java, COBOL (Programmer 2024).</li>
+</ul>
+<figure><img src="diagrams/references.svg" alt="Two variables, one object"><figcaption>Two variables, one object</figcaption></figure>
+<pre><code>Box a = new Box();   // one object
+Box b = a;           // no new object!
+b.n = 5;             // a.n is 5, too
+Box c = new Box();   // a second object, c.n is 1</code></pre>
+<p><code>a == b</code> asks: is it <strong>the same object</strong>? For
+two objects made by <code>new</code> it is <strong>false</strong>, even
+with equal contents.</p>
+<p><strong>Default values of fields:</strong> 0, <code>null</code>,
+<code>false</code>.</p>
+<h2 id="the-four-ideas">The four ideas</h2>
+<figure><img src="diagrams/four-ideas.svg" alt="Four ideas of OOP"><figcaption>Four ideas of OOP</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>As the papers put it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Encapsulation</strong></td>
+<td><strong>integrating data and code into a single unit</strong>
+(Programmer 2024); the <strong>internal representation is hidden from
+view</strong> (Programmer 2013)</td>
+</tr>
+<tr>
+<td><strong>Inheritance</strong></td>
+<td><strong>defines superclass and subclass relationships</strong>
+(Programmer 2013)</td>
+</tr>
+<tr>
+<td><strong>Polymorphism</strong></td>
+<td><strong>the ability of a single method to perform different
+tasks</strong> (Programmer 2024)</td>
+</tr>
+<tr>
+<td><strong>Abstraction</strong></td>
+<td>show only what matters</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><em>Programmer 2013:</em> example of encapsulation: <strong>the
+car</strong> (not its wheel, colour or music system).</li>
+<li><strong>Reuse of code</strong> saves time by reducing redundant work
+(Programmer 2013).</li>
+<li><strong>Polymorphism is achieved by method overloading</strong>
+(Programmer 2013).</li>
+</ul>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: three definitions in one question</strong>
+<em>Inherit the properties</em> = inheritance. <em>Take many forms</em>
+= polymorphism. <em>Single unit</em> = encapsulation.</p>
+</blockquote>
+<h3 id="encapsulation-in-code">Encapsulation in code</h3>
+<pre><code>class Account {
+  private int balance = 100;
+  void take(int x) { if (x &lt;= balance) balance -= x; }
+  int get() { return balance; }
+}</code></pre>
+<p><code>a.balance</code> from another class: <strong>compilation
+error</strong>. <code>take</code> protects the rule that the balance
+never falls below 0.</p>
+<h3 id="polymorphism-in-code">Polymorphism in code</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Overloading</th>
+<th>Overriding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Where</td>
+<td>same class</td>
+<td>subclass</td>
+</tr>
+<tr>
+<td>Parameters</td>
+<td><strong>different</strong></td>
+<td><strong>same</strong></td>
+</tr>
+<tr>
+<td>Decided</td>
+<td>compile time</td>
+<td><strong>run time</strong></td>
+</tr>
+<tr>
+<td>By</td>
+<td>declared types of the arguments</td>
+<td>the <strong>real object</strong></td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>Shape s = new Circle();
+s.draw();            // the version of Circle</code></pre>
+<figure><img src="diagrams/dispatch.svg" alt="Who decides?"><figcaption>Who decides?</figcaption></figure>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: only methods are dynamic</strong> <strong>Fields and
+static methods</strong> follow the type of the
+<strong>variable</strong>. Only instance methods follow the
+<strong>object</strong>.</p>
+</blockquote>
+<h2 id="signature">Signature</h2>
+<p><strong>Return type, name and number of arguments</strong> (key of
+Programmer 2013). By the strict rules of Java it is only <strong>name +
+parameter types</strong>, so two methods that differ only in the return
+type are a compilation error.</p>
+<h2 id="parameters-always-a-copy">Parameters: always a copy</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>What the caller sees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>void f(int n) { n = 99; }</code></td>
+<td>nothing changed</td>
+</tr>
+<tr>
+<td><code>void f(int[] a) { a[0] = 99; }</code></td>
+<td><strong>a[0] is 99</strong></td>
+</tr>
+<tr>
+<td><code>void f(int[] a) { a = new int[]{99}; }</code></td>
+<td>nothing changed</td>
+</tr>
+</tbody>
+</table></div>
+<p>Java copies the <strong>value</strong>. For an object this value is
+the reference, so both refer to the same object.</p>
+<h2 id="coupling-and-cohesion">Coupling and cohesion</h2>
+<p><strong>OOP achieves low coupling, high cohesion</strong> (Programmer
+2013).</p>
+<p><strong>Coupling: the degree of direct knowledge one class has of
+another</strong> (Programmer 2024). <strong>Cohesion:</strong> the
+degree to which the elements of a class belong together.</p>
+<ul>
+<li>Lower the coupling: private fields, interfaces as types, pass
+objects in from outside.</li>
+<li><strong>"is a"</strong> → inheritance. <strong>"has a"</strong> →
+composition.</li>
+</ul>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Template of objects</td>
+<td>Class</td>
+</tr>
+<tr>
+<td>Data + code in one unit</td>
+<td>Encapsulation</td>
+</tr>
+<tr>
+<td>Superclass and subclass</td>
+<td>Inheritance</td>
+</tr>
+<tr>
+<td>One method, different tasks</td>
+<td>Polymorphism</td>
+</tr>
+<tr>
+<td>Hidden internal representation</td>
+<td>Encapsulation</td>
+</tr>
+<tr>
+<td>Saves redundant work</td>
+<td>Reuse</td>
+</tr>
+<tr>
+<td>OOP tends to</td>
+<td>Low coupling, high cohesion</td>
+</tr>
+<tr>
+<td>Direct knowledge of another class</td>
+<td>Coupling</td>
+</tr>
+<tr>
+<td>Signature (2013 key)</td>
+<td>Return type, name, number of arguments</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li><code>=</code> copies the reference, not the object.</li>
+<li><code>==</code> compares references.</li>
+<li>Overloading: compiler. Overriding: object.</li>
+<li>A method can change the object, but not the variable of the
+caller.</li>
+</ul>
+</div>

@@ -1,0 +1,21 @@
+/* ===== In-app reader (phone screen) — appended after the PDFs' stylesheet by tools/pack_notes.py =====
+   The PDF page was 100mm wide (≈378 CSS px), close to a phone's ≈360–412 px, so the print sizes are kept and
+   only the page frame changes: no page breaks, the page margins become body padding. */
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; padding: 4.5mm 4.5mm 2mm; background: #fff; }
+section.chapter { break-before: auto; page-break-before: auto; }
+.chap-head { margin-top: 0; }
+
+/* a wide table scrolls sideways inside the page instead of squeezing every column */
+.tw { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1.5mm 0 3mm; border-radius: 2mm; }
+.tw table { margin: 0; min-width: 100%; }
+img { max-width: 100%; height: auto; }
+
+/* end of chapter: practise its questions, go on to the next chapter */
+.end { margin: 7mm 0 3mm; padding-top: 4mm; border-top: 1px solid var(--rule); }
+.end a { display: block; text-align: center; font-family: var(--font-head); font-weight: 700; font-size: 11pt;
+  line-height: 1.35; padding: 3.2mm 4mm; border-radius: 2.5mm; border: 1.5px solid var(--accent); color: var(--accent);
+  margin-bottom: 2.5mm; }
+.end a.go { background: var(--accent); color: #fff; }
+.end a:active { opacity: .75; }
+.missing { font-family: var(--font-head); color: var(--danger); padding: 6mm 0; }

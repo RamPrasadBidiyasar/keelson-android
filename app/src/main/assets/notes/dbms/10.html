@@ -1,0 +1,487 @@
+<div class="chap-head"><div class="chap-num">10</div><div><div class="chap-kicker">Chapter 10</div><h1>Transactions and concurrency control</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> Many transactions run at the
+same time, but the result must be the same as if they had run
+<strong>one after another</strong>.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 29 questions, 3 in each 2024 paper.
+The favourites are ACID, two-phase locking, shared locks, the number of
+serial schedules and lost updates.</p>
+<h2 id="acid">ACID</h2>
+<p>A <strong>transaction</strong> is a unit of work that is done
+completely or not at all.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Meaning</th>
+<th>Who takes care</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Atomicity</strong></td>
+<td>All or nothing</td>
+<td>Recovery: <strong>undo</strong></td>
+</tr>
+<tr>
+<td><strong>Consistency</strong></td>
+<td>One correct state to another</td>
+<td>Constraints and the programmer</td>
+</tr>
+<tr>
+<td><strong>Isolation</strong></td>
+<td>As if it ran alone</td>
+<td>Concurrency control</td>
+</tr>
+<tr>
+<td><strong>Durability</strong></td>
+<td>Committed changes survive a crash</td>
+<td>Recovery: <strong>redo</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>"Duality" is the false one (ACP 2014).</p>
+<figure><img src="diagrams/txn-states.svg" alt="The states of a transaction"><figcaption>The states of a transaction</figcaption></figure>
+<ul>
+<li><strong>COMMIT</strong> and <strong>ROLLBACK</strong> both end a
+transaction (ACP 2011). <strong>SAVEPOINT</strong> only marks a
+point.</li>
+<li><code>ROLLBACK TO s</code> undoes the work after savepoint s. The
+transaction stays open.</li>
+<li>A committed transaction can be reversed only by a new,
+<strong>compensating</strong> transaction.</li>
+</ul>
+<h2 id="why-run-them-together">Why run them together?</h2>
+<p>More <strong>throughput</strong> (ACP 2014) and shorter waiting. The
+price is four problems:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Lost update</strong></td>
+<td>Both read the old value, and the second write destroys the
+first</td>
+</tr>
+<tr>
+<td><strong>Dirty read</strong> (uncommitted dependency)</td>
+<td>A value is read that is later rolled back</td>
+</tr>
+<tr>
+<td><strong>Unrepeatable read</strong></td>
+<td>The same row gives another value at the second read</td>
+</tr>
+<tr>
+<td><strong>Phantom</strong></td>
+<td>New rows appear at the second look</td>
+</tr>
+</tbody>
+</table></div>
+<p>A sum taken during a transfer is the <strong>incorrect
+summary</strong> (inconsistent analysis).</p>
+<p><em>Programmer 2024:</em> Q = 500. T1 and T2 both read Q, both add
+100 to their own copy and both write. Result: <strong>600</strong>, not
+700. One update is lost.</p>
+<h2 id="schedules">Schedules</h2>
+<p>r1(A) means T1 reads A. w1(A) means T1 writes A.</p>
+<ul>
+<li><strong>Serial:</strong> one transaction after the other. For
+<em>n</em> transactions there are <strong>n!</strong> serial schedules.
+5 transactions: <strong>120</strong>, however many operations each has
+(ACP 2024).</li>
+<li>T1 with <em>a</em> operations and T2 with <em>b</em>: (a + b)! / (a!
+× b!) schedules in all.</li>
+<li><strong>Serialisable:</strong> equivalent to <strong>some</strong>
+serial schedule of the <strong>same</strong> transactions.</li>
+</ul>
+<h3 id="conflicts">Conflicts</h3>
+<p>Two operations conflict if they are from <strong>different</strong>
+transactions, on the <strong>same</strong> item, and <strong>at least
+one writes</strong>.</p>
+<h3 id="the-precedence-graph">The precedence graph</h3>
+<ol type="1">
+<li>Draw one node for each transaction.</li>
+<li>Draw Ti → Tj if an operation of Ti comes <strong>before</strong> a
+conflicting one of Tj.</li>
+<li><strong>No cycle:</strong> conflict serialisable. A
+<strong>topological order</strong> gives the serial order.</li>
+</ol>
+<figure><img src="diagrams/precedence.svg" alt="Two schedules and their precedence graphs"><figcaption>Two schedules and their precedence graphs</figcaption></figure>
+<h3 id="view-serialisable">View serialisable</h3>
+<p>The same first reads, the same "who reads from whom" and the same
+<strong>final writes</strong> as some serial schedule.</p>
+<ul>
+<li>Every conflict serialisable schedule is view serialisable. The
+reverse is false.</li>
+<li>The difference needs a <strong>blind write</strong> (a write without
+a read). Example: r1(Q) w2(Q) w1(Q) w3(Q) has a cycle, but equals T1,
+T2, T3.</li>
+<li>Testing for it is NP-complete.</li>
+</ul>
+<h2 id="recoverability">Recoverability</h2>
+<figure><img src="diagrams/schedule-classes.svg" alt="Each class of schedules lies inside the next"><figcaption>Each class of schedules lies inside the next</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Recoverable</strong></td>
+<td>A reader commits <strong>after</strong> the writer it read from</td>
+</tr>
+<tr>
+<td><strong>Cascadeless</strong></td>
+<td>Only <strong>committed</strong> values are read</td>
+</tr>
+<tr>
+<td><strong>Strict</strong></td>
+<td>Nothing is read <strong>or overwritten</strong> until its writer has
+ended</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Example</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>w1(A) r2(A) c2 c1</td>
+<td>not recoverable</td>
+</tr>
+<tr>
+<td>w1(A) r2(A) c1 c2</td>
+<td>recoverable, not cascadeless</td>
+</tr>
+<tr>
+<td>w1(A) w2(A) c1 c2</td>
+<td>cascadeless, not strict</td>
+</tr>
+<tr>
+<td>w1(A) c1 r2(A) c2</td>
+<td>strict</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Cascading rollback:</strong> T1 fails, so all that read its
+values must be undone too. It can occur with <strong>immediate</strong>
+writing, not with deferred writing (Programmer 2013).</p>
+<h2 id="locks">Locks</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Shared (S) wanted</th>
+<th>Exclusive (X) wanted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S is held</strong></td>
+<td><strong>granted at once</strong></td>
+<td>wait</td>
+</tr>
+<tr>
+<td><strong>X is held</strong></td>
+<td>wait</td>
+<td>wait</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>S allows reading, X allows reading and writing.</li>
+<li><strong>Implicit</strong> locks are placed by the DBMS,
+<strong>explicit</strong> locks by a command (ACP 2011).</li>
+<li><strong>unlock_item(X)</strong> sets a binary lock to 0 (Programmer
+2011).</li>
+</ul>
+<h3 id="two-phase-locking-2pl">Two-phase locking (2PL)</h3>
+<figure><img src="diagrams/two-phase.svg" alt="The number of locks grows, reaches the lock point and then only shrinks"><figcaption>The number of locks grows, reaches the lock point and then only shrinks</figcaption></figure>
+<p><strong>Growing phase:</strong> only takes locks. <strong>Shrinking
+phase:</strong> only releases them. After the first unlock, no new
+lock.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Extra rule</th>
+<th>Deadlock?</th>
+<th>Cascading rollback?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Basic</strong></td>
+<td>none</td>
+<td>possible</td>
+<td>possible</td>
+</tr>
+<tr>
+<td><strong>Strict</strong></td>
+<td>X locks kept to the end</td>
+<td>possible</td>
+<td>no</td>
+</tr>
+<tr>
+<td><strong>Rigorous</strong></td>
+<td><strong>all</strong> locks kept to the end</td>
+<td>possible</td>
+<td>no</td>
+</tr>
+<tr>
+<td><strong>Conservative</strong></td>
+<td>all locks taken before the start</td>
+<td><strong>no</strong></td>
+<td>possible</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="warn">
+<p><strong>⚠️ What 2PL promises</strong> Basic 2PL ensures
+<strong>serialisability only</strong> (ACP 2014). It can have
+<strong>both</strong> deadlock and cascading rollback (Programmer 2024).
+It does not allow every serialisable schedule.</p>
+</blockquote>
+<h2 id="deadlock">Deadlock</h2>
+<p>Each waits for a lock that the other holds. Locking solves lost
+updates, dirty reads and inconsistent analysis, but <strong>not</strong>
+deadlock (Programmer 2011).</p>
+<ul>
+<li><strong>Detect:</strong> a cycle in the <strong>wait-for
+graph</strong>. A victim is rolled back.</li>
+<li><strong>Prevent:</strong> take all locks at once, or lock items in a
+fixed order, or use timestamps:</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>T asks for a lock held by H</th>
+<th>T is older</th>
+<th>T is younger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Wait-die</strong></td>
+<td>T waits</td>
+<td>T is rolled back</td>
+</tr>
+<tr>
+<td><strong>Wound-wait</strong></td>
+<td>H is rolled back</td>
+<td>T waits</td>
+</tr>
+</tbody>
+</table></div>
+<p>In both, the <strong>younger</strong> one is rolled back, and it
+keeps its old timestamp.</p>
+<p><strong>Starvation</strong> is different: one transaction waits for
+ever while others go on.</p>
+<h2 id="timestamps">Timestamps</h2>
+<p>A timestamp is a <strong>unique</strong> number, from a
+<strong>counter or the clock</strong>. <strong>Older</strong>
+transactions have <strong>smaller</strong> numbers (Programmer
+2011).</p>
+<p>Each item has an R-timestamp and a W-timestamp, the largest that read
+and wrote it.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>T wants to</th>
+<th>Refused (T rolls back) if</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>read Q</td>
+<td>TS(T) &lt; W-timestamp(Q)</td>
+</tr>
+<tr>
+<td>write Q</td>
+<td>TS(T) &lt; R-timestamp(Q) or TS(T) &lt; W-timestamp(Q)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>No one waits, so no deadlock.</strong> Timestamp ordering
+gives serialisability <strong>and</strong> freedom from deadlock
+(Programmer 2024).</li>
+<li><strong>Thomas' write rule:</strong> if only the W-timestamp is too
+large, the old write is <strong>ignored</strong>.</li>
+</ul>
+<p><em>Example:</em> R = 20, W = 30. T with timestamp 25 writes. The
+basic rule rolls T back. Thomas' rule ignores the write. With timestamp
+15, both roll T back.</p>
+<h2 id="other-methods">Other methods</h2>
+<ul>
+<li><strong>Validation</strong> (optimistic): read,
+<strong>validate</strong>, write. Good when conflicts are rare.</li>
+<li><strong>Multiversion</strong> (MVCC): old versions are kept, so
+readers do not wait for writers.</li>
+<li><strong>Multiple granularity:</strong> database, table, page, row.
+Large locks: less overhead, less concurrency. Before a row gets S or X,
+the table gets an <strong>intention</strong> lock, IS or IX. It does not
+prevent deadlock.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>IS</th>
+<th>IX</th>
+<th>S</th>
+<th>SIX</th>
+<th>X</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IS</strong></td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td><strong>IX</strong></td>
+<td>yes</td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td><strong>S</strong></td>
+<td>yes</td>
+<td>no</td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td><strong>SIX</strong></td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td><strong>X</strong></td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="isolation-levels-in-sql">Isolation levels in SQL</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Dirty read</th>
+<th>Unrepeatable read</th>
+<th>Phantom</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>READ UNCOMMITTED</td>
+<td>possible</td>
+<td>possible</td>
+<td>possible</td>
+</tr>
+<tr>
+<td>READ COMMITTED</td>
+<td>no</td>
+<td>possible</td>
+<td>possible</td>
+</tr>
+<tr>
+<td>REPEATABLE READ</td>
+<td>no</td>
+<td>no</td>
+<td>possible</td>
+</tr>
+<tr>
+<td><strong>SERIALIZABLE</strong></td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All or nothing</td>
+<td>Atomicity</td>
+</tr>
+<tr>
+<td>Serial schedules for n transactions</td>
+<td>n!</td>
+</tr>
+<tr>
+<td>Conflict</td>
+<td>Same item, different transactions, one write</td>
+</tr>
+<tr>
+<td>Second shared lock</td>
+<td>Granted at once</td>
+</tr>
+<tr>
+<td>2PL ensures</td>
+<td>Serialisability</td>
+</tr>
+<tr>
+<td>Problems of 2PL</td>
+<td>Deadlock, cascading rollback</td>
+</tr>
+<tr>
+<td>Serialisable and no deadlock</td>
+<td>Timestamp ordering</td>
+</tr>
+<tr>
+<td>Topological sorting</td>
+<td>Serialisable order</td>
+</tr>
+<tr>
+<td>Concurrency brings</td>
+<td>Better throughput</td>
+</tr>
+<tr>
+<td>Caused by locks</td>
+<td>Deadlock</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Precedence graph with a cycle: not conflict serialisable. Wait-for
+graph with a cycle: deadlock.</li>
+<li>Strict lies inside cascadeless, and cascadeless inside
+recoverable.</li>
+<li>In 2PL, no lock is taken after the first unlock.</li>
+<li>Older means a smaller timestamp, and the younger one is rolled
+back.</li>
+</ul>
+</div>

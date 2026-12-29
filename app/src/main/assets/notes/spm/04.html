@@ -1,0 +1,298 @@
+<div class="chap-head"><div class="chap-num">04</div><div><div class="chap-kicker">Chapter 4</div><h1>Risk management</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> A risk is a
+<strong>possible</strong> problem. Find it early, rate it, and plan what
+to do <strong>before</strong> it happens.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 22 questions: 6 in ACP 2024, 11 in
+2014 and 5 in 2011.</p>
+<h2 id="what-a-risk-is">What a risk is</h2>
+<p><strong>Software risk always has two characteristics: uncertainty and
+loss</strong> (ACP 2011).</p>
+<ul>
+<li><strong>Uncertainty:</strong> it may or may not happen. What is 100%
+certain is a constraint, not a risk.</li>
+<li><strong>Loss:</strong> if it happens, there is damage.</li>
+</ul>
+<p><strong>Objective: to anticipate risks that may affect the schedule,
+and to act in time</strong> (ACP 2024).</p>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: not an objective</strong> <strong>"Minimise the
+effort in software coding"</strong> is wrong in ACP 2014 and again in
+ACP 2024.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Way</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Reactive</strong></td>
+<td><strong>deal with risks when they become actual problems</strong>
+(ACP 2024): fire fighting</td>
+</tr>
+<tr>
+<td><strong>Proactive</strong></td>
+<td>name, rate and plan before the work starts</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="kinds-of-risk">Kinds of risk</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>By Pressman</th>
+<th>Threatens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Project</strong> risk</td>
+<td>plan: schedule, cost, staff</td>
+</tr>
+<tr>
+<td><strong>Technical</strong> risk</td>
+<td>quality and timely construction</td>
+</tr>
+<tr>
+<td><strong>Business</strong> risk</td>
+<td>whether the product is worth building</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Top five business risks: market, strategic, sales,
+management, budget. Technical risk is not one of them</strong> (ACP
+2024).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>By Sommerville</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project risk</td>
+<td>a good programmer leaves</td>
+</tr>
+<tr>
+<td><strong>Product</strong> risk</td>
+<td><strong>a bought component does not perform as expected</strong>
+(ACP 2014)</td>
+</tr>
+<tr>
+<td>Business risk</td>
+<td>a competitor is first</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Six types (Sommerville):</strong> technology, people,
+organisational, tools, requirements, estimation.</p>
+<ul>
+<li><strong>"The database cannot process as many transactions per second
+as expected": technology risk</strong> (ACP 2024).</li>
+<li><strong>"The underlying technology is superseded by new technology":
+technology change</strong> (ACP 2014).</li>
+</ul>
+<p><strong>Known, predictable, unpredictable:</strong> from the plan,
+from experience, from nowhere.</p>
+<p><strong>Four risk components (U.S. Air Force): performance, cost,
+support, schedule.</strong> <strong>Payment risk is none</strong> (ACP
+2014). An impact assessment looks at the same four (ACP 2011, cancelled.
+This is our answer).</p>
+<p><em>Military software:</em> ACP 2014 asked for the most likely risk
+(cancelled). Our answer: excessive paperwork.</p>
+<h2 id="the-steps">The steps</h2>
+<figure><img src="diagrams/risk-steps.svg" alt="From identification to RMMM"><figcaption>From identification to RMMM</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Process</th>
+<th>Result (ACP 2014)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Risk management planning</td>
+<td>risk management plan</td>
+</tr>
+<tr>
+<td>Identification</td>
+<td><strong>risk register</strong></td>
+</tr>
+<tr>
+<td><strong>Qualitative</strong> analysis</td>
+<td>list ranked high, moderate, low</td>
+</tr>
+<tr>
+<td><strong>Quantitative</strong> analysis</td>
+<td>numbers for reaching the goals</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="1-identify">1. Identify</h3>
+<p>Brainstorming, interviews, SWOT, Delphi, checklist. <strong>A risk
+calculator is not a technique for gathering information</strong> (ACP
+2014).</p>
+<p><strong>Risk conditions by knowledge area</strong> (ACP 2014):
+integration: poor resource allocation. Scope: poor definition. Time:
+early release of competing products. Cost: inadequate productivity.</p>
+<h3 id="2-project-rate-the-risk">2. Project: rate the risk</h3>
+<p>Set a scale of likelihood, describe the consequences, estimate the
+impact, judge the accuracy. <strong>"Eliminate all risks before the
+start" is not a step</strong> (ACP 2024).</p>
+<p><strong>The risk table is sorted by probability and impact</strong>
+(ACP 2011). A <strong>cut-off line</strong> separates the risks that get
+attention.</p>
+<figure><img src="diagrams/risk-matrix.svg" alt="Probability and impact"><figcaption>Probability and impact</figcaption></figure>
+<blockquote>
+<p><strong>Risk exposure RE = P × C</strong></p>
+</blockquote>
+<p><strong>Worked example:</strong> 60 components should be reused, but
+only 70% fit. 18 must be built new: 18 × 100 lines × 14 dollars = 25,200
+dollars. Probability 80%.</p>
+<p>RE = 0.80 × 25,200 = <strong>20,160</strong> dollars.</p>
+<ul>
+<li><strong>Leverage</strong> = (exposure before − exposure after) /
+cost of the step. It should be above 1.</li>
+<li><strong>Sensitivity analysis shows the effects of a change of one or
+more variables on the outcome</strong> (ACP 2014).</li>
+<li><strong>Monte Carlo:</strong> many simulated runs. <strong>Decision
+tree:</strong> expected values.</li>
+</ul>
+<p><em>Qualitative or quantitative?</em> Qualitative ranks with a
+matrix, quantitative calculates. The quantitative one comes
+<strong>after</strong> the qualitative one.</p>
+<h3 id="3-refine">3. Refine</h3>
+<p>A general risk is divided into detailed ones, in the form
+<strong>condition, transition, consequence</strong> (CTC).</p>
+<h3 id="4-rmmm">4. RMMM</h3>
+<p><strong>Both planning and mitigation prepare the answer to a
+risk</strong> (ACP 2024: both statements true).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Example: staff turnover</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mitigation</strong></td>
+<td>find and reduce the causes, spread knowledge, name backups</td>
+</tr>
+<tr>
+<td><strong>Monitoring</strong></td>
+<td>watch mood, pay, offers of other firms</td>
+</tr>
+<tr>
+<td><strong>Management</strong></td>
+<td>shift resources, hand over knowledge</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>A plan to overcome the risk is the mitigation plan</strong>
+(ACP 2011).</li>
+<li><strong>"Train teams not to take risk" is not a common step</strong>
+(ACP 2014).</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Avoid</td>
+<td>change the plan so that it cannot occur</td>
+</tr>
+<tr>
+<td>Mitigate</td>
+<td>lower probability or impact</td>
+</tr>
+<tr>
+<td>Transfer</td>
+<td>insurance, contract</td>
+</tr>
+<tr>
+<td>Accept</td>
+<td>keep a reserve</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="safety-and-hazards">Safety and hazards</h2>
+<p><strong>Hazard analysis looks for hazards that can make the entire
+system fail</strong> (ACP 2011).</p>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two characteristics</td>
+<td>uncertainty, loss</td>
+</tr>
+<tr>
+<td>Reactive</td>
+<td>wait until it is a problem</td>
+</tr>
+<tr>
+<td>Not a business risk (top five)</td>
+<td>technical</td>
+</tr>
+<tr>
+<td>Four components</td>
+<td>performance, cost, support, schedule</td>
+</tr>
+<tr>
+<td>Risk table sorted by</td>
+<td>probability and impact</td>
+</tr>
+<tr>
+<td>Exposure</td>
+<td>P × C</td>
+</tr>
+<tr>
+<td>Effect of changed variables</td>
+<td>sensitivity analysis</td>
+</tr>
+<tr>
+<td>Bought part performs badly</td>
+<td>product risk</td>
+</tr>
+<tr>
+<td>Database too slow</td>
+<td>technology risk</td>
+</tr>
+<tr>
+<td>Plan against a risk</td>
+<td>mitigation plan</td>
+</tr>
+<tr>
+<td>Result of identification</td>
+<td>risk register</td>
+</tr>
+<tr>
+<td>Not a step of projection</td>
+<td>eliminate all risks</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>A risk has a probability below 100% and a loss.</li>
+<li>Mitigation acts before, the contingency plan after the event.</li>
+<li>Exposure = probability × cost. A rare risk can still be the
+greatest.</li>
+<li>Qualitative ranks, quantitative calculates.</li>
+<li>Risk management goes on through the whole project.</li>
+</ul>
+</div>

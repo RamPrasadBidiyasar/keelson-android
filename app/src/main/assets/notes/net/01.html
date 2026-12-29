@@ -1,0 +1,595 @@
+<div class="chap-head"><div class="chap-num">01</div><div><div class="chap-kicker">Chapter 1</div><h1>Network architecture, layers, topology and switching</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> A network moves data between
+machines. <strong>Layers</strong> divide the work, the
+<strong>topology</strong> is the shape, and <strong>switching</strong>
+decides how data get through.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 35 questions, 2 in Programmer 2024
+and <strong>8 in ACP 2024</strong>. Favourites: which layer does what,
+links in a mesh, circuit against packet switching, names of the data
+units.</p>
+<h2 id="types-of-networks">Types of networks</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Area</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PAN</strong></td>
+<td>a few metres</td>
+<td>phone and headset (Bluetooth)</td>
+</tr>
+<tr>
+<td><strong>LAN</strong></td>
+<td>building, campus</td>
+<td>office Ethernet</td>
+</tr>
+<tr>
+<td><strong>MAN</strong></td>
+<td>a city</td>
+<td>cable TV network</td>
+</tr>
+<tr>
+<td><strong>WAN</strong></td>
+<td>country, world</td>
+<td>bank network; the Internet</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>A LAN has a <strong>higher data rate</strong> and <strong>less
+delay</strong> than a WAN.</li>
+<li><strong>Internetwork:</strong> networks joined by routers.
+<strong>Intranet:</strong> Internet technology for insiders only.
+<strong>Extranet:</strong> also for chosen partners.</li>
+<li><strong>Client-server:</strong> dedicated servers, central control.
+<strong>Peer-to-peer:</strong> all equal, good for a few machines.</li>
+<li><strong>ARPANET</strong> (1969) was the first large packet-switched
+network.</li>
+</ul>
+<p><strong>The structure of a WAN:</strong> <strong>hosts</strong> run
+the programs. The <strong>subnet</strong> (lines + routers) carries the
+packets.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sent to</th>
+<th>Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>one machine</td>
+<td><strong>Unicast</strong></td>
+</tr>
+<tr>
+<td>all</td>
+<td><strong>Broadcast</strong></td>
+</tr>
+<tr>
+<td>all members of a group</td>
+<td><strong>Multicast</strong></td>
+</tr>
+<tr>
+<td>the nearest member of a group</td>
+<td><strong>Anycast</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>A <strong>broadcast link</strong> is shared by all. A
+<strong>point-to-point link</strong> joins two machines.</p>
+<h2 id="protocols-and-standards">Protocols and standards</h2>
+<p>A <strong>protocol</strong> is a set of rules for communication. Its
+three elements:</p>
+<ul>
+<li><strong>Syntax:</strong> the format. <strong>Semantics:</strong> the
+meaning of each part. <strong>Timing:</strong> when and how fast.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Body</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ISO</strong></td>
+<td>OSI model</td>
+</tr>
+<tr>
+<td><strong>IEEE</strong></td>
+<td>LANs: 802.3, 802.11</td>
+</tr>
+<tr>
+<td><strong>IETF</strong></td>
+<td>Internet protocols, published as <strong>RFCs</strong></td>
+</tr>
+<tr>
+<td><strong>ITU-T</strong></td>
+<td>telephone and data networks: V and X series</td>
+</tr>
+<tr>
+<td><strong>W3C</strong></td>
+<td>web standards</td>
+</tr>
+<tr>
+<td><strong>ICANN</strong></td>
+<td>domain names, blocks of IP addresses</td>
+</tr>
+<tr>
+<td><strong>FCC</strong></td>
+<td>US <strong>regulator</strong> of interstate and international
+communication (Programmer 2011)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>De jure:</strong> by an official body. <strong>De
+facto:</strong> by wide use.</p>
+<h2 id="topologies">Topologies</h2>
+<figure><img src="diagrams/topologies.svg" alt="Topologies and their links"><figcaption>Topologies and their links</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Good</th>
+<th>Bad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mesh</strong></td>
+<td><strong>most reliable</strong>, private, no sharing</td>
+<td>most cable and ports</td>
+</tr>
+<tr>
+<td><strong>Star</strong></td>
+<td>one bad cable cuts off one device; faults easy to find</td>
+<td><strong>hub fails: all stop</strong></td>
+</tr>
+<tr>
+<td><strong>Bus</strong></td>
+<td>least cable, cheap</td>
+<td><strong>a cut in the backbone stops all</strong>; faults hard to
+find</td>
+</tr>
+<tr>
+<td><strong>Ring</strong></td>
+<td>simple, faults easy to locate</td>
+<td>one station can stop a simple ring</td>
+</tr>
+<tr>
+<td><strong>Tree</strong></td>
+<td>easy to extend</td>
+<td>top hub is critical</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Ring:</strong> each device has a <strong>repeater</strong>;
+a frame goes from station to station; the medium is shared, so access
+must be controlled. There is <strong>no central hub</strong> (ACP
+2024).</li>
+<li><strong>Bus:</strong> <strong>terminators</strong> absorb the
+signal, so that it does not reflect.</li>
+<li><strong>Physical against logical:</strong> Ethernet with a hub is
+physically a <strong>star</strong>, logically a <strong>bus</strong>.
+Token ring with a MAU is physically a star, logically a
+<strong>ring</strong>.</li>
+</ul>
+<h3 id="counting-links">Counting links</h3>
+<p><strong>Full mesh of n devices:</strong> links = <strong>n(n −
+1)/2</strong>, ports on each = <strong>n − 1</strong>.</p>
+<p><em>Example (Programmer 2013):</em> 99 devices: each needs
+<strong>98</strong> ports. Links: 99 × 98 / 2 = 4,851.</p>
+<p><em>Example (Programmer 2024):</em> four bus segments joined in a
+mesh through A1, B1, C1 and D1. Only the <strong>4 joined
+points</strong> count: 4 × 3 / 2 = <strong>6</strong>.</p>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: ports or links?</strong> n − 1 is for
+<strong>one</strong> device. n(n − 1)/2 is for the
+<strong>whole</strong> network.</p>
+</blockquote>
+<h2 id="layers">Layers</h2>
+<p>Each layer <strong>offers services</strong> to the layer above and
+hides how it does them. So Ethernet can be replaced by Wi-Fi without
+touching the browser.</p>
+<ul>
+<li><strong>Protocol:</strong> between <strong>peers</strong> (same
+layer, two machines). <strong>Interface:</strong> between neighbouring
+layers in <strong>one</strong> machine.</li>
+<li><strong>Service:</strong> <em>what</em> a layer does.
+<strong>SAP:</strong> the point where the upper layer gets it.</li>
+<li><strong>Architecture:</strong> the set of layers and protocols.</li>
+<li>Real data move only through the <strong>physical medium</strong>.
+All other peer talk is virtual.</li>
+</ul>
+<figure><img src="diagrams/osi-tcpip.svg" alt="OSI and TCP/IP side by side"><figcaption>OSI and TCP/IP side by side</figcaption></figure>
+<p><strong>OSI = Open Systems Interconnection</strong>, seven layers,
+from ISO. From the bottom: <strong>P</strong>lease <strong>D</strong>o
+<strong>N</strong>ot <strong>T</strong>hrow <strong>S</strong>ausage
+<strong>P</strong>izza <strong>A</strong>way.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Work</th>
+<th>Address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>7 Application</strong></td>
+<td>mail, files, web, <strong>terminal emulation</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>6 Presentation</strong></td>
+<td><strong>encryption</strong>, compression, translation of codes</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>5 Session</strong></td>
+<td><strong>dialogue control, token management</strong>,
+checkpoints</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>4 Transport</strong></td>
+<td><strong>end to end</strong>, process to process; segments,
+reliability, flow control</td>
+<td>port</td>
+</tr>
+<tr>
+<td><strong>3 Network</strong></td>
+<td><strong>routing</strong>, logical addresses, host to host</td>
+<td>IP</td>
+</tr>
+<tr>
+<td><strong>2 Data link</strong></td>
+<td><strong>framing</strong>, error and flow control on one link, access
+to the medium</td>
+<td>MAC</td>
+</tr>
+<tr>
+<td><strong>1 Physical</strong></td>
+<td>bits, voltages, connectors</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Error and flow control</strong> appear in <strong>data
+link</strong> (one link) and <strong>transport</strong> (end to
+end).</li>
+<li><strong>Address and flow control mechanisms</strong> are alike in
+<strong>network and transport</strong> (ACP 2024).</li>
+<li><strong>Router:</strong> layers <strong>1, 2 and 3</strong>
+(Programmer 2013). Layers 4 to 7 run only on the end systems.</li>
+<li>The network layer in practice: <strong>IP, X.25 packet
+layer</strong> (Programmer 2013).</li>
+</ul>
+<figure><img src="diagrams/layers-on-the-way.svg" alt="A router uses only three layers"><figcaption>A router uses only three layers</figcaption></figure>
+<p>At the router the <strong>frame is new</strong> (new MAC addresses),
+but the <strong>IP addresses stay</strong>.</p>
+<h3 id="encapsulation">Encapsulation</h3>
+<figure><img src="diagrams/encapsulation.svg" alt="Each layer adds its header"><figcaption>Each layer adds its header</figcaption></figure>
+<p>Order when sending: <strong>segment, packet, frame, bits</strong>
+(ACP 2024). In the Internet the application unit is a
+<strong>message</strong> (Programmer 2011). A <strong>PDU</strong> is
+the unit of a layer. The <strong>header</strong> holds addresses and
+control data. Only the data link layer normally adds a
+<strong>trailer</strong>.</p>
+<p><strong>Overhead (Programmer 2013):</strong> n layers, h bytes of
+header each, message M. Share of headers = <strong>nh / (M +
+nh)</strong>.</p>
+<p><em>Example:</em> 5 layers, 20 bytes, M = 400: 100 / 500 =
+<strong>20%</strong>.</p>
+<h3 id="tcpip">TCP/IP</h3>
+<p>A <strong>suite of protocols</strong>, not one protocol. Four layers.
+The lowest is <strong>network access</strong> (host-to-network).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>OSI</th>
+<th>TCP/IP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layers</td>
+<td>7</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Session, presentation</td>
+<td>separate</td>
+<td>inside the application</td>
+</tr>
+<tr>
+<td>Made</td>
+<td>model first</td>
+<td>protocols first</td>
+</tr>
+<tr>
+<td>Network layer</td>
+<td>connectionless and with connection</td>
+<td><strong>connectionless only</strong> (IP)</td>
+</tr>
+<tr>
+<td>Transport layer</td>
+<td>with connection only</td>
+<td><strong>both</strong>: TCP, UDP</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Protocols and their layers</strong> (matching asked in ACP
+2014):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Protocols and methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application</td>
+<td>HTTP, <strong>FTP</strong>, SMTP, DNS, TELNET</td>
+</tr>
+<tr>
+<td>Transport</td>
+<td>TCP, UDP</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>IP, ICMP, <strong>CIDR</strong>, routing such as
+<strong>RIP</strong>, OSPF</td>
+</tr>
+<tr>
+<td>Data link</td>
+<td>Ethernet with <strong>CSMA/CD</strong>, HDLC, PPP</td>
+</tr>
+</tbody>
+</table></div>
+<p>RIP's messages travel inside UDP, but its job is routing, so papers
+count it to the network layer.</p>
+<h2 id="kinds-of-service">Kinds of service</h2>
+<p><strong>Connection-oriented:</strong> set up, use, release, like the
+telephone. <strong>Connectionless:</strong> each item with its full
+address, like the post. Either can be reliable or not.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Example (ACP 2024)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reliable <strong>byte</strong> stream</td>
+<td><strong>movie download</strong></td>
+</tr>
+<tr>
+<td>Reliable <strong>message</strong> stream</td>
+<td>sequence of pages</td>
+</tr>
+<tr>
+<td>Unreliable connection</td>
+<td><strong>voice over IP</strong></td>
+</tr>
+<tr>
+<td>Unreliable datagram</td>
+<td><strong>junk mail</strong></td>
+</tr>
+<tr>
+<td>Acknowledged datagram</td>
+<td><strong>text messaging</strong></td>
+</tr>
+<tr>
+<td>Request-reply</td>
+<td>database query</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>A <strong>message</strong> stream keeps the boundaries of messages,
+a <strong>byte</strong> stream does not.</li>
+<li>Connectionless suits <strong>short question and answer: DNS</strong>
+(ACP 2014).</li>
+</ul>
+<h2 id="switching">Switching</h2>
+<figure><img src="diagrams/switching-times.svg" alt="The three kinds on a time line"><figcaption>The three kinds on a time line</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Circuit</th>
+<th>Datagram</th>
+<th>Virtual circuit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Set-up</td>
+<td>yes</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Path</td>
+<td><strong>dedicated</strong></td>
+<td>each packet its own</td>
+<td>fixed, but <strong>shared</strong></td>
+</tr>
+<tr>
+<td>Address</td>
+<td>only at set-up</td>
+<td>full address in each packet</td>
+<td>short <strong>VCI</strong> in each packet</td>
+</tr>
+<tr>
+<td>Order</td>
+<td>kept</td>
+<td>may change</td>
+<td>kept</td>
+</tr>
+<tr>
+<td>Delay</td>
+<td>constant</td>
+<td>varies</td>
+<td>varies</td>
+</tr>
+<tr>
+<td>Congestion</td>
+<td>at set-up</td>
+<td>at any packet</td>
+<td>at any packet, can be planned for</td>
+</tr>
+<tr>
+<td>Router fails</td>
+<td>circuit lost</td>
+<td>next packets go around</td>
+<td>all its circuits lost</td>
+</tr>
+<tr>
+<td>Layer</td>
+<td><strong>physical</strong> (ACP 2024)</td>
+<td>network</td>
+<td>often data link</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>telephone</td>
+<td>IP</td>
+<td>X.25, Frame Relay, ATM</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Circuit:</strong> all data take the <strong>same
+path</strong> (ACP 2011). Several calls get <strong>separate physical
+paths</strong> or channels (Programmer 2024). Idle time is wasted.</li>
+<li><strong>Message switching:</strong> the <strong>whole
+message</strong> is stored at each node (<strong>store and
+forward</strong>), like the telegraph. No limit on size, so much
+storage.</li>
+<li><strong>Packet switching:</strong> pieces of limited size.
+<strong>Better use of the links</strong> (ACP 2014), but variable delay
+(<strong>jitter</strong>).</li>
+</ul>
+<h3 id="times">Times</h3>
+<p>L bits per packet, R bit/s, k links, n packets, without
+propagation:</p>
+<ul>
+<li>One packet, store and forward: <strong>k × L/R</strong></li>
+<li>n packets: <strong>(k + n − 1) × L/R</strong></li>
+<li>Circuit: set-up + <strong>all bits / R</strong> once</li>
+</ul>
+<p><em>Example:</em> 40,000 bits, 1 Mbps, 3 links.</p>
+<ol type="1">
+<li>Message switching: 3 × 40 ms = <strong>120 ms</strong></li>
+<li>Five packets of 8,000 bits: (3 + 5 − 1) × 8 ms = <strong>56
+ms</strong></li>
+</ol>
+<p>With propagation, add one delay per link. Very small packets are bad
+again, because headers dominate.</p>
+<h3 id="inside-a-switch">Inside a switch</h3>
+<p><strong>Crossbar:</strong> N × N crosspoints, never blocks.
+<strong>Three-stage switch:</strong> fewer crosspoints, but may
+block.</p>
+<figure><img src="diagrams/three-stage.svg" alt="A three-stage switch"><figcaption>A three-stage switch</figcaption></figure>
+<p><em>Example (ACP 2024):</em> N = 200, n = 20, k = 4. 2 × 4 × 200 + 4
+× (200/20)² = 1,600 + 400 = <strong>2,000</strong>, instead of 40,000.
+Only 4 of the 20 lines of a group can be in use at once.</p>
+<p><strong>Clos:</strong> no blocking if <strong>k ≥ 2n − 1</strong>.
+Good choice: n = √(N/2). For N = 200: n = 10, k = 19, crosspoints
+15,200.</p>
+<p><strong>Time division:</strong> a <strong>TSI</strong> (time-slot
+interchange) writes slots to memory and reads them in another order. No
+crosspoints, but delay.</p>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OSI stands for</td>
+<td>Open Systems Interconnection</td>
+</tr>
+<tr>
+<td>Links in a full mesh</td>
+<td>n(n − 1)/2</td>
+</tr>
+<tr>
+<td>Ports per device</td>
+<td>n − 1</td>
+</tr>
+<tr>
+<td>Most reliable topology</td>
+<td>Mesh</td>
+</tr>
+<tr>
+<td>Encryption, compression</td>
+<td>Presentation</td>
+</tr>
+<tr>
+<td>Dialogue, tokens</td>
+<td>Session</td>
+</tr>
+<tr>
+<td>End-to-end layer</td>
+<td>Transport</td>
+</tr>
+<tr>
+<td>Routing</td>
+<td>Network</td>
+</tr>
+<tr>
+<td>Framing</td>
+<td>Data link</td>
+</tr>
+<tr>
+<td>Order of units</td>
+<td>Segment, packet, frame, bits</td>
+</tr>
+<tr>
+<td>Router works in</td>
+<td>Layers 1 to 3</td>
+</tr>
+<tr>
+<td>Lowest TCP/IP layer</td>
+<td>Network access</td>
+</tr>
+<tr>
+<td>Circuit switching at</td>
+<td>Physical layer</td>
+</tr>
+<tr>
+<td>Share of headers</td>
+<td>nh / (M + nh)</td>
+</tr>
+<tr>
+<td>Crosspoints, three stages</td>
+<td>2kN + k(N/n)²</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Data link is node to node, network is host to host, transport is
+process to process.</li>
+<li>MAC addresses change at every router. IP addresses stay.</li>
+<li>A circuit reserves its path. A virtual circuit fixes the path but
+shares it.</li>
+<li>TCP/IP is a suite. Its network layer has no connections.</li>
+</ul>
+</div>

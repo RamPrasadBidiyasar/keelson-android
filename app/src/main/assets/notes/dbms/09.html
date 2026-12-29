@@ -1,0 +1,327 @@
+<div class="chap-head"><div class="chap-num">09</div><div><div class="chap-kicker">Chapter 9</div><h1>Query processing and optimisation</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> One SQL query can be run in
+many ways that give the <strong>same answer</strong> at very different
+costs. The optimiser picks a <strong>cheap</strong> one.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 3 questions: the order of the steps
+(2014), the goal of optimisation and the reason why join order matters
+(both 2024). Costs of joins are the natural next step, so they are
+covered here too.</p>
+<h2 id="the-steps">The steps</h2>
+<figure><img src="diagrams/query-steps.svg" alt="The steps from SQL text to the result"><figcaption>The steps from SQL text to the result</figcaption></figure>
+<p><strong>SQL statement, parse, validate, optimise, generate the
+execution</strong> (ACP 2014).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parser</td>
+<td>Checks the syntax, makes the internal form</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>Checks names and types in the <strong>catalogue</strong></td>
+</tr>
+<tr>
+<td><strong>Optimiser</strong></td>
+<td>Finds the most efficient plan (ACP 2024)</td>
+</tr>
+<tr>
+<td>Evaluation engine</td>
+<td>Runs the plan</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>A <strong>query tree</strong> has relations at the leaves and
+operations inside.</li>
+<li>An <strong>execution plan</strong> also names the algorithm for each
+operation. <code>EXPLAIN</code> shows it.</li>
+<li>The main cost is the number of <strong>disk accesses</strong>.</li>
+</ul>
+<h2 id="optimisation">Optimisation</h2>
+<figure><img src="diagrams/push-selection.svg" alt="Moving the selection below the join makes the join smaller"><figcaption>Moving the selection below the join makes the join smaller</figcaption></figure>
+<h3 id="rules-that-nearly-always-help">Rules that nearly always
+help</h3>
+<ol type="1">
+<li>Do <strong>selections</strong> as early as possible.</li>
+<li>Do <strong>projections</strong> early, but keep the columns that are
+needed later.</li>
+<li>Replace a product and a selection with a <strong>join</strong>.</li>
+<li>Do the join with the <strong>smallest result</strong> first.</li>
+</ol>
+<p><strong>Equivalent</strong> expressions give the same rows on every
+legal database. For example σ_p(R ⋈ S) = σ_p(R) ⋈ S, if <em>p</em> uses
+only attributes of R.</p>
+<h3 id="rules-or-costs">Rules or costs</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Heuristic (rule-based)</th>
+<th>Cost-based</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fixed rules</td>
+<td>Compares estimated costs</td>
+</tr>
+<tr>
+<td>No statistics</td>
+<td>Needs <strong>statistics</strong>: rows, blocks, different
+values</td>
+</tr>
+</tbody>
+</table></div>
+<p>Old statistics lead to a slow plan, never to a wrong answer.
+<code>ANALYZE</code> renews them in PostgreSQL.</p>
+<h3 id="join-order">Join order</h3>
+<p>The order changes the size of the <strong>intermediate
+results</strong> (ACP 2024). It does <strong>not</strong> change the
+final result.</p>
+<ul>
+<li>Orders for <em>n</em> relations: (2(n − 1))! / (n − 1)!. For n = 3:
+12. For n = 4: 120.</li>
+<li><strong>Left-deep</strong> trees only: n!. The right input is always
+a stored relation, so results can be passed on directly.</li>
+</ul>
+<h2 id="estimating-sizes">Estimating sizes</h2>
+<p>R has 10,000 rows, A has 25 different values and B has 50.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Rows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A = 1</td>
+<td>10000 / 25 = 400</td>
+</tr>
+<tr>
+<td>B = 2</td>
+<td>10000 / 50 = 200</td>
+</tr>
+<tr>
+<td>A = 1 AND B = 2</td>
+<td>10000 / (25 × 50) = 8</td>
+</tr>
+<tr>
+<td>A = 1 OR B = 2</td>
+<td>400 + 200 − 8 = 592</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Selectivity</strong> is the fraction of rows that
+qualify.</li>
+<li>Join on B: rows(R) × rows(S) / the larger number of different B
+values.</li>
+<li>If B is the key of R and a foreign key of S without nulls, the join
+has exactly as many rows as <strong>S</strong>.</li>
+</ul>
+<h2 id="finding-rows">Finding rows</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Block accesses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linear scan, <em>b</em> blocks</td>
+<td>b; for a key b / 2 on average</td>
+</tr>
+<tr>
+<td>B+ tree of height h, one record</td>
+<td>h + 1</td>
+</tr>
+<tr>
+<td>Clustering index, records in <em>m</em> blocks</td>
+<td>h + m</td>
+</tr>
+<tr>
+<td>Secondary index, <em>n</em> records</td>
+<td>up to <strong>h + n</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="warn">
+<p><strong>⚠️ An index is not always faster</strong> A file has 100
+blocks. A secondary index of height 2 finds 300 records in different
+places: up to 302 accesses. The full scan needs only 100.</p>
+</blockquote>
+<ul>
+<li>A AND B with two indexes: <strong>intersect</strong> the pointer
+lists.</li>
+<li>A OR B: <strong>union</strong> of the lists, but only if
+<strong>both</strong> have an index. Otherwise scan.</li>
+</ul>
+<h2 id="join-algorithms">Join algorithms</h2>
+<p>R has 1,000 rows in 50 blocks, S has 4,000 rows in 200 blocks. R is
+the outer relation.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Block transfers</th>
+<th>Here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nested loop</td>
+<td>rows(R) × b(S) + b(R)</td>
+<td>200,050</td>
+</tr>
+<tr>
+<td><strong>Block nested loop</strong></td>
+<td>b(R) × b(S) + b(R)</td>
+<td>10,050</td>
+</tr>
+<tr>
+<td>R fits in memory</td>
+<td>b(R) + b(S)</td>
+<td>250</td>
+</tr>
+<tr>
+<td><strong>Merge join</strong>, sorted inputs</td>
+<td>b(R) + b(S)</td>
+<td>250</td>
+</tr>
+<tr>
+<td><strong>Hash join</strong></td>
+<td>3 × (b(R) + b(S))</td>
+<td>750</td>
+</tr>
+<tr>
+<td>Indexed nested loop</td>
+<td>b(R) + rows(R) × c</td>
+<td>c = cost of one lookup</td>
+</tr>
+</tbody>
+</table></div>
+<p>With M memory blocks, block nested loop takes ⌈b(R) / (M − 2)⌉ × b(S)
++ b(R).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Condition</th>
+<th>Best when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nested loop</td>
+<td><strong>any</strong></td>
+<td>inputs are very small</td>
+</tr>
+<tr>
+<td>Indexed nested loop</td>
+<td>mainly equality</td>
+<td>few outer rows, index on the <strong>inner</strong> relation</td>
+</tr>
+<tr>
+<td>Merge join</td>
+<td>equality</td>
+<td>inputs are already <strong>sorted</strong></td>
+</tr>
+<tr>
+<td>Hash join</td>
+<td><strong>equality only</strong></td>
+<td>inputs are large and unsorted</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>In a block nested loop, the <strong>smaller</strong> relation goes
+outside.</li>
+<li>In a hash join, the <strong>smaller</strong> relation builds the
+hash table.</li>
+</ul>
+<h2 id="external-merge-sort">External merge sort</h2>
+<p>For a relation that does not fit in memory. M = memory blocks.</p>
+<ol type="1">
+<li>Read M blocks, sort them, write a <strong>run</strong> of M blocks.
+This gives ⌈b / M⌉ runs.</li>
+<li>Merge up to <strong>M − 1</strong> runs at a time, since one block
+is for output.</li>
+<li>Repeat until one run is left.</li>
+</ol>
+<p><em>Example:</em> 100 blocks, M = 5. Runs: 20, then 5, then 2, then
+1. That is 1 + 3 = <strong>4 passes</strong>. If each pass reads and
+writes everything: 2 × 100 × 4 = 800 transfers.</p>
+<p>DISTINCT, GROUP BY and UNION also use <strong>sorting or
+hashing</strong>.</p>
+<h2 id="materialisation-and-pipelining">Materialisation and
+pipelining</h2>
+<ul>
+<li><strong>Materialisation:</strong> each intermediate result is stored
+first.</li>
+<li><strong>Pipelining:</strong> rows go to the next step while they are
+being made. Sorting and building a hash table <strong>block</strong> the
+pipeline.</li>
+</ul>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steps</td>
+<td>Parse, validate, optimise, execute</td>
+</tr>
+<tr>
+<td>Goal of optimisation</td>
+<td>Most efficient way to run the query</td>
+</tr>
+<tr>
+<td>Why join order matters</td>
+<td>Size of intermediate results</td>
+</tr>
+<tr>
+<td>First heuristic</td>
+<td>Selections early</td>
+</tr>
+<tr>
+<td>Join for any condition</td>
+<td>Nested loop</td>
+</tr>
+<tr>
+<td>Join for equality only</td>
+<td>Hash join</td>
+</tr>
+<tr>
+<td>Join on sorted inputs</td>
+<td>Merge join</td>
+</tr>
+<tr>
+<td>Runs merged at once</td>
+<td>M − 1</td>
+</tr>
+<tr>
+<td>Join orders for n relations</td>
+<td>(2(n − 1))! / (n − 1)!</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>All plans give the same answer. Only the cost differs.</li>
+<li>Make intermediate results small, as early as possible.</li>
+<li>Block nested loop: smaller relation outside. Hash join: smaller
+relation in memory.</li>
+<li>A secondary index is good for few rows, a full scan for many.</li>
+</ul>
+</div>

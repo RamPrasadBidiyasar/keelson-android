@@ -1,0 +1,318 @@
+<div class="chap-head"><div class="chap-num">05</div><div><div class="chap-kicker">Chapter 5</div><h1>Bridges, spanning tree and routing</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> <strong>Bridges</strong>
+join LANs by MAC address and need a <strong>spanning tree</strong>
+against loops. <strong>Routers</strong> join networks by IP address and
+need a <strong>routing protocol</strong>.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 12 questions. Favourites: the
+purpose of the spanning tree, number of trees, root bridge, OSPF,
+broadcasting.</p>
+<h2 id="devices">Devices</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Device</th>
+<th>Layer</th>
+<th>Looks at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Repeater, hub</strong></td>
+<td>1</td>
+<td>nothing, repeats bits</td>
+</tr>
+<tr>
+<td><strong>Bridge, switch</strong></td>
+<td>2</td>
+<td><strong>MAC address</strong></td>
+</tr>
+<tr>
+<td><strong>Router</strong></td>
+<td>3</td>
+<td><strong>IP address</strong></td>
+</tr>
+<tr>
+<td><strong>Gateway</strong></td>
+<td>up to 7</td>
+<td>translates protocols</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Router:</strong> <strong>connects networks</strong> (ACP
+2011). Does <strong>filtering, path selection and switching of
+packets</strong> (ACP 2011).</li>
+<li><strong>Trap (Programmer 2011):</strong> "a bridge uses IP addresses
+and a router MAC addresses" is <strong>wrong</strong>; it is the other
+way round.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Collision domains</th>
+<th>Broadcast domains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hub, n ports</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Switch, n ports</td>
+<td><strong>n</strong></td>
+<td>1</td>
+</tr>
+<tr>
+<td>Router, n ports</td>
+<td>n</td>
+<td><strong>n</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>VLAN</strong> (802.1Q): divides a switch into several
+broadcast domains. A 4-byte tag names the VLAN (12 bits).</p>
+<h3 id="how-a-transparent-bridge-works">How a transparent bridge
+works</h3>
+<ol type="1">
+<li><strong>Learn:</strong> note the <strong>source</strong> address and
+the port</li>
+<li><strong>Look up</strong> the destination</li>
+<li>Known, other port: <strong>forward</strong>. Known, same port:
+<strong>discard</strong>. Unknown: <strong>flood</strong> to all other
+ports</li>
+</ol>
+<p><strong>Store-and-forward</strong> checks the CRC first.
+<strong>Cut-through</strong> is faster, but passes bad frames on.</p>
+<h2 id="spanning-tree">Spanning tree</h2>
+<p>Two paths between LANs are good for safety, but frames would
+<strong>circle for ever</strong>. The spanning tree algorithm is used
+<strong>to avoid loops</strong> (Programmer 2011 and 2013).</p>
+<figure><img src="diagrams/spanning-tree.svg" alt="Two links are blocked"><figcaption>Two links are blocked</figcaption></figure>
+<ol type="1">
+<li>Bridges exchange <strong>BPDUs</strong></li>
+<li>The <strong>lowest bridge ID</strong> (priority, then MAC address)
+becomes the <strong>root</strong>: always <strong>exactly one</strong>,
+even with 10 switches (ACP 2011)</li>
+<li>Each other bridge has one <strong>root port</strong>: the cheapest
+way to the root</li>
+<li>Each segment has one <strong>designated port</strong></li>
+<li>All other ports are <strong>blocked</strong> until something
+fails</li>
+</ol>
+<ul>
+<li>States: blocking, listening, learning, forwarding.</li>
+<li>n nodes: the tree has <strong>n − 1</strong> links.</li>
+<li><strong>Number of spanning trees of a complete graph:
+n^(n−2)</strong>. For 5 vertices: 5³ = <strong>125</strong> (Programmer
+2024).</li>
+</ul>
+<h2 id="broadcast-routing">Broadcast routing</h2>
+<p><strong>Broadcasting:</strong> a packet to <strong>all destinations
+simultaneously</strong> (ACP 2024).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Idea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distinct packets</td>
+<td>one for each destination; wasteful</td>
+</tr>
+<tr>
+<td><strong>Flooding</strong></td>
+<td>out of every line except the incoming one; robust, many copies</td>
+</tr>
+<tr>
+<td>Multidestination</td>
+<td>list of destinations in the packet</td>
+</tr>
+<tr>
+<td><strong>Spanning tree</strong></td>
+<td><strong>fewest packets</strong> (ACP 2024): n − 1</td>
+</tr>
+<tr>
+<td><strong>Reverse path forwarding</strong></td>
+<td>pass on only what came on the line towards the source</td>
+</tr>
+</tbody>
+</table></div>
+<p>Flooding needs a <strong>hop counter</strong> or a memory of packets
+seen. <strong>Multicast:</strong> hosts join a group with
+<strong>IGMP</strong>.</p>
+<h2 id="routing">Routing</h2>
+<p><strong>Routing</strong> builds the table,
+<strong>forwarding</strong> uses it. <strong>Static</strong> routes are
+fixed, <strong>dynamic</strong> ones adapt.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Distance vector</th>
+<th>Link state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tells</td>
+<td><strong>its whole table</strong></td>
+<td>only <strong>its own links</strong></td>
+</tr>
+<tr>
+<td>To</td>
+<td>neighbours</td>
+<td><strong>all</strong> routers, by flooding</td>
+</tr>
+<tr>
+<td>Algorithm</td>
+<td>Bellman-Ford</td>
+<td><strong>Dijkstra</strong></td>
+</tr>
+<tr>
+<td>Knows</td>
+<td>distance and next hop</td>
+<td>the whole map</td>
+</tr>
+<tr>
+<td>Problem</td>
+<td><strong>count to infinity</strong></td>
+<td>more memory and computing</td>
+</tr>
+<tr>
+<td>Example</td>
+<td><strong>RIP</strong></td>
+<td><strong>OSPF</strong> (Programmer 2013)</td>
+</tr>
+</tbody>
+</table></div>
+<figure><img src="diagrams/distance-vector.svg" alt="The network of ACP 2014 and the table of A"><figcaption>The network of ACP 2014 and the table of A</figcaption></figure>
+<p>ACP 2014 asked for this table with cost 1 for each link. The question
+was cancelled, because two options were the same.</p>
+<h3 id="distance-vector-rule">Distance vector rule</h3>
+<p>New distance = <strong>cost to the neighbour + the neighbour's
+distance</strong>. Take the smallest.</p>
+<p><em>Example:</em> neighbours A, I, H, K at costs 8, 10, 12, 6 report
+18, 31, 6, 31 to G: 26, 41, <strong>18</strong>, 37. Enter <strong>18
+via H</strong>.</p>
+<ul>
+<li>A <strong>longer</strong> path from another neighbour changes
+<strong>nothing</strong> (Programmer 2011).</li>
+<li>News from the <strong>present next hop</strong> is always taken,
+even if worse.</li>
+</ul>
+<p><strong>Count to infinity:</strong> bad news travels slowly. Cures: a
+small infinity (<strong>RIP: 16</strong>), <strong>split
+horizon</strong>, <strong>poison reverse</strong>.</p>
+<h3 id="link-state-steps">Link state steps</h3>
+<p>Meet the neighbours (HELLO), measure costs, build and
+<strong>flood</strong> the packets, compute with Dijkstra.</p>
+<p><em>Example:</em> A-B 2, A-C 5, B-C 1, B-D 7, C-D 3, C-E 8, D-E 2.
+From A: B 2, C 3, D 6, E <strong>8</strong> (A-B-C-D-E).</p>
+<h3 id="protocols">Protocols</h3>
+<p>An <strong>autonomous system</strong> (AS) is run by one
+administration.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Kind</th>
+<th>Method</th>
+<th>Carried by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RIP</strong></td>
+<td>interior</td>
+<td>distance vector, hops, <strong>at most 15</strong></td>
+<td>UDP 520, every 30 s</td>
+</tr>
+<tr>
+<td><strong>OSPF</strong></td>
+<td>interior</td>
+<td>link state, areas around <strong>area 0</strong></td>
+<td>IP protocol 89</td>
+</tr>
+<tr>
+<td><strong>BGP</strong></td>
+<td><strong>exterior</strong></td>
+<td><strong>path vector</strong>, policies</td>
+<td>TCP 179</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Why a spanning tree</td>
+<td>To avoid loops</td>
+</tr>
+<tr>
+<td>Root bridges with 10 switches</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Root is</td>
+<td>Lowest bridge ID</td>
+</tr>
+<tr>
+<td>Trees of a complete graph with 5 vertices</td>
+<td>125</td>
+</tr>
+<tr>
+<td>Spanning tree in broadcasting</td>
+<td>Fewest packets</td>
+</tr>
+<tr>
+<td>Broadcasting</td>
+<td>To all destinations at once</td>
+</tr>
+<tr>
+<td>Router</td>
+<td>Connects networks</td>
+</tr>
+<tr>
+<td>Bridge looks at</td>
+<td>MAC address</td>
+</tr>
+<tr>
+<td>OSPF</td>
+<td>Link state</td>
+</tr>
+<tr>
+<td>RIP</td>
+<td>Distance vector, 15 hops</td>
+</tr>
+<tr>
+<td>BGP</td>
+<td>Path vector</td>
+</tr>
+<tr>
+<td>Does not change the vector</td>
+<td>Longer path to a known destination</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Bridges learn from source addresses and flood unknown
+destinations.</li>
+<li>Switch ports separate collisions, router ports separate
+broadcasts.</li>
+<li>Distance vector: all it knows, to its neighbours. Link state: its
+neighbours, to all.</li>
+<li>Interior: RIP and OSPF. Exterior: BGP.</li>
+</ul>
+</div>

@@ -1,0 +1,329 @@
+<div class="chap-head"><div class="chap-num">11</div><div><div class="chap-kicker">Chapter 11</div><h1>Recovery</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> Write down every change in a
+<strong>log</strong> first. After a crash, <strong>undo</strong> what
+was not finished and <strong>redo</strong> what was committed.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 5 questions: the work of the
+recovery manager and the ARIES passes (both 2024), the log file, dirty
+blocks and shadow paging. All are direct.</p>
+<p>The <strong>recovery manager</strong> ensures <strong>atomicity and
+durability</strong> (ACP 2024).</p>
+<h2 id="failures">Failures</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Example</th>
+<th>What is lost</th>
+<th>Cure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Transaction</strong></td>
+<td>division by zero, deadlock victim</td>
+<td>nothing else</td>
+<td>undo this one</td>
+</tr>
+<tr>
+<td><strong>System crash</strong></td>
+<td>power failure</td>
+<td><strong>main memory</strong></td>
+<td>undo and redo from the log</td>
+</tr>
+<tr>
+<td><strong>Media</strong></td>
+<td>head crash</td>
+<td><strong>the disk</strong></td>
+<td>last backup, then redo from the log</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Volatile</strong> storage loses its data without power:
+cache, main memory.</li>
+<li><strong>Stable</strong> storage is assumed never to fail. It is
+approximated by several copies.</li>
+</ul>
+<h2 id="the-log">The log</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Record</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;T1 start&gt;</code></td>
+<td>T1 begins</td>
+</tr>
+<tr>
+<td><code>&lt;T1, A, 50, 80&gt;</code></td>
+<td>T1 changes A from <strong>50 (old)</strong> to <strong>80
+(new)</strong></td>
+</tr>
+<tr>
+<td><code>&lt;T1 commit&gt;</code></td>
+<td>T1 is committed</td>
+</tr>
+<tr>
+<td><code>&lt;checkpoint {T2}&gt;</code></td>
+<td>Checkpoint; T2 is active</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>A <strong>log file</strong> ensures <strong>atomicity</strong> (ACP
+2014).</li>
+<li><strong>Write-ahead logging (WAL):</strong> the log record reaches
+the disk <strong>before</strong> the changed data block.</li>
+<li>A transaction is committed when its <strong>commit record</strong>
+is on stable storage, even if its data blocks are not.</li>
+<li><strong>Undo</strong> writes old values, reading the log
+<strong>backwards</strong>. <strong>Redo</strong> writes new values,
+reading <strong>forwards</strong>.</li>
+<li>Both are <strong>idempotent</strong>: doing them twice does no
+harm.</li>
+</ul>
+<h2 id="deferred-and-immediate-update">Deferred and immediate
+update</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Deferred update</th>
+<th>Immediate update</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Database is changed</td>
+<td>only <strong>after</strong> the commit</td>
+<td>also <strong>before</strong> the commit</td>
+</tr>
+<tr>
+<td>After a crash</td>
+<td><strong>redo</strong> only</td>
+<td><strong>undo and redo</strong></td>
+</tr>
+<tr>
+<td>Old values in the log</td>
+<td>not needed</td>
+<td>needed</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="steal-and-force">Steal and force</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Meaning</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Steal</strong></td>
+<td>Uncommitted changes may go to disk</td>
+<td><strong>undo</strong></td>
+</tr>
+<tr>
+<td><strong>No-force</strong></td>
+<td>Changed blocks need not go to disk at commit</td>
+<td><strong>redo</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Steal with no-force needs both, but is the fastest in normal work.
+No-steal with force needs neither.</p>
+<h2 id="checkpoints">Checkpoints</h2>
+<p>At a checkpoint, the log and all changed blocks are written to disk.
+Recovery then needs only the later part of the log. A
+<strong>fuzzy</strong> checkpoint does not stop the transactions.</p>
+<figure><img src="diagrams/checkpoint.svg" alt="Which transactions are redone, undone or left alone after a crash"><figcaption>Which transactions are redone, undone or left alone after a crash</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Transaction</th>
+<th>After the crash</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Committed <strong>before</strong> the checkpoint</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>Committed <strong>after</strong> it</td>
+<td><strong>redo</strong></td>
+</tr>
+<tr>
+<td>Not committed</td>
+<td><strong>undo</strong>, also its changes from before the
+checkpoint</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="worked-example">Worked example</h3>
+<pre><code>&lt;T1 start&gt;
+&lt;T1, A, 50, 80&gt;
+&lt;T1 commit&gt;
+&lt;T2 start&gt;
+&lt;T2, B, 20, 30&gt;
+&lt;checkpoint {T2}&gt;
+&lt;T3 start&gt;
+&lt;T3, C, 60, 65&gt;
+&lt;T3 commit&gt;
+-- crash --</code></pre>
+<ul>
+<li>T1 committed before the checkpoint: nothing. A = 80.</li>
+<li>T3 committed after it: redo. C = 65.</li>
+<li>T2 has no commit: undo. B = 20.</li>
+</ul>
+<h2 id="shadow-paging">Shadow paging</h2>
+<p>A <strong>recovery technique</strong> without a log (Programmer
+2011).</p>
+<ul>
+<li>The <strong>shadow</strong> page table keeps pointing to the old
+pages. Changed pages go to new places, and the <strong>current</strong>
+page table points to them.</li>
+<li>Commit: one pointer is switched to the current table.</li>
+<li>For a single transaction it needs <strong>no undo and no
+redo</strong>.</li>
+<li>Drawbacks: pages are scattered, old pages must be collected, and it
+does not suit many concurrent transactions.</li>
+</ul>
+<p><em>The other half of that question:</em> a binary lock has
+<strong>two</strong> states, not three.</p>
+<h2 id="aries">ARIES</h2>
+<figure><img src="diagrams/aries.svg" alt="The three passes of ARIES over the log"><figcaption>The three passes of ARIES over the log</figcaption></figure>
+<p><strong>Analysis, redo, undo</strong> (Programmer 2024).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Pass</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Analysis</strong></td>
+<td>From the last checkpoint: active transactions and dirty pages at the
+crash</td>
+</tr>
+<tr>
+<td><strong>Redo</strong></td>
+<td>Repeats <strong>all</strong> missing changes, even of unfinished
+transactions</td>
+</tr>
+<tr>
+<td><strong>Undo</strong></td>
+<td>Rolls back the unfinished transactions, backwards</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>LSN</strong>: number of a log record.
+<strong>PageLSN</strong>: last record contained in the page.</li>
+<li><strong>Dirty page table</strong>: pages changed in the buffer but
+not on disk, each with its <strong>RecLSN</strong>. Redo starts at the
+<strong>smallest RecLSN</strong>.</li>
+<li>A record is <strong>skipped</strong> in redo if its page is not in
+the table, or its LSN is smaller than the RecLSN, or the PageLSN is
+equal or larger.</li>
+<li>Each undo writes a <strong>compensation log record</strong> (CLR),
+so nothing is undone twice.</li>
+</ul>
+<p>A <strong>dirty block</strong> has been updated in the buffer but not
+yet on disk (ACP 2014).</p>
+<h2 id="backups">Backups</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Contains</th>
+<th>Needed for recovery</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Full</strong></td>
+<td>everything</td>
+<td>itself</td>
+</tr>
+<tr>
+<td><strong>Differential</strong></td>
+<td>changes since the last <strong>full</strong> backup</td>
+<td>full + <strong>last</strong> differential</td>
+</tr>
+<tr>
+<td><strong>Incremental</strong></td>
+<td>changes since the last backup <strong>of any kind</strong></td>
+<td>full + <strong>all</strong> incrementals</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Hot</strong> backup: the database stays in use.
+<strong>Cold</strong> backup: it is closed.</li>
+<li>Keep the log on another disk than the data.</li>
+<li><strong>Remote backup</strong> protects against the loss of a site.
+A <strong>hot spare</strong> applies the log all the time and can take
+over at once.</li>
+<li><strong>RPO</strong>: how much work may be lost.
+<strong>RTO</strong>: how long the restart may take.</li>
+</ul>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recovery manager</td>
+<td>Atomicity and durability</td>
+</tr>
+<tr>
+<td>Ensures atomicity</td>
+<td>Log file</td>
+</tr>
+<tr>
+<td>First on disk</td>
+<td>Log record, then data</td>
+</tr>
+<tr>
+<td>Deferred update</td>
+<td>No undo</td>
+</tr>
+<tr>
+<td>ARIES passes</td>
+<td>Analysis, redo, undo</td>
+</tr>
+<tr>
+<td>Updated block in the buffer</td>
+<td>Dirty block</td>
+</tr>
+<tr>
+<td>Shadow paging</td>
+<td>Recovery technique</td>
+</tr>
+<tr>
+<td>Committed before the checkpoint</td>
+<td>Nothing to do</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Commit record in the log: redo. No commit record: undo.</li>
+<li>Steal needs undo, no-force needs redo.</li>
+<li>Undo goes backwards with old values, redo goes forwards with new
+values.</li>
+<li>A disk crash needs a backup. A power failure needs only the
+log.</li>
+</ul>
+</div>

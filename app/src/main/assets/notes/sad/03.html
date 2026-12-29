@@ -1,0 +1,341 @@
+<div class="chap-head"><div class="chap-num">03</div><div><div class="chap-kicker">Chapter 3</div><h1>Feasibility, costs and requirements</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> First ask <strong>"is it
+worth doing, and can we do it?"</strong> (feasibility). Then find out
+<strong>exactly what is needed</strong> (requirements) and write it down
+(<strong>SRS</strong>).</p>
+</blockquote>
+<p><strong>In past papers:</strong> 38 questions: <strong>8 in
+Programmer 2024, 4 in ACP 2024, 15 in ACP 2011</strong>. Favourites: the
+type of feasibility, tangible or intangible, questionnaires, what the
+SRS holds.</p>
+<h2 id="feasibility-study">Feasibility study</h2>
+<figure><img src="diagrams/feasibility.svg" alt="Five questions before the project starts"><figcaption>Five questions before the project starts</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Asks</th>
+<th>As the papers put it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Technical</strong></td>
+<td>hardware, software, skills</td>
+<td><strong>needed technology is available</strong> (Programmer
+2024)</td>
+</tr>
+<tr>
+<td><strong>Economic</strong> (financial)</td>
+<td>money</td>
+<td><strong>finances are available and it will be
+cost-effective</strong> (Programmer 2024, ACP 2011)</td>
+</tr>
+<tr>
+<td><strong>Operational</strong></td>
+<td>people</td>
+<td><strong>can it be used by the employees?</strong> (Programmer
+2024)</td>
+</tr>
+<tr>
+<td><strong>Schedule</strong></td>
+<td>time</td>
+<td>ready by the date?</td>
+</tr>
+<tr>
+<td><strong>Legal</strong></td>
+<td>law</td>
+<td>licences, privacy</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Based on <strong>technology, finance, time, resources</strong>
+(Programmer 2013, ACP 2011).</li>
+<li>Objective: can the requirements be met <strong>subject to budget,
+human resource and hardware</strong> (ACP 2011)?</li>
+<li>Made <strong>before the requirements specification</strong> is drawn
+up (ACP 2014).</li>
+<li>Several alternatives: a comparison is
+<strong>cost-effective</strong>, and <strong>one idea alone may not be
+implementable</strong> (ACP 2011).</li>
+<li>Result: <strong>a summary feasibility report to the
+management</strong> (ACP 2011).</li>
+</ul>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: both halves</strong> Economic feasibility is not
+only "cheap to operate". Choose the option with <strong>finance
+available and cost-effective</strong>.</p>
+</blockquote>
+<h2 id="costs-and-benefits">Costs and benefits</h2>
+<p>Made in the <strong>feasibility study phase</strong> (ACP 2014). Aim:
+<strong>is the investment economically worthwhile?</strong> (ACP
+2011)</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Tangible (in rupees)</th>
+<th>Intangible</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Benefit</strong></td>
+<td>less money in stock, bills sent faster, fewer clerks</td>
+<td><strong>better service, better quality</strong></td>
+</tr>
+<tr>
+<td><strong>Cost</strong></td>
+<td><strong>software licence fees</strong> (ACP 2024)</td>
+<td>lower motivation</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tangible benefits are easily quantified</strong> as monthly
+or annual savings (ACP 2024).</p>
+<p>One-time costs: hardware, conversion, training. Operating costs:
+salaries, paper, data centre. <strong>Sunk cost:</strong> already spent,
+so ignore it.</p>
+<h3 id="the-three-calculations">The three calculations</h3>
+<p><strong>1. Payback</strong> = cost ÷ net yearly saving.</p>
+<p><em>Cost 2,40,000. Saves 90,000, running cost 30,000 a year.</em> Net
+saving 60,000, so 2,40,000 ÷ 60,000 = <strong>4 years</strong>.</p>
+<figure><img src="diagrams/payback.svg" alt="Payback with uneven savings"><figcaption>Payback with uneven savings</figcaption></figure>
+<p><strong>2. Present value</strong> = amount ÷ (1 + r)ⁿ.</p>
+<p><em>1,21,000 after 2 years at 10%:</em> 1,21,000 ÷ 1.21 =
+<strong>1,00,000</strong>.</p>
+<p><strong>NPV</strong> = present value of the benefits − cost.
+<strong>NPV above 0: worth doing.</strong> The rate at which the NPV is
+0 is the <strong>internal rate of return</strong>.</p>
+<p><strong>3. Return on investment</strong> = (benefits − costs) ÷
+costs.</p>
+<p><em>Benefits 9 lakh, costs 6 lakh:</em> 3 ÷ 6 =
+<strong>50%</strong>.</p>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: payback</strong> It ignores the time value of money
+and everything after the payback time.</p>
+</blockquote>
+<h2 id="finding-facts">Finding facts</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Strong point</th>
+<th>Weak point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Interview</strong></td>
+<td>follow-up questions, reactions seen</td>
+<td>takes time</td>
+</tr>
+<tr>
+<td><strong>Questionnaire</strong></td>
+<td><strong>much data from many users quickly</strong> (Programmer
+2024), <strong>users far apart</strong> (ACP 2014)</td>
+<td>unclear questions cannot be explained</td>
+</tr>
+<tr>
+<td><strong>Observation</strong></td>
+<td>real behaviour</td>
+<td>people act differently when watched</td>
+</tr>
+<tr>
+<td><strong>Record review</strong></td>
+<td>needs no time of users</td>
+<td>shows the rule, not the practice</td>
+</tr>
+<tr>
+<td><strong>Sampling</strong></td>
+<td>saves time</td>
+<td>sample must represent the whole</td>
+</tr>
+<tr>
+<td><strong>JAD session</strong></td>
+<td>conflicts settled together</td>
+<td>all must be present</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Open</strong> question: free answer.
+<strong>Closed:</strong> fixed choices. <strong>Leading:</strong>
+suggests the answer, so avoid it.</li>
+<li><strong>Structured</strong> interview: questions fixed.
+<strong>Funnel:</strong> from general to specific.</li>
+<li>Interview <strong>all levels: top, middle, line managers and
+clerks</strong> (ACP 2011).</li>
+</ul>
+<h2 id="requirements">Requirements</h2>
+<p><strong>Gathering</strong> = collect and document what the
+stakeholders want (Programmer 2024).</p>
+<p><strong>Order:</strong> elicitation → analysis → specification →
+validation. <strong>Specification comes after determination</strong>
+(ACP 2011).</p>
+<p><em>ACP 2011 asked five of these in one paper:</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goal of determination</td>
+<td><strong>what</strong> information is needed</td>
+</tr>
+<tr>
+<td>How to determine it</td>
+<td>interview managers and users, reach <strong>consensus</strong></td>
+</tr>
+<tr>
+<td>Why prioritise</td>
+<td>limited <strong>budget, time, people</strong></td>
+</tr>
+<tr>
+<td>How are goals identified</td>
+<td>from the <strong>deficiencies</strong> of the present system</td>
+</tr>
+<tr>
+<td>Why quantify goals</td>
+<td>so that it <strong>can be verified</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>System study: study the present system, document it, find
+deficiencies and set new goals (<strong>all of these</strong>, ACP
+2011).</p>
+<h3 id="functional-and-non-functional">Functional and
+non-functional</h3>
+<ul>
+<li><strong>Functional:</strong> what the system does. "Print a
+receipt." They are <strong>based on the procedures and rules of the
+business</strong> (ACP 2014).</li>
+<li><strong>Non-functional:</strong> how well. Speed, security,
+reliability, usability, portability.</li>
+<li><strong>Performance requirement: capacity</strong> (ACP 2024).
+Integration, portability and maintainability are other kinds.</li>
+</ul>
+<h2 id="the-srs">The SRS</h2>
+<p>Prepared by the analyst <strong>at the end of the requirements
+analysis phase</strong> (Programmer 2024).</p>
+<figure><img src="diagrams/srs.svg" alt="What belongs in the SRS"><figcaption>What belongs in the SRS</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Holds (Programmer 2024)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Introduction, information description</td>
+<td>goals and objectives</td>
+</tr>
+<tr>
+<td><strong>Functional description</strong></td>
+<td>diagrams, processing narrative, design constraints</td>
+</tr>
+<tr>
+<td><strong>Behavioural description</strong></td>
+<td><strong>response to external events and internal
+controls</strong></td>
+</tr>
+<tr>
+<td><strong>Validation criteria</strong></td>
+<td>classes of tests</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Not in the SRS: design solutions</strong> (Programmer 2024),
+<strong>algorithms</strong> (ACP 2014).</p>
+<p><strong>A good SRS is</strong> correct, complete, consistent,
+<strong>unambiguous</strong>, ranked, verifiable, modifiable,
+traceable.</p>
+<ul>
+<li><em>Two pages, two different limits:</em> inconsistent.</li>
+<li><em>A reaction is missing:</em> incomplete.</li>
+<li><em>"Fast", "user-friendly":</em> ambiguous, not verifiable.</li>
+</ul>
+<p><strong>Problem statement of a program:</strong> input, output,
+processing, but <strong>not storage</strong>. Values to enter and exact
+results are the <strong>testing plan</strong> (both Programmer
+2011).</p>
+<blockquote class="beyond">
+<p><strong>➕ Two official answers to learn as they are</strong> ACP
+2014: under requirement specification come <strong>data flow
+models</strong>. After the development phase a <strong>system
+specification</strong> is prepared. Other books say otherwise, but this
+was the key.</p>
+</blockquote>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Technology available?</td>
+<td>Technical</td>
+</tr>
+<tr>
+<td>Used by the employees?</td>
+<td>Operational</td>
+</tr>
+<tr>
+<td>Finance and cost-effective</td>
+<td>Economic</td>
+</tr>
+<tr>
+<td>Feasibility before</td>
+<td>Requirements specification</td>
+</tr>
+<tr>
+<td>Given to the management</td>
+<td>Summary feasibility report</td>
+</tr>
+<tr>
+<td>Better service</td>
+<td>Intangible benefit</td>
+</tr>
+<tr>
+<td>Licence fee</td>
+<td>Tangible cost</td>
+</tr>
+<tr>
+<td>Many users quickly</td>
+<td>Questionnaire</td>
+</tr>
+<tr>
+<td>Capacity</td>
+<td>Performance requirement</td>
+</tr>
+<tr>
+<td>End of the analysis</td>
+<td>SRS</td>
+</tr>
+<tr>
+<td>Not in the SRS</td>
+<td>Design, algorithms</td>
+</tr>
+<tr>
+<td>External events</td>
+<td>Behavioural description</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Technology, money, people, time, law: one word for each
+feasibility.</li>
+<li>Tangible means that you can write an amount.</li>
+<li>Payback: cost ÷ net saving. NPV: discount first, then subtract the
+cost.</li>
+<li>The SRS says what, never how.</li>
+</ul>
+</div>

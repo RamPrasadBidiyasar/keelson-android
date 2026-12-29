@@ -1,0 +1,334 @@
+<div class="chap-head"><div class="chap-num">06</div><div><div class="chap-kicker">Chapter 6</div><h1>Software quality assurance</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> Quality is not tested into a
+product at the end. It is <strong>planned, reviewed and
+measured</strong> from the first day.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 24 questions: 7 in ACP 2024, 6 in
+2014, 9 in 2011 and 2 in Programmer 2013.</p>
+<h2 id="quality-words">Quality words</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quality of design</td>
+<td>what the designers specify</td>
+</tr>
+<tr>
+<td><strong>Quality of conformance</strong></td>
+<td><strong>degree to which the design is followed in the
+realisation</strong> (ACP 2014)</td>
+</tr>
+<tr>
+<td><strong>Grade</strong></td>
+<td><strong>level or category of a product</strong> (ACP 2014), not the
+same as quality</td>
+</tr>
+<tr>
+<td>Product quality</td>
+<td><strong>the product meets the correct requirements</strong> (ACP
+2014)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Quality control</th>
+<th>Quality assurance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Looks at</td>
+<td>work products</td>
+<td>the process</td>
+</tr>
+<tr>
+<td>Does</td>
+<td>reviews, inspections, tests</td>
+<td><strong>auditing and reporting functions of management</strong> (ACP
+2014)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Key idea of quality control: all work products have
+measurable specifications</strong> (ACP 2011).</p>
+<h2 id="cost-of-quality">Cost of quality</h2>
+<figure><img src="diagrams/quality-cost.svg" alt="Four kinds of cost, and the price of a late correction"><figcaption>Four kinds of cost, and the price of a late correction</figcaption></figure>
+<p>An error that costs 1 unit in the design costs 15 in the test and
+about 67 after release.</p>
+<h2 id="sqa">SQA</h2>
+<p><strong>Objectives:</strong> conformance to technical requirements,
+to schedule and budget, and activities for improvement. <strong>"As many
+features as possible" is not an objective</strong> (ACP 2024).</p>
+<p><strong>The SQA group</strong> prepares the SQA plan, reviews
+activities, audits work products and reports noncompliance to senior
+management. <strong>It is not the sole test team</strong> (ACP
+2011).</p>
+<p><strong>Why its own methodology? Software is complex and
+invisible</strong> (ACP 2024: both statements true, and the reason
+explains it).</p>
+<p><strong>Core aspects: team commitment, completeness, applicability.
+Not cost analysis</strong> (ACP 2024).</p>
+<blockquote class="warn">
+<p><strong>⚠️ Trap</strong> (ACP 2024) Causes of software errors include
+failures of <strong>client-developer</strong> communication.
+<strong>Client-server</strong> communication is a network matter.</p>
+</blockquote>
+<ul>
+<li><strong>Workbench:</strong> input, procedures, standards, tools,
+quality control, output. <strong>Quality attributes are no part of
+it</strong> (ACP 2011).</li>
+<li><strong>Tailoring: modifying a standard to fit a project</strong>
+(ACP 2011).</li>
+</ul>
+<h2 id="reviews">Reviews</h2>
+<p>A <strong>formal technical review</strong> (FTR) finds errors
+early.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>People</td>
+<td>3 to 5</td>
+</tr>
+<tr>
+<td>Preparation</td>
+<td>up to 2 hours each</td>
+</tr>
+<tr>
+<td>Meeting</td>
+<td>less than 2 hours</td>
+</tr>
+<tr>
+<td>Decision</td>
+<td>accept, reject, accept provisionally</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The review summary report answers: what was reviewed, who
+reviewed it, what were the findings</strong> (ACP 2011).</p>
+<p><strong>Review the product, not the producer.</strong> Name problems,
+do not solve them in the meeting.</p>
+<p><strong>Inspection (Fagan):</strong> planning, overview, preparation,
+meeting, rework, follow-up. A <strong>walkthrough</strong> is less
+formal.</p>
+<h2 id="statistical-sqa-and-tools">Statistical SQA and tools</h2>
+<p><strong>Trace each defect to its cause, isolate the vital few,
+correct them</strong> (ACP 2011).</p>
+<p><em>Pareto:</em> 80% of the defects come from 20% of the causes.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pareto chart</strong></td>
+<td><strong>fault sources, the most frequent first</strong> (ACP
+2024)</td>
+</tr>
+<tr>
+<td>Fishbone (Ishikawa)</td>
+<td>possible causes of one effect</td>
+</tr>
+<tr>
+<td>Control chart</td>
+<td>variation over time, with limits</td>
+</tr>
+<tr>
+<td>Scatter diagram</td>
+<td>relation of two values</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="warn">
+<p><strong>⚠️ Trap</strong> "Relationship between an effect and all
+possible causes" is the <strong>fishbone</strong>, not the Pareto
+chart.</p>
+</blockquote>
+<p><strong>Process out of control</strong> (ACP 2014, cancelled since
+three options are right): one value beyond 3σ, two of three beyond 2σ,
+eight in a row on one side.</p>
+<p><strong>Six Sigma:</strong> at most <strong>3.4 defects per
+million</strong> chances. Existing process: <strong>DMAIC</strong>
+(define, measure, analyse, improve, control). New process: DMADV.</p>
+<h2 id="reliability-and-safety">Reliability and safety</h2>
+<blockquote>
+<p><strong>MTBF = MTTF + MTTR</strong> <strong>Availability = MTTF /
+(MTTF + MTTR) × 100%</strong></p>
+</blockquote>
+<p><strong>Example:</strong> MTTF 480 hours, MTTR 20 hours: 480 / 500 =
+<strong>96%</strong>.</p>
+<ul>
+<li><strong>Reliability:</strong> how often does it fail?
+<strong>Safety:</strong> which harm can a failure do?</li>
+<li><strong>Software safety focuses on hazards that may cause an entire
+system to fail</strong> (ACP 2011).</li>
+</ul>
+<h2 id="iso-standards">ISO standards</h2>
+<p><strong>For software engineering: ISO 9001</strong> (ACP 2011: ISO
+9001 : 2000).</p>
+<blockquote class="warn">
+<p><strong>⚠️ Two different official keys</strong> For the same question
+the <strong>Programmer 2013</strong> key says <strong>ISO 9000</strong>.
+ISO 9000 only explains the terms, ISO 9001 holds the requirements. We
+answer ISO 9001.</p>
+</blockquote>
+<figure><img src="diagrams/iso9126.svg" alt="The six characteristics of ISO 9126"><figcaption>The six characteristics of ISO 9126</figcaption></figure>
+<p><strong>Usability, reliability, efficiency, maintainability,
+portability: ISO 9126</strong> (ACP 2024). The sixth is
+functionality.</p>
+<p><strong>Interoperability: exchange information with other systems and
+use it</strong> (ACP 2014). In ISO 9126 it belongs to functionality.</p>
+<p>The newer <strong>ISO 25010</strong> has eight, with security and
+compatibility.</p>
+<h2 id="capability-maturity-model">Capability Maturity Model</h2>
+<p><strong>Process maturity aims at better product quality and
+predictable processes</strong> (ACP 2024).</p>
+<figure><img src="diagrams/cmm.svg" alt="The five levels"><figcaption>The five levels</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Key process areas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Initial</td>
+<td>none</td>
+</tr>
+<tr>
+<td>2 Repeatable</td>
+<td>requirements, planning, tracking, subcontracts,
+<strong>SQA</strong>, <strong>SCM</strong></td>
+</tr>
+<tr>
+<td>3 Defined</td>
+<td>process definition, training, <strong>peer reviews</strong>, and
+others</td>
+</tr>
+<tr>
+<td>4 Managed</td>
+<td>quantitative process management, quality management</td>
+</tr>
+<tr>
+<td>5 Optimising</td>
+<td><strong>defect prevention</strong>, technology change, process
+change</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Optimisation and defect prevention: level 5</strong> (ACP
+2011).</li>
+<li><em>Programmer 2013:</em> "Key process areas of level 4 are also
+classified by a process which is …" The key says <strong>level
+5</strong>. The question is unclear.</li>
+<li><strong>CMMI</strong> names: initial, managed, defined,
+quantitatively managed, optimising. It has a <strong>staged</strong> and
+a <strong>continuous</strong> form.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ISO 9001</th>
+<th>CMM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>certified or not</td>
+<td>five levels</td>
+</tr>
+<tr>
+<td>every industry</td>
+<td>software</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Design followed in manufacturing</td>
+<td>quality of conformance</td>
+</tr>
+<tr>
+<td>Grade</td>
+<td>level of a product</td>
+</tr>
+<tr>
+<td>Auditing and reporting</td>
+<td>quality assurance</td>
+</tr>
+<tr>
+<td>Not a cause of errors</td>
+<td>client-server communication</td>
+</tr>
+<tr>
+<td>Pareto chart</td>
+<td>fault sources</td>
+</tr>
+<tr>
+<td>Review summary report</td>
+<td>what, who, findings</td>
+</tr>
+<tr>
+<td>Sole test team</td>
+<td>not the SQA group</td>
+</tr>
+<tr>
+<td>Adapting a standard</td>
+<td>tailoring</td>
+</tr>
+<tr>
+<td>ISO for software quality systems</td>
+<td>ISO 9001</td>
+</tr>
+<tr>
+<td>Six characteristics</td>
+<td>ISO 9126</td>
+</tr>
+<tr>
+<td>Defect prevention</td>
+<td>CMM level 5</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>MTTF / (MTTF + MTTR)</td>
+</tr>
+<tr>
+<td>Safety</td>
+<td>hazards, entire system fails</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Control checks products, assurance checks the process.</li>
+<li>Reviews find errors early, where they are cheap.</li>
+<li>80% of the defects come from 20% of the causes.</li>
+<li>CMM: initial, repeatable, defined, managed, optimising.</li>
+<li>ISO 9001 is about the system, ISO 9126 about the product.</li>
+</ul>
+</div>

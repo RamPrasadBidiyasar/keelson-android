@@ -1,0 +1,509 @@
+<div class="chap-head"><div class="chap-num">01</div><div><div class="chap-kicker">Chapter 1</div><h1>DBMS basics, three levels and data independence</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> A DBMS keeps the
+<strong>description of the data</strong> separate from the programs, and
+shows each user only the level of detail they need. Almost every
+question in this chapter tests that separation.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 19 of about 1,280 questions came
+from this chapter: 9 in Programmer 2011 alone, 2 in Programmer 2024 and
+1 in ACP 2024. Most are direct, so these are marks you should not
+lose.</p>
+<h2 id="what-a-database-is">What a database is</h2>
+<p>A <strong>database</strong> is an organised collection of
+<strong>logically related data</strong>. A <strong>DBMS</strong> is the
+software that defines, stores, changes and protects it. PostgreSQL and
+Oracle are DBMSs; the marks of a university are a database.</p>
+<h2 id="why-not-just-use-files">Why not just use files?</h2>
+<p>Before databases, each application kept its own files and its own
+programs. Six problems follow, and papers ask you to <strong>name the
+problem from an example</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What it looks like</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Redundancy</strong></td>
+<td>The same address is kept in three files</td>
+</tr>
+<tr>
+<td><strong>Inconsistency</strong></td>
+<td>Two of the copies no longer agree</td>
+</tr>
+<tr>
+<td><strong>Difficulty in access</strong></td>
+<td>Each new report needs a new program</td>
+</tr>
+<tr>
+<td><strong>Isolation</strong></td>
+<td>Data lies in separate files with different formats</td>
+</tr>
+<tr>
+<td><strong>Integrity</strong></td>
+<td>"Balance must not go below 0" is hidden inside program code</td>
+</tr>
+<tr>
+<td><strong>Atomicity, concurrency, security</strong></td>
+<td>Half-done transfers, lost updates, everyone can see everything</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: redundancy is not inconsistency</strong> Redundancy
+is having copies. Inconsistency is when the copies
+<strong>disagree</strong>. Redundancy makes inconsistency possible. A
+DBMS <strong>controls</strong> redundancy; it does not always remove it,
+because foreign keys and indexes still repeat some data.</p>
+</blockquote>
+<h2 id="what-makes-the-database-approach-different">What makes the
+database approach different</h2>
+<ol type="1">
+<li><strong>Self-describing.</strong> The database also stores its own
+description (metadata) in the catalogue.</li>
+<li><strong>Insulation of programs from data.</strong> File structure
+lives in the catalogue, not in the program.</li>
+<li><strong>Many views</strong> of the same data for different
+users.</li>
+<li><strong>Sharing with safe transactions</strong> for many users at
+once.</li>
+</ol>
+<p>A DBMS costs more at the start and carries overhead. For one small,
+fixed, single-user task, plain files can be cheaper and even faster.</p>
+<h2 id="the-three-schema-architecture">The three-schema
+architecture</h2>
+<figure><img src="diagrams/three-levels.svg" alt="The three levels, the mappings between them, and the two kinds of data independence"><figcaption>The three levels, the mappings between them, and the two kinds of data independence</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Other names</th>
+<th>Describes</th>
+<th>How many</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>External</strong></td>
+<td>View level, subschema</td>
+<td>The part one user group sees</td>
+<td>Many</td>
+</tr>
+<tr>
+<td><strong>Conceptual</strong></td>
+<td>Logical level</td>
+<td>All entities, relationships, types and constraints</td>
+<td>One</td>
+</tr>
+<tr>
+<td><strong>Internal</strong></td>
+<td>Physical level</td>
+<td>Files, blocks, indexes, compression</td>
+<td>One</td>
+</tr>
+</tbody>
+</table></div>
+<p>It was proposed by the <strong>ANSI/SPARC</strong> committee. Its
+purpose is to <strong>separate user applications from the physical
+database</strong>. Only the physical level really holds data; the
+schemas are descriptions.</p>
+<p><strong>Order questions:</strong> highest to lowest abstraction is
+<strong>view, logical, physical</strong>. Nearest to the user is
+<strong>external</strong>. Nearest to the disk is
+<strong>internal</strong>.</p>
+<blockquote class="beyond">
+<p><strong>➕ Books use "internal" in two ways</strong> Some books add a
+fourth, physical, layer below the internal one. RPSC papers use the
+common three levels, where internal and physical mean the same.</p>
+</blockquote>
+<h2 id="data-independence">Data independence</h2>
+<p><strong>Data independence</strong> is the ability to change the
+schema at one level without changing the schema at the next higher
+level. Only the <strong>mapping</strong> between the two levels is
+changed.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Physical</th>
+<th>Logical</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>You change</td>
+<td>The internal schema</td>
+<td>The conceptual schema</td>
+</tr>
+<tr>
+<td>Stays the same</td>
+<td>The conceptual schema</td>
+<td>External schemas and programs</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>New index, new disk, heap file to hashed file</td>
+<td>New column, new table, a table split with a view put in its
+place</td>
+</tr>
+<tr>
+<td>Difficulty</td>
+<td>Easier</td>
+<td><strong>Harder</strong>, because programs use table and column
+names</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="worked-example">Worked example</h3>
+<p>Table <code>person(id, name, phone, address)</code> is split in two.
+How do old queries keep working?</p>
+<pre class="sql"><code>CREATE VIEW person AS
+SELECT p.id, name, phone, address
+FROM person1 p JOIN person2 q ON p.id = q.id;</code></pre>
+<p><code>SELECT name, address FROM person WHERE id = 1;</code> still
+gives the right row. The conceptual schema changed and the external view
+did not, so this is <strong>logical</strong> data independence.</p>
+<p>It has a limit. We ran this in PostgreSQL 14: an <code>UPDATE</code>
+through this view fails, because the view joins two tables.</p>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: what is not hidden</strong> Dropping a column that a
+program reads <strong>does</strong> break the program. Data independence
+hides changes in what the program does not use.</p>
+</blockquote>
+<h2 id="schema-and-instance">Schema and instance</h2>
+<ul>
+<li><strong>Schema</strong> (intension): the description. It changes
+rarely, with <code>CREATE</code>, <code>ALTER</code>,
+<code>DROP</code>.</li>
+<li><strong>Instance</strong> or <strong>state</strong> (extension): the
+content at one moment. It changes with every <code>INSERT</code>,
+<code>UPDATE</code>, <code>DELETE</code>.</li>
+<li>Compare with programming: the schema is like the
+<strong>type</strong> of a variable, the instance like its
+<strong>value</strong>.</li>
+<li>After <code>CREATE TABLE</code> and before loading, the database is
+in the <strong>empty state</strong>.</li>
+</ul>
+<h2 id="data-models">Data models</h2>
+<figure><img src="diagrams/data-models.svg" alt="Four ways to organise the same data"><figcaption>Four ways to organise the same data</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Structure</th>
+<th>Remember</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hierarchical</strong></td>
+<td>Tree</td>
+<td>One parent for each child; IBM's IMS</td>
+</tr>
+<tr>
+<td><strong>Network</strong></td>
+<td>Graph</td>
+<td>Links are called <strong>sets</strong> (owner, member); CODASYL;
+Bachman</td>
+</tr>
+<tr>
+<td><strong>Relational</strong></td>
+<td>Tables</td>
+<td><strong>E. F. Codd, 1970</strong></td>
+</tr>
+<tr>
+<td><strong>Entity-relationship</strong></td>
+<td>Entities and relationships</td>
+<td><strong>Peter Chen, 1976</strong>; conceptual, used for design</td>
+</tr>
+<tr>
+<td><strong>Object-oriented</strong></td>
+<td>Objects with methods</td>
+<td>Complex data types</td>
+</tr>
+<tr>
+<td><strong>Semi-structured</strong></td>
+<td>XML, JSON</td>
+<td>Items of one type may have different attributes</td>
+</tr>
+</tbody>
+</table></div>
+<p>By closeness to the user: <strong>conceptual</strong> models (E-R),
+then <strong>representational</strong> models (relational, network,
+hierarchical), then <strong>physical</strong> models.</p>
+<blockquote class="warn">
+<p><strong>⚠️ Asked in 2011</strong> "SET concept is used in": the
+<strong>network model</strong>.</p>
+</blockquote>
+<h2 id="database-languages">Database languages</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Language</th>
+<th>Used for</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DDL</strong></td>
+<td>Define structure</td>
+<td><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code></td>
+</tr>
+<tr>
+<td><strong>DML</strong></td>
+<td>Read and change data</td>
+<td><code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>,
+<code>DELETE</code></td>
+</tr>
+<tr>
+<td><strong>DCL</strong></td>
+<td>Give and take rights</td>
+<td><code>GRANT</code>, <code>REVOKE</code></td>
+</tr>
+<tr>
+<td><strong>SDL, VDL</strong></td>
+<td>Internal schema, user views</td>
+<td>Mostly part of the DDL today</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Procedural</strong> DML says what <strong>and how</strong>:
+relational algebra.</li>
+<li><strong>Non-procedural</strong> (declarative) DML says only
+<strong>what</strong>: SQL, tuple and domain calculus.</li>
+<li><strong>Low-level</strong> DML works record by record inside a
+<strong>host language</strong>; <strong>high-level</strong> DML works on
+whole sets.</li>
+</ul>
+<p><strong>The purpose of abstraction</strong> in one line: <strong>hide
+the physical implementation details</strong> from users (ACP 2024).</p>
+<h2 id="data-dictionary">Data dictionary</h2>
+<p>The <strong>data dictionary</strong> (system catalogue) holds
+<strong>metadata</strong>, that is data about data: names, types,
+constraints, views and access rights. It does <strong>not</strong> hold
+user data such as marks. In a relational DBMS the catalogue is itself a
+set of tables. The <strong>query optimiser</strong> uses the statistics
+kept there.</p>
+<ul>
+<li><strong>Active</strong> dictionary: the DBMS updates it
+automatically.</li>
+<li><strong>Passive</strong> dictionary: it is kept separately and
+updated by hand.</li>
+</ul>
+<p>It is normally looked after by the DBA, but it is <strong>not only
+for the DBA</strong>: designers, programmers, users and the DBMS itself
+all use it (Programmer 2011 asked for this false statement).</p>
+<h2 id="users-and-the-dba">Users and the DBA</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>User</th>
+<th>Works through</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Naive (parametric)</strong></td>
+<td>Ready-made screens, such as a bank clerk</td>
+</tr>
+<tr>
+<td><strong>Sophisticated</strong></td>
+<td>Own queries, but no programs</td>
+</tr>
+<tr>
+<td><strong>Application programmer</strong></td>
+<td>Programs written for others</td>
+</tr>
+<tr>
+<td><strong>Specialised</strong></td>
+<td>Unusual applications such as CAD</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <strong>DBA</strong> defines the schema, chooses storage and
+access methods, grants access, and looks after backup, disk space and
+performance. Daily data entry is <strong>not</strong> the DBA's job.</p>
+<p><strong>Threats to data</strong> come from three sides: people
+(privacy invasion, fraud, theft), failures (hardware, software, power)
+and accidents (fire, mistakes). The DBA answers with access rights,
+backup and recovery.</p>
+<blockquote class="warn">
+<p><strong>⚠️ A doubtful official key</strong> Programmer 2013 asked
+"Data security threats include" with privacy invasion, hardware failure,
+fraudulent manipulation and "all of these". The official key is privacy
+invasion only. Most books would accept all of them, so do not learn the
+key as a rule.</p>
+</blockquote>
+<h2 id="inside-a-dbms">Inside a DBMS</h2>
+<figure><img src="diagrams/components.svg" alt="Main components of a DBMS and what each one does"><figcaption>Main components of a DBMS and what each one does</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DDL interpreter</strong></td>
+<td>Records definitions in the dictionary</td>
+</tr>
+<tr>
+<td><strong>DML compiler</strong></td>
+<td>Turns queries into a plan and picks the cheapest</td>
+</tr>
+<tr>
+<td><strong>Query evaluation engine</strong></td>
+<td>Runs the plan</td>
+</tr>
+<tr>
+<td><strong>Buffer manager</strong></td>
+<td>Decides what to keep in memory</td>
+</tr>
+<tr>
+<td><strong>File manager</strong></td>
+<td>Allocates disk space</td>
+</tr>
+<tr>
+<td><strong>Authorisation and integrity manager</strong></td>
+<td>Checks rights and constraints</td>
+</tr>
+<tr>
+<td><strong>Transaction manager</strong></td>
+<td>Keeps the database consistent after failures and with many
+users</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Trap:</strong> the buffer manager belongs to the
+<strong>storage manager</strong>, not to the query processor.</p>
+<h2 id="design-steps-and-physical-against-logical-database">Design
+steps, and physical against logical database</h2>
+<p><strong>Requirement analysis → conceptual design (E-R) → logical
+design (tables, normalisation) → physical design (files,
+indexes).</strong></p>
+<p>Conceptual design does not depend on the DBMS. Physical design needs
+the <strong>data volume, frequency of access and the nature of secondary
+storage</strong>, but not the programming language (asked in 2011).</p>
+<h2 id="two-tiers-and-three-tiers">Two tiers and three tiers</h2>
+<ul>
+<li><strong>Two-tier:</strong> the client calls the database server
+directly.</li>
+<li><strong>Three-tier:</strong> client, then <strong>application
+server</strong> (business logic), then database server. The client makes
+no direct database calls, so it is safer and easier to grow.</li>
+</ul>
+<h2 id="words-that-papers-match-in-pairs">Words that papers match in
+pairs</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Goes with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rollback</td>
+<td>Checkpoint, transaction undo</td>
+</tr>
+<tr>
+<td>Atomicity</td>
+<td>Transaction</td>
+</tr>
+<tr>
+<td>Attribute</td>
+<td>Domain</td>
+</tr>
+<tr>
+<td>Entity</td>
+<td>Relationship</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Closest to users</td>
+<td>External level</td>
+</tr>
+<tr>
+<td>Whole database for all users</td>
+<td>Conceptual level</td>
+</tr>
+<tr>
+<td>Indexes, blocks, compression</td>
+<td>Internal level</td>
+</tr>
+<tr>
+<td>Purpose of three levels</td>
+<td>Separate applications from physical storage</td>
+</tr>
+<tr>
+<td>New index, no program changed</td>
+<td>Physical data independence</td>
+</tr>
+<tr>
+<td>New column, old view still works</td>
+<td>Logical data independence</td>
+</tr>
+<tr>
+<td>Harder of the two</td>
+<td>Logical</td>
+</tr>
+<tr>
+<td>Data about data</td>
+<td>Metadata</td>
+</tr>
+<tr>
+<td>Content at a moment</td>
+<td>Instance, state, extension</td>
+</tr>
+<tr>
+<td>Description</td>
+<td>Schema, intension</td>
+</tr>
+<tr>
+<td>Tree, graph, table</td>
+<td>Hierarchical, network, relational</td>
+</tr>
+<tr>
+<td>"Set"</td>
+<td>Network model</td>
+</tr>
+<tr>
+<td>Codd, Chen</td>
+<td>Relational, E-R</td>
+</tr>
+<tr>
+<td>SQL is</td>
+<td>Non-procedural</td>
+</tr>
+<tr>
+<td>Relational algebra is</td>
+<td>Procedural</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Three levels: external (many), conceptual (one), internal
+(one).</li>
+<li>Physical independence hides storage changes. Logical independence
+hides changes to tables, and is harder.</li>
+<li>Schema is the type, instance is the value.</li>
+<li>The dictionary stores metadata, never user data.</li>
+<li>Name the file-system problem from its example, and keep redundancy
+and inconsistency apart.</li>
+</ul>
+</div>

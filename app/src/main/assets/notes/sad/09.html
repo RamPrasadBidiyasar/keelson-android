@@ -1,0 +1,349 @@
+<div class="chap-head"><div class="chap-num">09</div><div><div class="chap-kicker">Chapter 9</div><h1>Testing, verification and validation</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> Testing <strong>finds
+errors</strong>. <strong>Verification:</strong> is the product built
+<strong>right</strong>? <strong>Validation:</strong> is it the
+<strong>right</strong> product?</p>
+</blockquote>
+<p><strong>In past papers:</strong> 53 questions, <strong>the biggest
+topic of this subject</strong>: 8 in Programmer 2024, 6 in ACP 2024, 19
+in ACP 2011.</p>
+<h2 id="words-first">Words first</h2>
+<ul>
+<li><strong>Mistake</strong> (human) → <strong>fault, bug</strong> (in
+the code) → <strong>failure</strong> (in operation).</li>
+<li><strong>Testing</strong> finds that something is wrong.
+<strong>Debugging results in the removal of the error</strong> (ACP
+2024): <strong>finding and correcting errors in the code</strong> (ACP
+2014).</li>
+<li><strong>Test case:</strong> inputs, conditions, <strong>expected
+result</strong>. Without it, it is <strong>difficult to determine if the
+test has passed</strong> (ACP 2011).</li>
+<li>Testing: <strong>lists specific inputs and the precise outputs a
+perfect program would return</strong> (ACP 2014).</li>
+<li><strong>Testable software: observability, simplicity, stability: all
+of these</strong> (ACP 2011).</li>
+<li><strong>Real-time systems</strong> add the element
+<strong>time</strong> (ACP 2011).</li>
+</ul>
+<blockquote class="warn">
+<p><strong>⚠️ Official answer to learn as it is</strong> ACP 2011: the
+most common reason for many bugs is <strong>"wrong use of tools and
+techniques"</strong>. Most books would say bad requirements.</p>
+</blockquote>
+<h2 id="verification-and-validation">Verification and validation</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Verification</th>
+<th>Validation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Question</td>
+<td>building the product <strong>right</strong>?</td>
+<td>building the <strong>right</strong> product?</td>
+</tr>
+<tr>
+<td>Against</td>
+<td>the <strong>specification</strong></td>
+<td>the <strong>customer's requirements</strong> (ACP 2024)</td>
+</tr>
+<tr>
+<td>Means</td>
+<td><strong>reviews, inspections</strong></td>
+<td><strong>running tests</strong></td>
+</tr>
+<tr>
+<td>Code is run</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Order</td>
+<td>first, errors are cheaper</td>
+<td>after it</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>"Set of tasks that ensures that software <strong>correctly
+implements a specific function</strong>": <strong>verification</strong>
+(Programmer 2024).</li>
+<li><em>ACP 2014:</em> the invalid difference is the one that puts
+black-box tests under verification and reviews under validation.</li>
+<li><em>ACP 2011:</em> "developing the <strong>right product</strong>":
+<strong>validation</strong>, although the question calls it a static
+process.</li>
+</ul>
+<p><strong>Static testing:</strong> defects are found <strong>without
+executing the code</strong> (Programmer 2024).</p>
+<p><strong>Formal review, in order</strong> (Programmer 2011, our
+answer): <strong>planning → kick-off → individual preparation → review
+meeting → rework → follow-up</strong>. A trained moderator leads, there
+<strong>is</strong> preparation, and the aim is to find defects.</p>
+<h2 id="levels-of-testing">Levels of testing</h2>
+<figure><img src="diagrams/test-levels.svg" alt="From the unit to the customer"><figcaption>From the unit to the customer</figcaption></figure>
+<p><strong>Order in ACP 2014: unit, integration, system, regression,
+acceptance.</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Who</th>
+<th>Remember</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unit</strong></td>
+<td><strong>developers</strong> (ACP 2011)</td>
+<td>functional, performance, stress, structural; <strong>not
+security</strong> (Programmer 2024)</td>
+</tr>
+<tr>
+<td><strong>Integration</strong></td>
+<td>team</td>
+<td>interfaces</td>
+</tr>
+<tr>
+<td><strong>System</strong></td>
+<td>testers</td>
+<td><strong>all elements mesh properly</strong> (Programmer 2024);
+<strong>black box</strong> (ACP 2011)</td>
+</tr>
+<tr>
+<td><strong>Acceptance</strong></td>
+<td>customer</td>
+<td><strong>live data, actual user</strong> (Programmer 2011)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Unit tests (Programmer 2024):</strong> <em>functional</em> =
+does it do what is expected; <em>performance</em> = response time,
+throughput, memory; <em>stress</em> = beyond the limits;
+<em>structural</em> = the code. Interface testing in a unit test
+assesses <strong>functional independence</strong> (ACP 2014).</p>
+<h3 id="integration">Integration</h3>
+<figure><img src="diagrams/stub-driver.svg" alt="Stub and driver"><figcaption>Stub and driver</figcaption></figure>
+<ul>
+<li><strong>Top-down:</strong> main module first, needs
+<strong>stubs</strong>. <strong>Bottom-up:</strong>
+<strong>clusters</strong> of low-level modules, needs
+<strong>drivers</strong>.</li>
+<li><strong>Big bang:</strong> all at once. <strong>Sandwich:</strong>
+both ways.</li>
+</ul>
+<h3 id="alpha-and-beta">Alpha and beta</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Alpha</th>
+<th>Beta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Place</td>
+<td><strong>developer's site</strong> (ACP 2011, Programmer 2013)</td>
+<td><strong>end users' site</strong> (ACP 2011, ACP 2024)</td>
+</tr>
+<tr>
+<td>Developers</td>
+<td>watch</td>
+<td>are absent</td>
+</tr>
+<tr>
+<td>Asked as</td>
+<td>a <strong>normal acceptance test</strong> (ACP 2024)</td>
+<td><strong>product sent outside for real-world exposure</strong>
+(Programmer 2024)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A new system used in a branch for months: <strong>beta</strong>
+(Programmer 2011, our answer).</p>
+<h3 id="regression">Regression</h3>
+<p>Ensures that <strong>changes have not introduced new errors</strong>
+(Programmer 2024) and that <strong>unchanged areas have not been
+affected</strong> (ACP 2011).</p>
+<p><strong>Not a regression test case:</strong> low-level components
+combined into clusters (ACP 2014).</p>
+<p><strong>System tests:</strong> recovery, security, stress,
+performance, usability. <strong>Release testing: black box, from the
+specification</strong> (ACP 2024).</p>
+<h2 id="black-box">Black box</h2>
+<p><strong>Also called behavioural testing</strong> (Programmer 2013).
+Based on the <strong>specification</strong>.</p>
+<figure><img src="diagrams/bva.svg" alt="Classes and boundaries for 1 to 100"><figcaption>Classes and boundaries for 1 to 100</figcaption></figure>
+<ul>
+<li><strong>Equivalence partitioning:</strong> a range of which
+<strong>only one value</strong> becomes a test case (Programmer 2011,
+our answer).</li>
+<li><strong>Boundary value analysis:</strong> values just outside, on,
+and just inside the limits.</li>
+<li><strong>Cause-effect graph, decision table:</strong> combinations.
+<strong>Error guessing:</strong> experience.</li>
+</ul>
+<h2 id="white-box">White box</h2>
+<p><strong>Also called structural testing.</strong> <strong>Examines the
+program structure and derives test data from the logic</strong> (ACP
+2011).</p>
+<p><em>Three questions of ACP 2011 with the same options:</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Criterion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Condition testing</strong></td>
+<td><strong>logical conditions</strong> in a module</td>
+</tr>
+<tr>
+<td><strong>Data flow testing</strong></td>
+<td><strong>locations and uses of variables</strong></td>
+</tr>
+<tr>
+<td><strong>Loop testing</strong></td>
+<td><strong>validity of loop constructs</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Path testing:</strong> every <strong>independent
+path</strong> (ACP 2024).</p>
+<p><strong>Coverage, weak to strong:</strong> statement → branch →
+path.</p>
+<p><em>Example:</em> two IFs in a row without ELSE. Statement coverage:
+1 test. Branch coverage: 2 tests. Paths: 4.</p>
+<h3 id="cyclomatic-complexity">Cyclomatic complexity</h3>
+<p><strong>The graph theory concept that is useful in testing:
+cyclomatic number</strong> (Programmer 2013).</p>
+<figure><img src="diagrams/cyclomatic.svg" alt="Three ways, one result"><figcaption>Three ways, one result</figcaption></figure>
+<blockquote>
+<p><strong>V(G) = E − N + 2 = simple decisions + 1 =
+regions</strong></p>
+</blockquote>
+<p>It gives the <strong>number of independent paths</strong>. Aim for at
+most <strong>10</strong>.</p>
+<p><strong>Loop with at most n rounds:</strong> test 0, 1, 2, some, n −
+1, n, n + 1.</p>
+<h2 id="debugging">Debugging</h2>
+<p><strong>Brute force</strong> (print everything),
+<strong>backtracking</strong> (from the symptom back), <strong>cause
+elimination</strong> (test hypotheses).</p>
+<p><em>Matching question of ACP 2014:</em> backtracking = debugging;
+software maturity index = maintenance metric; equivalence partitioning =
+black box; control structure testing = white box.</p>
+<h2 id="object-oriented-testing-acp-2011">Object-oriented testing (ACP
+2011)</h2>
+<ul>
+<li>Made more difficult by <strong>inheritance and polymorphism</strong>
+(both).</li>
+<li>Partition testing at class level: attribute, category,
+<strong>state</strong> based. <strong>Not</strong> equivalence class
+partitioning.</li>
+<li><strong>Deep structure testing</strong> is not for the
+<strong>structure observable by the user</strong>.</li>
+</ul>
+<h2 id="formal-verification">Formal verification</h2>
+<p>A <strong>proof</strong> that the program meets its
+specification.</p>
+<ul>
+<li><strong>{P} S {Q}:</strong> if P holds before and S ends, Q holds
+after.</li>
+<li><strong>Loop invariant:</strong> true before and after each
+round.</li>
+<li><strong>Partial correctness + termination = total
+correctness.</strong></li>
+</ul>
+<p><em>Example:</em>
+<code>s = 0; i = 0; while i &lt; n: i = i + 1; s = s + i</code>.
+Invariant: s = 1 + … + i. At the end i = n, so s is the sum up to n.</p>
+<p><em>Weakest precondition:</em> for x = x + 1 and x &gt; 10, replace x
+by x + 1: <strong>x &gt; 9</strong>.</p>
+<blockquote class="beyond">
+<p><strong>➕ Other answers of Programmer 2011 (no official key,
+ours)</strong> Maintenance testing: <strong>breadth test and depth
+test</strong>. Incidents are not raised against <strong>improvements
+suggested by users</strong>. Test cases from use cases find
+<strong>defects in the process flows during real-world use</strong>.
+White box = <strong>structural testing</strong>.</p>
+</blockquote>
+<p><em>ACP 2011</em> asked in which model testing starts with
+development. The V-model is the textbook answer, but the question was
+cancelled.</p>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Correctly implements a function</td>
+<td>Verification</td>
+</tr>
+<tr>
+<td>Customer's requirements</td>
+<td>Validation</td>
+</tr>
+<tr>
+<td>Without executing the code</td>
+<td>Static testing</td>
+</tr>
+<tr>
+<td>After each change</td>
+<td>Regression</td>
+</tr>
+<tr>
+<td>External users, outside</td>
+<td>Beta</td>
+</tr>
+<tr>
+<td>Developer's site</td>
+<td>Alpha</td>
+</tr>
+<tr>
+<td>All elements mesh</td>
+<td>System testing</td>
+</tr>
+<tr>
+<td>Behavioural</td>
+<td>Black box</td>
+</tr>
+<tr>
+<td>Program logic</td>
+<td>White box</td>
+</tr>
+<tr>
+<td>Every independent path</td>
+<td>Path testing</td>
+</tr>
+<tr>
+<td>E − N + 2</td>
+<td>Cyclomatic complexity</td>
+</tr>
+<tr>
+<td>Not in unit testing</td>
+<td>Security</td>
+</tr>
+<tr>
+<td>Removes the error</td>
+<td>Debugging</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Right product: validation. Product right: verification.</li>
+<li>Stub is called, driver calls.</li>
+<li>Alpha at home, beta outside.</li>
+<li>Decisions + 1 is the quickest way to the cyclomatic complexity.</li>
+</ul>
+</div>

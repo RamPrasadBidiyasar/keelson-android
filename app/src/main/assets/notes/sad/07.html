@@ -1,0 +1,279 @@
+<div class="chap-head"><div class="chap-num">07</div><div><div class="chap-kicker">Chapter 7</div><h1>Object-oriented design and UML</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> The system is built from
+<strong>objects</strong> that keep their <strong>data and operations
+together</strong> and work by <strong>messages</strong>.
+<strong>UML</strong> gives the pictures.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 22 questions: <strong>8 in ACP
+2024</strong>, 2 in Programmer 2024, 7 in Programmer 2013. For ACP this
+is one of the biggest topics of the paper.</p>
+<h2 id="class-and-object">Class and object</h2>
+<figure><img src="diagrams/class-object.svg" alt="A class and two of its objects"><figcaption>A class and two of its objects</figcaption></figure>
+<ul>
+<li><strong>Class:</strong> the template. <strong>Object:</strong> an
+<strong>instance</strong> with identity, state and behaviour.</li>
+<li><strong>State is represented as an attribute</strong> (ACP 2011,
+Programmer 2013).</li>
+<li><strong>Attributes get values when instances of objects are
+defined</strong> (ACP 2011).</li>
+<li><strong>Operation:</strong> states <strong>only what is to be
+done</strong>. <strong>Method:</strong> specifies the
+<strong>algorithm</strong> (Programmer 2013).</li>
+<li><strong>Query operation: no side effects</strong> (Programmer
+2013).</li>
+<li>High <strong>primitiveness</strong>: the class encapsulates only
+<strong>primitive</strong> operations (Programmer 2024).</li>
+</ul>
+<h2 id="the-four-pillars">The four pillars</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Pillar</th>
+<th>As the papers put it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Encapsulation</strong></td>
+<td><strong>packaging several items into one unit</strong> (ACP 2024);
+<strong>hiding implementation details of methods from users of
+objects</strong> (Programmer 2013)</td>
+</tr>
+<tr>
+<td><strong>Abstraction</strong></td>
+<td>only what is essential</td>
+</tr>
+<tr>
+<td><strong>Inheritance</strong></td>
+<td><strong>new classes from existing classes</strong> (ACP 2011); to
+<strong>generalise and specialise</strong> (Programmer 2013)</td>
+</tr>
+<tr>
+<td><strong>Polymorphism</strong></td>
+<td><strong>the same message interpreted differently by different
+classes</strong> (ACP 2024)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Polymorphism of a subsystem:</strong> it <strong>accepts
+generic commands and interprets them appropriately</strong> (ACP 2011,
+Programmer 2013). Objects of distinct classes are handled
+<strong>knowing only their common properties</strong> (Programmer
+2013).</p>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: overloading or overriding?</strong>
+<strong>Overloading:</strong> same name, other parameters, same class,
+decided at compile time. <strong>Overriding:</strong> subclass redefines
+the operation, decided at run time (dynamic binding).</p>
+</blockquote>
+<p><strong>Supertype:</strong> attributes and behaviour
+<strong>common</strong> to subtypes. <strong>Subtype:</strong> inherits
+and may add <strong>unique</strong> ones (ACP 2024).</p>
+<p><strong>Kinds of inheritance:</strong> multilevel (chain),
+hierarchical (one parent, several children), multiple (several
+parents).</p>
+<p><strong>Visibility:</strong> + public, − private, # protected, ~
+package.</p>
+<h2 id="relationships">Relationships</h2>
+<figure><img src="diagrams/relationships.svg" alt="How relationships are drawn"><figcaption>How relationships are drawn</figcaption></figure>
+<ul>
+<li><strong>Aggregation:</strong> the part lives without the whole.
+<strong>Composition:</strong> the part dies with it. The diamond is at
+the whole.</li>
+<li><strong>Test:</strong> "is a" → inheritance, "has a" → aggregation
+or composition.</li>
+<li><strong>1..*</strong> at least one, <strong>0..1</strong> at most
+one, <strong>*</strong> any number.</li>
+</ul>
+<p><strong>Matching question of ACP 2024:</strong> coupling = reliance
+on <strong>other</strong> classes; cohesion = attributes and behaviours
+of a <strong>single</strong> class; component = objects packed into one
+unit; entity class = business information.</p>
+<p><strong>Categories of classes:</strong> interface, abstract, entity.
+<strong>"Equivalence" is not one</strong> (ACP 2024). In analysis one
+also speaks of boundary, control and entity classes.</p>
+<h2 id="uml-diagrams">UML diagrams</h2>
+<figure><img src="diagrams/uml-tree.svg" alt="Structure and behaviour"><figcaption>Structure and behaviour</figcaption></figure>
+<p><strong>Not UML: E-R diagram</strong> (ACP 2024), DFD, flowchart.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Diagram</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who can do what?</td>
+<td><strong>use case</strong></td>
+</tr>
+<tr>
+<td>Which classes, how related?</td>
+<td><strong>class</strong></td>
+</tr>
+<tr>
+<td><strong>Succession of interactions between object instances over
+time</strong> (ACP 2024)</td>
+<td><strong>sequence</strong></td>
+</tr>
+<tr>
+<td>The same, stress on links</td>
+<td>communication</td>
+</tr>
+<tr>
+<td>Life of one object</td>
+<td><strong>state chart</strong></td>
+</tr>
+<tr>
+<td>Steps, parallel work, lanes</td>
+<td>activity</td>
+</tr>
+<tr>
+<td>Which computer runs what?</td>
+<td>deployment</td>
+</tr>
+<tr>
+<td>Software parts, subsystems</td>
+<td>component</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>ACP 2014</em> asked which diagram shows the major subsystems. The
+question was cancelled.</p>
+<h3 id="use-case">Use case</h3>
+<blockquote>
+<p><strong>How a user interacts with the system, by the steps needed to
+reach a goal</strong> (Programmer 2024).</p>
+</blockquote>
+<figure><img src="diagrams/use-case.svg" alt="Use cases of a cash machine"><figcaption>Use cases of a cash machine</figcaption></figure>
+<ul>
+<li>Parts: <strong>actor, use case, association, system
+boundary</strong>. <strong>Database is not a component</strong> (ACP
+2024).</li>
+<li><strong>«include»:</strong> always; arrow to the included case.
+<strong>«extend»:</strong> sometimes; arrow to the base case.</li>
+<li>An actor may be another system.</li>
+</ul>
+<h3 id="sequence-diagram">Sequence diagram</h3>
+<figure><img src="diagrams/sequence.svg" alt="Withdrawal as a sequence of messages"><figcaption>Withdrawal as a sequence of messages</figcaption></figure>
+<p>Time runs down. Dashed vertical line = lifeline, thin box = active,
+dashed arrow = return, cross = destroyed, <em>alt</em> = alternatives,
+<em>loop</em> = repetition.</p>
+<h3 id="state-chart">State chart</h3>
+<figure><img src="diagrams/state.svg" alt="Life of an order"><figcaption>Life of an order</figcaption></figure>
+<p>Arrow text: <strong>event [condition] / action</strong>. Filled
+circle = start, circle in a ring = end.</p>
+<p><strong>Not created if a class has a simple life cycle</strong> (ACP
+2024).</p>
+<h3 id="activity-diagram">Activity diagram</h3>
+<p>Like a flowchart with <strong>fork and join</strong> (thick bars) for
+parallel work and <strong>swimlanes</strong> for who does it.</p>
+<h2 id="analysis-principles-patterns">Analysis, principles,
+patterns</h2>
+<ul>
+<li><strong>Nouns</strong> → classes or attributes.
+<strong>Verbs</strong> → operations.</li>
+<li><strong>CRC card:</strong> class, responsibility, collaborator.</li>
+<li><strong>UML</strong> comes from Booch, Rumbaugh and Jacobson, and is
+kept by the OMG.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>SOLID</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S</strong>ingle responsibility</td>
+<td>one reason to change</td>
+</tr>
+<tr>
+<td><strong>O</strong>pen-closed</td>
+<td>extend, do not modify</td>
+</tr>
+<tr>
+<td><strong>L</strong>iskov</td>
+<td>a child can replace its parent</td>
+</tr>
+<tr>
+<td><strong>I</strong>nterface segregation</td>
+<td>many small interfaces</td>
+</tr>
+<tr>
+<td><strong>D</strong>ependency inversion</td>
+<td>depend on abstractions</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Patterns:</strong> <em>singleton</em> one object,
+<em>observer</em> informs others, <em>adapter</em> fits interfaces,
+<em>factory method</em> creates, <em>iterator</em> walks through.</p>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Same message, different meaning</td>
+<td>Polymorphism</td>
+</tr>
+<tr>
+<td>Hides details of methods</td>
+<td>Encapsulation</td>
+</tr>
+<tr>
+<td>New classes from existing ones</td>
+<td>Inheritance</td>
+</tr>
+<tr>
+<td>Query operation</td>
+<td>No side effects</td>
+</tr>
+<tr>
+<td>State in a class diagram</td>
+<td>Attribute</td>
+</tr>
+<tr>
+<td>Not a UML diagram</td>
+<td>E-R diagram</td>
+</tr>
+<tr>
+<td>Interactions over time</td>
+<td>Sequence diagram</td>
+</tr>
+<tr>
+<td>Steps to reach a goal</td>
+<td>Use case</td>
+</tr>
+<tr>
+<td>Not in a use case diagram</td>
+<td>Database</td>
+</tr>
+<tr>
+<td>No state chart needed</td>
+<td>Simple life cycle</td>
+</tr>
+<tr>
+<td>Not a class category</td>
+<td>Equivalence</td>
+</tr>
+<tr>
+<td>Common to the subtypes</td>
+<td>Supertype</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Operation = what, method = how.</li>
+<li>Filled diamond: dies with the whole. Empty: lives on.</li>
+<li>Include: always. Extend: sometimes.</li>
+<li>Time: sequence. Functions: use case. Life of an object: state
+chart.</li>
+</ul>
+</div>

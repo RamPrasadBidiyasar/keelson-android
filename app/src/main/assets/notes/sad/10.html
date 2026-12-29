@@ -1,0 +1,199 @@
+<div class="chap-head"><div class="chap-num">10</div><div><div class="chap-kicker">Chapter 10</div><h1>Software maintenance</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> Software does not wear out,
+but <strong>errors, the environment and wishes</strong> make changes
+necessary. Good structure keeps them cheap.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 9 questions, <strong>1 in Programmer
+2024 and 2 in ACP 2024</strong>. Nearly always: the kinds of
+maintenance.</p>
+<h2 id="the-kinds">The kinds</h2>
+<figure><img src="diagrams/maintenance.svg" alt="What has changed?"><figcaption>What has changed?</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Reason</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Corrective</strong></td>
+<td>an <strong>error</strong></td>
+<td>wrong total, crash, security flaw</td>
+</tr>
+<tr>
+<td><strong>Adaptive</strong></td>
+<td>the <strong>environment</strong>: <strong>to properly interface with
+a changing environment</strong> (ACP 2014)</td>
+<td>new law, new system</td>
+</tr>
+<tr>
+<td><strong>Perfective</strong></td>
+<td>a <strong>wish</strong>: <strong>enhancing performance or the user's
+changing needs</strong> (ACP 2024)</td>
+<td>new report, faster search</td>
+</tr>
+<tr>
+<td><strong>Preventive</strong></td>
+<td>the <strong>future</strong></td>
+<td>restructuring</td>
+</tr>
+<tr>
+<td><strong>Scheduled</strong></td>
+<td><strong>planned in advance</strong></td>
+<td>monthly update</td>
+</tr>
+<tr>
+<td><strong>Rescue</strong></td>
+<td><strong>undetected malfunction, immediate solution</strong></td>
+<td>night-time failure</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="warn">
+<p><strong>⚠️ Trap (Programmer 2024)</strong> "Adaptive maintenance
+deals with new or changed <strong>user requirements</strong>" is
+<strong>not correct</strong>. User requirements: perfective.
+Environment: adaptive.</p>
+</blockquote>
+<ul>
+<li><strong>Not a reason for corrective maintenance: requests for
+additional features</strong> (ACP 2024).</li>
+<li><strong>Not an activity of maintenance: reverse engineering</strong>
+(ACP 2014).</li>
+<li><strong>Largest share: perfective.</strong></li>
+</ul>
+<h2 id="cost">Cost</h2>
+<p><strong>Changing an operational system is expensive and done
+selectively</strong> (ACP 2011). Maintenance often costs more than the
+development.</p>
+<p><strong>Effort (ACP 2014):</strong> M = a + K(b − c), where <strong>a
+= productive effort</strong>, b = complexity from poor design and
+documentation, c = familiarity with the software, K = a constant. In the
+original of Belady and Lehman: M = p + K·e^(c − d).</p>
+<p><em>Simple model:</em> <strong>yearly effort = annual change traffic
+× development effort</strong>. 80,000 lines, 8,000 added or changed: ACT
+= 0.1. Developed in 120 person-months: 0.1 × 120 = <strong>12
+person-months</strong>.</p>
+<h2 id="maintainability">Maintainability</h2>
+<p><strong>The ease with which software can be understood, corrected and
+changed.</strong></p>
+<p><strong>Controlled by</strong> (ACP 2014): standard languages,
+standard structure of documents, available test cases. <strong>Not by an
+inefficient maintenance team.</strong></p>
+<p><strong>Worth recording</strong> (ACP 2014): statements added,
+machine code instructions, processing failures: <strong>all of
+these</strong>.</p>
+<h3 id="software-maturity-index">Software maturity index</h3>
+<blockquote>
+<p><strong>SMI = [M − (added + changed + deleted)] ÷ M</strong>, M =
+modules in the current release</p>
+</blockquote>
+<p><em>500 modules, 20 added, 25 changed, 5 deleted:</em> (500 − 50) ÷
+500 = <strong>0.90</strong>. Near 1 means <strong>stable</strong>.</p>
+<p><strong>Availability</strong> = time to failure ÷ (time to failure +
+repair time). 480 and 20 hours: 96%.</p>
+<h2 id="tasks">Tasks</h2>
+<figure><img src="diagrams/change-flow.svg" alt="The way of a change"><figcaption>The way of a change</figcaption></figure>
+<p>In an emergency: repair first, documents and review afterwards.</p>
+<p><em>ACP 2014</em> asked for the hierarchy of maintenance requests.
+The question was cancelled.</p>
+<h2 id="side-effects">Side effects</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Coding</strong></td>
+<td>a module that is still called was deleted</td>
+</tr>
+<tr>
+<td><strong>Data</strong></td>
+<td>a record layout was changed, another program reads it</td>
+</tr>
+<tr>
+<td><strong>Documentation</strong></td>
+<td>the manual shows the old menu</td>
+</tr>
+</tbody>
+</table></div>
+<p>Found by <strong>regression tests</strong>, avoided by <strong>low
+coupling</strong> and a cross-reference.</p>
+<h2 id="re-engineering">Re-engineering</h2>
+<figure><img src="diagrams/reengineering.svg" alt="Back to the design and forward again"><figcaption>Back to the design and forward again</figcaption></figure>
+<ul>
+<li><strong>Reverse engineering:</strong> design from code, nothing is
+changed.</li>
+<li><strong>Restructuring:</strong> better form, same functions.</li>
+<li><strong>Forward engineering:</strong> new code from the design.</li>
+</ul>
+<p><strong>Lehman:</strong> a used program must <strong>change
+continually</strong>, and its <strong>complexity grows</strong> unless
+work is done against it.</p>
+<p><strong>Configuration management:</strong> controls versions,
+changes, releases. <strong>Baseline:</strong> agreed version, changed
+only by a formal procedure.</p>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bugs in operation</td>
+<td>Corrective</td>
+</tr>
+<tr>
+<td>Changing environment</td>
+<td>Adaptive</td>
+</tr>
+<tr>
+<td>Performance, new needs</td>
+<td>Perfective</td>
+</tr>
+<tr>
+<td>Before errors appear</td>
+<td>Preventive</td>
+</tr>
+<tr>
+<td>Planned in advance</td>
+<td>Scheduled</td>
+</tr>
+<tr>
+<td>Immediate troubleshooting</td>
+<td>Rescue</td>
+</tr>
+<tr>
+<td>Additional features</td>
+<td>Not corrective</td>
+</tr>
+<tr>
+<td>Changing a running system</td>
+<td>Expensive, selective</td>
+</tr>
+<tr>
+<td>a in the effort model</td>
+<td>Productive effort</td>
+</tr>
+<tr>
+<td>Maintenance metric</td>
+<td>Software maturity index</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Error, environment, wish, future: corrective, adaptive, perfective,
+preventive.</li>
+<li>User wants more: perfective, never adaptive.</li>
+<li>SMI near 1 is stable.</li>
+<li>Each change needs regression tests and new documents.</li>
+</ul>
+</div>

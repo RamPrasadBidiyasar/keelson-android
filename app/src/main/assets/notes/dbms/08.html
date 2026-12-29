@@ -1,0 +1,438 @@
+<div class="chap-head"><div class="chap-num">08</div><div><div class="chap-kicker">Chapter 8</div><h1>Files, indexes and hashing</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> Reading a block from disk is
+slow, so everything here has one aim: find a record with <strong>as few
+block accesses as possible</strong>.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 17 questions. 2024 asked B+ trees,
+dense and secondary indexes, disk access time and chaining. Older papers
+asked hashed files, sequential files and RAID.</p>
+<h2 id="disks-and-blocks">Disks and blocks</h2>
+<p>Storage from fast to slow: cache, main memory, flash (SSD), magnetic
+disk, tape.</p>
+<p><strong>Time to read a block = seek time + rotational delay +
+transfer time</strong> (Programmer 2024)</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seek time</td>
+<td>The arm moves to the track</td>
+</tr>
+<tr>
+<td>Rotational delay</td>
+<td>Wait until the sector comes; on average <strong>half a
+turn</strong></td>
+</tr>
+<tr>
+<td>Transfer time</td>
+<td>The data is read</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Example:</em> 10,000 turns a minute is 6 ms a turn, so the
+average delay is 3 ms. With a seek of 4 ms and a transfer of 0.2 ms, a
+random block takes 7.2 ms.</p>
+<ul>
+<li>Data moves in <strong>blocks</strong> (pages), not in records.</li>
+<li><strong>Blocking factor</strong> = ⌊block size / record size⌋, the
+records in one block.</li>
+<li><strong>Unspanned</strong>: a record never crosses a block.
+<strong>Spanned</strong>: it may.</li>
+<li>The <strong>buffer</strong> keeps blocks in memory.
+<strong>LRU</strong> removes the block not used for the longest time. A
+<strong>pinned</strong> block may not be removed. A
+<strong>dirty</strong> block was changed but not yet written.</li>
+<li>Order of storage: <strong>row, table, tablespace,
+database</strong>.</li>
+</ul>
+<h2 id="raid">RAID</h2>
+<figure><img src="diagrams/raid.svg" alt="How RAID 0, 1 and 5 place blocks on the disks"><figcaption>How RAID 0, 1 and 5 place blocks on the disks</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Technique</th>
+<th>Space for data, <em>n</em> disks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0</strong></td>
+<td>Striping only, <strong>no safety</strong>, fastest</td>
+<td>n</td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td><strong>Mirroring</strong></td>
+<td>n / 2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Error-correcting code</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td><strong>Bit</strong>-interleaved parity, one parity disk</td>
+<td>n − 1</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td><strong>Block</strong>-interleaved parity, one parity disk</td>
+<td>n − 1</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>Block parity <strong>spread over all disks</strong></td>
+<td>n − 1</td>
+</tr>
+<tr>
+<td><strong>6</strong></td>
+<td>Two parities, survives <strong>two</strong> failures</td>
+<td>n − 2</td>
+</tr>
+</tbody>
+</table></div>
+<p>A small write on RAID 5 costs <strong>4</strong> disk operations:
+read the old data and parity, write the new data and parity.</p>
+<h2 id="file-organisations">File organisations</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Records are placed</th>
+<th>Good for</th>
+<th>Poor for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Heap</strong></td>
+<td>anywhere</td>
+<td>fast loading</td>
+<td>searching</td>
+</tr>
+<tr>
+<td><strong>Sequential</strong></td>
+<td>in <strong>key order</strong></td>
+<td>ranges, reading in order</td>
+<td>inserting</td>
+</tr>
+<tr>
+<td><strong>Hashed</strong></td>
+<td>by a <strong>formula on the key</strong></td>
+<td>one exact value</td>
+<td>ranges</td>
+</tr>
+<tr>
+<td><strong>Indexed sequential</strong> (ISAM)</td>
+<td>in key order, with an index</td>
+<td>both ways of access</td>
+<td>many inserts</td>
+</tr>
+<tr>
+<td><strong>Clustered</strong></td>
+<td>rows of two tables together</td>
+<td>their join</td>
+<td>scanning one table</td>
+</tr>
+</tbody>
+</table></div>
+<p>"A mathematical formula transforms the key into a location" is always
+the <strong>hashed</strong> file (2011, 2013).</p>
+<blockquote class="warn">
+<p><strong>⚠️ A doubtful official answer</strong> ACP 2014 asked which
+method stores records in a specified order according to the key. The key
+said <em>hash</em>. The books say <strong>sequential</strong>, and
+Programmer 2011 asked the same question.</p>
+</blockquote>
+<h3 id="files-for-several-keys">Files for several keys</h3>
+<ul>
+<li><strong>Inverted file:</strong> for each value, the index holds
+<strong>all</strong> record pointers. Two conditions are answered by
+intersecting two lists.</li>
+<li><strong>Multilist file:</strong> the index points to the
+<strong>first</strong> record, and each record has a pointer to the next
+one with the same value.</li>
+<li>Such an <strong>embedded pointer</strong> gives a <strong>secondary
+access path</strong> (Programmer 2013).</li>
+</ul>
+<h2 id="indexes">Indexes</h2>
+<figure><img src="diagrams/dense-sparse.svg" alt="A dense index has an entry for each value, a sparse index one for each block"><figcaption>A dense index has an entry for each value, a sparse index one for each block</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Pair</th>
+<th>First</th>
+<th>Second</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entries</td>
+<td><strong>Dense</strong>: for every value</td>
+<td><strong>Sparse</strong>: for some values</td>
+</tr>
+<tr>
+<td>Order</td>
+<td><strong>Clustering</strong> (primary): same as the file</td>
+<td><strong>Secondary</strong>: different from the file</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>A <strong>secondary index must be dense</strong>. A sparse index
+needs a file sorted on the same key.</li>
+<li>A clustering index need <strong>not</strong> be on the primary key.
+There is at most <strong>one</strong> for each table.</li>
+<li>To find K in a sparse index, take the largest entry ≤ K and search
+the file from there.</li>
+<li>A <strong>multilevel</strong> index is an index on an index.</li>
+<li>A <strong>bitmap</strong> index suits columns with few values. A
+<strong>covering</strong> index has all columns of the query.</li>
+<li>An index makes SELECT faster, but INSERT, UPDATE and DELETE
+slower.</li>
+</ul>
+<blockquote class="warn">
+<p><strong>⚠️ Programmer 2024, four statements</strong> Correct: B+ tree
+nodes have between ⌈n/2⌉ and n children; secondary indexes are dense.
+Wrong: the clustering key is always the primary key; a dense index has
+only some values.</p>
+</blockquote>
+<h3 id="worked-example-sizes">Worked example: sizes</h3>
+<p>20,000 records of 150 bytes, blocks of 2,048 bytes, index entries of
+16 bytes.</p>
+<ol type="1">
+<li>Records in a block: ⌊2048 / 150⌋ = <strong>13</strong>. File: ⌈20000
+/ 13⌉ = <strong>1,539</strong> blocks.</li>
+<li>Binary search on the sorted file: ⌈log₂ 1539⌉ = <strong>11</strong>
+accesses.</li>
+<li>Entries in an index block: 2048 / 16 = <strong>128</strong>.</li>
+<li>Sparse index: ⌈1539 / 128⌉ = <strong>13</strong> blocks. Search:
+⌈log₂ 13⌉ + 1 = <strong>5</strong> accesses.</li>
+<li>Dense index: ⌈20000 / 128⌉ = <strong>157</strong> blocks. As a
+multilevel index: 157, 2, 1 blocks, so 3 levels and <strong>4</strong>
+accesses.</li>
+</ol>
+<h2 id="b-trees-and-b-trees">B trees and B+ trees</h2>
+<figure><img src="diagrams/btree-bplus.svg" alt="The same six keys in a B tree and in a B+ tree of order 4"><figcaption>The same six keys in a B tree and in a B+ tree of order 4</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>B tree</th>
+<th>B+ tree</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Record pointers</td>
+<td>in <strong>all</strong> nodes</td>
+<td>only in the <strong>leaves</strong></td>
+</tr>
+<tr>
+<td>A key is stored</td>
+<td>once</td>
+<td>also as a signpost in inner nodes</td>
+</tr>
+<tr>
+<td>Leaves linked</td>
+<td>no</td>
+<td><strong>yes</strong>, good for ranges</td>
+</tr>
+<tr>
+<td>Search</td>
+<td>may end early</td>
+<td>always reaches a leaf</td>
+</tr>
+<tr>
+<td>Fan-out</td>
+<td>smaller</td>
+<td>larger, so a flatter tree</td>
+</tr>
+</tbody>
+</table></div>
+<p>In both, the tree is <strong>balanced</strong>: all leaves are at the
+same level.</p>
+<h3 id="rules-for-order-n">Rules for order n</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Children</th>
+<th>Keys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inner node</td>
+<td>⌈n/2⌉ to n</td>
+<td><strong>one less than its children</strong></td>
+</tr>
+<tr>
+<td>Root, if not a leaf</td>
+<td>2 to n</td>
+<td>1 to n − 1</td>
+</tr>
+<tr>
+<td>Leaf of a B+ tree</td>
+<td>none</td>
+<td>⌈(n−1)/2⌉ to n − 1</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Most keys in a B tree with <em>h</em> levels: <strong>nʰ −
+1</strong>. Order 3 with 3 levels: 26.</li>
+<li>Fewest keys: 2 × ⌈n/2⌉ʰ⁻¹ − 1.</li>
+<li>Height of a B+ tree with K values: at most <strong>log K to the base
+⌈n/2⌉</strong>, rounded up. Order 100 and a million keys: 50⁴ is more
+than a million, so 4 levels.</li>
+<li>Order from the block: n pointers and n − 1 keys must fit. Block
+1,024, key 10, pointer 6: 16n ≤ 1034, so n = <strong>64</strong>.</li>
+</ul>
+<h3 id="inserting">Inserting</h3>
+<figure><img src="diagrams/bplus-split.svg" alt="Inserting into a full leaf splits it and copies a key to the parent"><figcaption>Inserting into a full leaf splits it and copies a key to the parent</figcaption></figure>
+<ol type="1">
+<li>Find the leaf and put the key in order.</li>
+<li>If the leaf is too full, <strong>split</strong> it. The first key of
+the right leaf is <strong>copied</strong> to the parent.</li>
+<li>If the parent is too full, split it too. Its middle key is
+<strong>moved</strong> up.</li>
+<li>If the root splits, the tree becomes <strong>one level
+taller</strong>. It grows only at the root.</li>
+</ol>
+<p><strong>Deleting:</strong> if a node is less than half full, it
+<strong>borrows</strong> from a neighbour or <strong>merges</strong>
+with it.</p>
+<h2 id="hashing">Hashing</h2>
+<p>A hash function turns the key into a place, for example h(k) = k mod
+7. Two keys with the same place make a <strong>collision</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Chaining</strong></td>
+<td>Keys of one place are kept in a <strong>linked list</strong> (ACP
+2024)</td>
+</tr>
+<tr>
+<td>Linear probing</td>
+<td>Try the next place, and the next; long runs form
+(<strong>clustering</strong>)</td>
+</tr>
+<tr>
+<td>Quadratic probing</td>
+<td>Try +1, +4, +9 ...</td>
+</tr>
+<tr>
+<td>Double hashing</td>
+<td>The step comes from a second function</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last three are <strong>open addressing</strong>.</p>
+<p><em>Example:</em> k mod 7 with linear probing, keys 10, 24, 17. 10
+goes to 3. 24 also gives 3 and goes to 4. 17 tries 3, 4 and goes to
+<strong>5</strong>.</p>
+<p><strong>Load factor</strong> = keys / places. It can be more than 1
+only with chaining.</p>
+<h3 id="when-the-file-grows">When the file grows</h3>
+<ul>
+<li><strong>Static</strong> hashing: fixed number of buckets, so long
+<strong>overflow chains</strong> form.</li>
+<li><strong>Extendible</strong> hashing: a <strong>directory</strong>
+with 2ᵈ entries, d = global depth. It doubles only if the full bucket
+has a local depth equal to d.</li>
+<li><strong>Linear</strong> hashing: no directory; buckets split in a
+fixed order.</li>
+</ul>
+<p><strong>Hash index:</strong> only for "=". <strong>B+ tree:</strong>
+for "=", ranges and sorting.</p>
+<h2 id="merging-sorted-files">Merging sorted files</h2>
+<p>To move the fewest records, always merge the <strong>two
+smallest</strong> files.</p>
+<p><em>Programmer 2013:</em> files with 10, 20, 15, 5 and 25
+records.</p>
+<p>5 + 10 = 15, then 15 + 15 = 30, then 20 + 25 = 45, then 30 + 45 = 75.
+Total: 15 + 30 + 45 + 75 = <strong>165</strong>. The key gave 65, which
+does not fit any way of merging, so 165 is the answer to learn.</p>
+<h2 id="physical-design">Physical design</h2>
+<p>It needs the <strong>data volume</strong>, the <strong>frequency of
+access</strong> and the features of the <strong>secondary
+memory</strong>. It does not need the programming language (Programmer
+2011).</p>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Time for a block</td>
+<td>Seek + rotation + transfer</td>
+</tr>
+<tr>
+<td>Fastest RAID</td>
+<td>0</td>
+</tr>
+<tr>
+<td>RAID 1</td>
+<td>Mirroring</td>
+</tr>
+<tr>
+<td>Records in key order</td>
+<td>Sequential file</td>
+</tr>
+<tr>
+<td>Location by formula</td>
+<td>Hashed file</td>
+</tr>
+<tr>
+<td>Order differs from the file</td>
+<td>Secondary index</td>
+</tr>
+<tr>
+<td>Must be dense</td>
+<td>Secondary index</td>
+</tr>
+<tr>
+<td>Keys in a B tree node</td>
+<td>Children − 1</td>
+</tr>
+<tr>
+<td>B+ tree leaf holds</td>
+<td>Data entries: key and record pointer</td>
+</tr>
+<tr>
+<td>Linked list for collisions</td>
+<td>Chaining</td>
+</tr>
+<tr>
+<td>Embedded pointer</td>
+<td>Secondary access path</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Count blocks, not records.</li>
+<li>Dense or sparse is about the number of entries. Clustering or
+secondary is about the order.</li>
+<li>A B+ tree keeps all record pointers in linked leaves and grows at
+the root.</li>
+<li>Hashing finds one value fast, but it cannot help with ranges.</li>
+</ul>
+</div>

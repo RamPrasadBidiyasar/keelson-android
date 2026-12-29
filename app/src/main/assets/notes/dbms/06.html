@@ -1,0 +1,467 @@
+<div class="chap-head"><div class="chap-num">06</div><div><div class="chap-kicker">Chapter 6</div><h1>SQL</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> SQL says
+<strong>what</strong> you want, not how to get it. Most marks are lost
+in four places: <strong>NULL</strong>, <strong>WHERE against
+HAVING</strong>, <strong>outer joins</strong> and
+<strong>duplicates</strong>.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 43 questions, the most of any DBMS
+topic. Older papers ask words and syntax. 2024 asks for the right query
+and the result of a query. All results in this chapter come from
+PostgreSQL 14; differences in Oracle are marked.</p>
+<h2 id="the-parts-of-sql">The parts of SQL</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Commands</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DDL</strong></td>
+<td>CREATE, ALTER, DROP, TRUNCATE</td>
+<td>Structure (the schema)</td>
+</tr>
+<tr>
+<td><strong>DML</strong></td>
+<td>SELECT, INSERT, UPDATE, DELETE</td>
+<td>Data</td>
+</tr>
+<tr>
+<td><strong>DCL</strong></td>
+<td><strong>GRANT, REVOKE</strong></td>
+<td>Rights</td>
+</tr>
+<tr>
+<td><strong>TCL</strong></td>
+<td>COMMIT, ROLLBACK, SAVEPOINT</td>
+<td>Transactions</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>True or false</strong> (Programmer 2013): queries <strong>can
+be nested</strong> (true). SQL removes duplicates by itself (false). A
+query needs an index to work (false). Two columns of a table may have
+the same name (false). DML uses physical addresses, or cannot be used
+from a programming language (both false).</p>
+<p>SQL is <strong>Structured</strong> Query Language ("Standard" is the
+trap) and is <strong>non-procedural</strong> (ACP 2014). The basic unit
+of data is the <strong>base table</strong>. A new schema is made with
+<strong>CREATE SCHEMA</strong> (ACP 2011).</p>
+<h2 id="the-order-of-a-query">The order of a query</h2>
+<figure><img src="diagrams/sql-order.svg" alt="The written order of a query and the order in which it is worked out"><figcaption>The written order of a query and the order in which it is worked out</figcaption></figure>
+<ul>
+<li>The <strong>WHERE</strong> condition is applied first among WHERE,
+GROUP BY, HAVING and ORDER BY (Programmer 2013).</li>
+<li>SELECT is worked out late. So a column alias works in ORDER BY but
+<strong>not</strong> in WHERE.</li>
+<li><code>SELECT empid WHERE empid = 5</code> is an error: there is no
+FROM (ACP 2014).</li>
+</ul>
+<h2 id="filtering-rows">Filtering rows</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BETWEEN 30 AND 45</code></td>
+<td>30 and 45 are <strong>included</strong></td>
+</tr>
+<tr>
+<td><code>IN ('KA', 'RJ')</code></td>
+<td>Equal to one of them</td>
+</tr>
+<tr>
+<td><code>LIKE '%Smith'</code></td>
+<td><strong>Ends</strong> in Smith; % is any number of characters</td>
+</tr>
+<tr>
+<td><code>LIKE '%AJMER%'</code></td>
+<td><strong>Contains</strong> AJMER</td>
+</tr>
+<tr>
+<td><code>LIKE 'A____'</code></td>
+<td>A and four more; _ is <strong>exactly one</strong></td>
+</tr>
+<tr>
+<td><code>IS NULL</code></td>
+<td>Has no value</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>AND</code> is done before <code>OR</code>. Use brackets when
+both appear.</p>
+<h3 id="null-and-three-valued-logic">NULL and three-valued logic</h3>
+<p>A comparison with NULL is neither true nor false, but
+<strong>unknown</strong>. WHERE keeps only rows that are
+<strong>true</strong>.</p>
+<div class="tw"><table>
+<tbody>
+<tr>
+<td>TRUE OR UNKNOWN</td>
+<td>TRUE</td>
+</tr>
+<tr>
+<td>TRUE AND UNKNOWN</td>
+<td>UNKNOWN</td>
+</tr>
+<tr>
+<td>FALSE AND UNKNOWN</td>
+<td>FALSE</td>
+</tr>
+<tr>
+<td>NOT UNKNOWN</td>
+<td>UNKNOWN</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="warn">
+<p><strong>⚠️ Five NULL traps</strong></p>
+<ol type="1">
+<li><code>dno = NULL</code> finds nothing. Write
+<code>IS NULL</code>.</li>
+<li><code>a = 2 OR a &lt;&gt; 2</code> leaves out rows where a is
+NULL.</li>
+<li><code>NOT IN (list)</code> finds <strong>nothing</strong> if the
+list has a NULL. Use NOT EXISTS.</li>
+<li>Aggregates leave out NULL, but <code>COUNT(*)</code> counts every
+row.</li>
+<li><code>5 + NULL</code> is NULL.</li>
+</ol>
+</blockquote>
+<p>For GROUP BY, DISTINCT and UNION, NULLs count as
+<strong>equal</strong> to each other.</p>
+<p><em>Programmer 2013, a "what if":</em> suppose every comparison with
+NULL were simply <strong>false</strong>. Then <code>x &lt;&gt; 5</code>
+and <code>NOT (x = 5)</code> would no longer be the same: for NULL the
+first is false, but the second is NOT false, that is true.</p>
+<h2 id="aggregates-and-groups">Aggregates and groups</h2>
+<p><strong>COUNT, SUM, AVG, MAX, MIN</strong> are the five standard
+functions (ACP 2011).</p>
+<p><em>Marks 80, 70, 55, NULL, 80, 40:</em> COUNT(*) = 6, COUNT(m) = 5,
+SUM = 325, AVG = 325 / 5 = <strong>65</strong>, COUNT(DISTINCT m) =
+4.</p>
+<p>With no matching row and no GROUP BY, one row still comes: COUNT
+gives <strong>0</strong>, SUM and MAX give <strong>NULL</strong>.</p>
+<pre class="sql"><code>SELECT course FROM student
+GROUP BY course
+HAVING COUNT(*) &gt; 10;</code></pre>
+<p>This gives <strong>all courses with more than 10 students</strong>
+(ACP 2024).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>WHERE</th>
+<th>HAVING</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tests</td>
+<td>single rows</td>
+<td>groups</td>
+</tr>
+<tr>
+<td>When</td>
+<td>before grouping</td>
+<td>after grouping</td>
+</tr>
+<tr>
+<td>Aggregates</td>
+<td><strong>not allowed</strong></td>
+<td>allowed</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Rule:</strong> each column in SELECT must be in GROUP BY or
+inside an aggregate. So
+<code>SELECT continent, SUM(population) ... GROUP BY continent</code> is
+valid, and
+<code>SELECT name, SUM(population) ... GROUP BY continent</code> is not
+(Programmer 2013).</p>
+<p><strong>ROLLUP</strong> and <strong>CUBE</strong> in GROUP BY add
+subtotals. ROLLUP(a, b): (a, b), (a), total. CUBE(a, b) also has (b).
+CUBE of <em>n</em> columns makes 2ⁿ groupings.</p>
+<h2 id="joins">Joins</h2>
+<figure><img src="diagrams/sql-joins.svg" alt="What each join keeps when some rows have no partner"><figcaption>What each join keeps when some rows have no partner</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>You write</th>
+<th>You get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FROM r, q</code> with no WHERE</td>
+<td><strong>CROSS JOIN</strong>, m × n rows (ACP 2014)</td>
+</tr>
+<tr>
+<td><code>WHERE a.id = b.id</code></td>
+<td>Equijoin, both columns shown</td>
+</tr>
+<tr>
+<td><code>JOIN ... ON</code></td>
+<td>Inner join with a <strong>condition</strong></td>
+</tr>
+<tr>
+<td><code>NATURAL JOIN</code></td>
+<td>Equal on <strong>all</strong> columns of the same name</td>
+</tr>
+<tr>
+<td><code>LEFT JOIN ... ON</code></td>
+<td>Also unmatched rows of the left table</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>NULL matches nothing</strong> in a join, not even another
+NULL.</li>
+<li>Rows without a partner:
+<code>LEFT JOIN ... WHERE right.key IS NULL</code>.</li>
+<li>A condition on the right table in <strong>ON</strong> keeps all left
+rows. The same condition in <strong>WHERE</strong> removes them.</li>
+<li><strong>Self join:</strong> two aliases of one table, for example
+employee and manager.</li>
+</ul>
+<p><strong>Equal values repeat:</strong> 1 occurs 2 times in R and 3
+times in S, so it gives 2 × 3 = 6 rows.</p>
+<p><em>Programmer 2011:</em> a table with the managers S, R, S is split
+and joined again on the manager. S gives 2 × 2, R gives 1 × 1: <strong>5
+rows</strong>, not 3.</p>
+<h2 id="set-operations">Set operations</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Duplicates</th>
+<th>In both</th>
+<th>Only in the first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keyword</td>
+<td><code>UNION</code> removes, <code>UNION ALL</code> keeps</td>
+<td><code>INTERSECT</code></td>
+<td><code>EXCEPT</code> (<strong>MINUS</strong> in Oracle)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both sides need the <strong>same number of columns with compatible
+types</strong> (ACP 2024).
+<code>SELECT name ... UNION SELECT name ...</code> gives <strong>unique
+names</strong> from both (ACP 2024). ORDER BY comes once, at the
+end.</p>
+<h2 id="subqueries">Subqueries</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Form</th>
+<th>True when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>x IN (q)</code>, <code>x = ANY (q)</code></td>
+<td>x is in the list</td>
+</tr>
+<tr>
+<td><code>x &gt; ANY (q)</code></td>
+<td>greater than <strong>at least one</strong></td>
+</tr>
+<tr>
+<td><code>x &gt; ALL (q)</code></td>
+<td>greater than <strong>every one</strong>; true if the list is
+empty</td>
+</tr>
+<tr>
+<td><code>EXISTS (q)</code></td>
+<td>q returns at least one row</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Correlated</strong>: the inner query uses a column of the
+outer one.</li>
+<li><code>= (subquery)</code> with two rows is an
+<strong>error</strong>.</li>
+</ul>
+<p><em>Programmer 2013:</em>
+<code>SELECT DISTINCT t.bname FROM branch t, branch s WHERE t.assets &gt; s.assets AND s.city = 'XYZ'</code>
+finds branches with more assets than <strong>some</strong> branch in
+XYZ.</p>
+<h3 id="patterns-to-remember">Patterns to remember</h3>
+<pre class="sql"><code>-- second highest salary
+SELECT MAX(sal) FROM emp
+WHERE sal &lt; (SELECT MAX(sal) FROM emp);
+
+-- departments without employees
+SELECT dname FROM dept d WHERE NOT EXISTS
+  (SELECT 1 FROM emp e WHERE e.dno = d.dno);
+
+-- took both C1 and C2
+SELECT sid FROM takes WHERE cid IN (&#39;C1&#39;, &#39;C2&#39;)
+GROUP BY sid HAVING COUNT(DISTINCT cid) = 2;
+
+-- names that repeat
+SELECT name FROM emp
+GROUP BY name HAVING COUNT(*) &gt; 1;</code></pre>
+<p>"Took <strong>all</strong> courses" is written with two nested NOT
+EXISTS: there is no course that the student did not take.</p>
+<h2 id="sorting-and-removing-duplicates">Sorting and removing
+duplicates</h2>
+<ul>
+<li><strong>ORDER BY</strong> sorts, ascending by default. DESC belongs
+only to the column before it.</li>
+<li><strong>DISTINCT</strong> removes repeated <strong>rows</strong>,
+not values of one column. SQL does <strong>not</strong> remove
+duplicates by itself.</li>
+<li><strong>AS</strong> renames a column in the result.</li>
+<li><code>RANK()</code> leaves gaps after equal values (1, 2, 2, 4).
+<code>DENSE_RANK()</code> does not (1, 2, 2, 3).</li>
+</ul>
+<h2 id="changing-data">Changing data</h2>
+<pre class="sql"><code>UPDATE instructor SET salary = salary * 1.10;
+INSERT INTO emp (eid, name) VALUES (7, &#39;Uma&#39;);
+DELETE FROM orders WHERE yr = 2020;</code></pre>
+<ul>
+<li>Without WHERE, UPDATE and DELETE work on <strong>all</strong>
+rows.</li>
+<li>A subquery in UPDATE sees the table <strong>as it was</strong>
+before the statement.</li>
+<li><code>SET b = 3 WHERE b = 2</code> and then
+<code>SET b = 2 WHERE b = 3</code> does <strong>not</strong> swap
+values. One UPDATE with CASE does.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>DELETE</th>
+<th>TRUNCATE</th>
+<th>DROP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Removes</td>
+<td>chosen rows</td>
+<td>all rows</td>
+<td><strong>rows and structure</strong></td>
+</tr>
+<tr>
+<td>WHERE</td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Group</td>
+<td>DML</td>
+<td>DDL</td>
+<td>DDL</td>
+</tr>
+</tbody>
+</table></div>
+<p>In Oracle, TRUNCATE commits by itself and cannot be rolled back. In
+PostgreSQL it can.</p>
+<h2 id="changing-structure">Changing structure</h2>
+<pre class="sql"><code>ALTER TABLE customer ADD phone CHAR(10);
+ALTER TABLE customer DROP COLUMN phone;
+ALTER TABLE customer MODIFY phone CHAR(12); -- Oracle</code></pre>
+<p>Adding, dropping and modifying a column all belong to ALTER TABLE
+(ACP 2014). PostgreSQL writes
+<code>ALTER COLUMN phone TYPE CHAR(12)</code>.</p>
+<h2 id="rights">Rights</h2>
+<p><code>GRANT SELECT ON emp TO ravi;</code> and
+<code>REVOKE SELECT ON emp FROM ravi;</code></p>
+<ul>
+<li>This is <strong>discretionary</strong> access control: users have
+rights on objects and <strong>may pass them on</strong> (ACP 2011).</li>
+<li><strong>WITH GRANT OPTION</strong> lets the user pass the right on.
+REVOKE ... CASCADE takes it back from all who got it through that
+user.</li>
+<li><strong>Mandatory</strong> access control uses classes such as
+"secret" and does not depend on the owner.</li>
+</ul>
+<h2 id="worked-example-a-table-that-doubles">Worked example: a table
+that doubles</h2>
+<p><em>Programmer 2011:</em> T starts with (1, 1). Each new row has x =
+MAX(x) + 1 and y = 2 × MAX(y) + 1. What is y for x = 7?</p>
+<p>y goes 1, 3, 7, 15, 31, 63, <strong>127</strong>. In general y = 2ˣ −
+1.</p>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Remove duplicates</td>
+<td>DISTINCT</td>
+</tr>
+<tr>
+<td>Sort</td>
+<td>ORDER BY</td>
+</tr>
+<tr>
+<td>Condition on a group</td>
+<td>HAVING</td>
+</tr>
+<tr>
+<td>First condition applied</td>
+<td>WHERE</td>
+</tr>
+<tr>
+<td>Ends with "Smith"</td>
+<td>LIKE '%Smith'</td>
+</tr>
+<tr>
+<td>Rows and structure removed</td>
+<td>DROP</td>
+</tr>
+<tr>
+<td>Only matching rows</td>
+<td>Inner join</td>
+</tr>
+<tr>
+<td>R, Q without WHERE</td>
+<td>Cross join</td>
+</tr>
+<tr>
+<td>Join with an ON clause</td>
+<td>Condition join</td>
+</tr>
+<tr>
+<td>Subtotals</td>
+<td>ROLLUP, CUBE</td>
+</tr>
+<tr>
+<td>Condition for MINUS</td>
+<td>Same number and types of columns</td>
+</tr>
+<tr>
+<td>DCL</td>
+<td>GRANT, REVOKE</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>WHERE keeps only TRUE. NULL makes a condition unknown.</li>
+<li>WHERE filters rows, HAVING filters groups.</li>
+<li>COUNT(*) counts rows, COUNT(column) counts values.</li>
+<li>Work out a query in the order FROM, WHERE, GROUP BY, HAVING, SELECT,
+ORDER BY.</li>
+</ul>
+</div>

@@ -1,0 +1,348 @@
+<div class="chap-head"><div class="chap-num">01</div><div><div class="chap-kicker">Chapter 1</div><h1>Series, analogy and coding</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> Every series, analogy or
+code hides <strong>one rule</strong>. Find it on the first few terms,
+then <strong>check it on all of them</strong> before you answer.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 11 questions: 4 in ACP 2011, 3 in
+Programmer 2024, 2 in Programmer 2013, 1 in ACP 2014 and 1 in ACP 2024.
+One of them was cancelled.</p>
+<h2 id="number-series">Number series</h2>
+<p>Work through the steps in this order. Most series give way at step 1
+or 2.</p>
+<figure><img src="diagrams/series-steps.svg" alt="The order in which to test a series"><figcaption>The order in which to test a series</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Example</th>
+<th>Rule</th>
+<th>Next</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Same difference</td>
+<td>7, 11, 15, 19</td>
+<td>+4</td>
+<td>23</td>
+</tr>
+<tr>
+<td>Growing difference</td>
+<td>5, 8, 14, 23, 35</td>
+<td>+3, +6, +9, +12</td>
+<td>50</td>
+</tr>
+<tr>
+<td>Same ratio</td>
+<td>3, 12, 48, 192</td>
+<td>×4</td>
+<td>768</td>
+</tr>
+<tr>
+<td>Growing ratio</td>
+<td>3, 6, 18, 72, 360</td>
+<td>×2, ×3, ×4, ×5</td>
+<td>2160</td>
+</tr>
+<tr>
+<td>× then +</td>
+<td>2, 5, 11, 23, 47</td>
+<td>×2 + 1</td>
+<td>95</td>
+</tr>
+<tr>
+<td>Two series in turns</td>
+<td>1, 50, 3, 45, 9, 40</td>
+<td>odd places ×3, even places −5</td>
+<td>27</td>
+</tr>
+<tr>
+<td>Squares ±</td>
+<td>2, 5, 10, 17, 26</td>
+<td>n² + 1</td>
+<td>37</td>
+</tr>
+<tr>
+<td>Cubes ±</td>
+<td>0, 7, 26, 63</td>
+<td>n³ − 1</td>
+<td>124</td>
+</tr>
+<tr>
+<td>Primes</td>
+<td>2, 3, 5, 7, 11, 13</td>
+<td>prime numbers</td>
+<td>17</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>From the papers:</strong></p>
+<ul>
+<li><strong>1000, 200, 40, ?</strong> Each term is divided by 5, so the
+answer is <strong>8</strong> (ACP 2011).</li>
+<li><strong>664, 332, 340, 170, ?, 89.</strong> The rule is ÷2, then +8,
+again and again: 170 + 8 = <strong>178</strong>, and 178 ÷ 2 = 89 checks
+it (ACP 2011).</li>
+<li><strong>11, 12, 16, 25, 41, 66, ?</strong> The differences are 1, 4,
+9, 16, 25: squares. The next difference is 36, so the answer is
+<strong>102</strong> (ACP 2011).</li>
+<li><strong>6, 10, 18, ?, 66, 130, 258.</strong> The differences double:
+4, 8, 16, 32, 64, 128. So the answer is 18 + 16 = <strong>34</strong>
+(Programmer 2024).</li>
+</ul>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: one term fits, the next does not</strong> A rule
+that fits three terms may break on the fourth. Always check the term
+<strong>after</strong> your answer too, as with 178 and 89 above.</p>
+</blockquote>
+<h3 id="the-wrong-term">The wrong term</h3>
+<p>One number does not fit. Find the rule on the terms that agree, then
+the one that breaks it.</p>
+<p><strong>2, 6, 24, 96, 285, 568, 567</strong> (Programmer 2013). The
+rule is ×k − k with k = 6, 5, 4, 3, 2, 1:</p>
+<p>2 × 6 − 6 = 6, 6 × 5 − 5 = <strong>25</strong>, 25 × 4 − 4 = 96, 96 ×
+3 − 3 = 285, 285 × 2 − 2 = 568, 568 × 1 − 1 = 567.</p>
+<p>So <strong>24</strong> is wrong. It should be 25.</p>
+<h3 id="number-grids-and-groups">Number grids and groups</h3>
+<p>Look for one rule that turns the outer numbers into the middle or top
+one: sum, product, half the product, difference of squares.</p>
+<p><strong>Programmer 2013:</strong> each column has a top number and
+two below it: 84 over 14 and 12, 81 over 18 and 9, 88 over ? and 11. The
+top is <strong>half the product</strong> of the two below: 14 × 12 ÷ 2 =
+84 and 18 × 9 ÷ 2 = 81. So ? × 11 ÷ 2 = 88 and ? =
+<strong>16</strong>.</p>
+<p><em>Our example:</em> 3 (15) 5, 4 (28) 7, 6 (?) 8. The middle is the
+product: <strong>48</strong>.</p>
+<h2 id="letters-and-their-places">Letters and their places</h2>
+<figure><img src="diagrams/alphabet.svg" alt="Places of the letters, and opposite pairs"><figcaption>Places of the letters, and opposite pairs</figcaption></figure>
+<ul>
+<li><strong>Opposite letter:</strong> the two places add up to 27. The
+opposite of G (7) is 20, that is T.</li>
+<li><strong>From the right end:</strong> the k-th letter from the right
+is at place 27 − k. The 7th from the right is T (20).</li>
+<li><strong>"The 8th to the right of the 15th from the left"</strong> is
+15 + 8 = 23, that is <strong>W</strong>.</li>
+<li>Above 26, start again at A: 26 + 3 = 29, and 29 − 26 = 3 is C.</li>
+</ul>
+<p><strong>Letter series:</strong> turn each letter into its number. B,
+E, H, K, N is +3 each time, so the next is Q (17).</p>
+<h2 id="analogy">Analogy</h2>
+<p>The pair on the left has a relation. Find the word with <strong>the
+same relation</strong> for the right side.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Relation</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thing and its place</td>
+<td>Horse : Stable, Bee : Hive</td>
+</tr>
+<tr>
+<td>Worker and tool</td>
+<td>Carpenter : Saw, Tailor : Needle</td>
+</tr>
+<tr>
+<td>Study and its subject</td>
+<td>Ornithology : Birds, Entomology : Insects</td>
+</tr>
+<tr>
+<td>Young one</td>
+<td>Cow : Calf, Dog : Puppy</td>
+</tr>
+<tr>
+<td>Unit and quantity</td>
+<td>Ampere : Current, Ohm : Resistance</td>
+</tr>
+<tr>
+<td>Raw material and product</td>
+<td>Cotton : Cloth, Grapes : Wine</td>
+</tr>
+<tr>
+<td>Part and whole</td>
+<td>Petal : Flower, Page : Book</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Car : Garage :: Aeroplane : ?</strong> The right answer is
+<strong>hangar</strong>. RPSC cancelled this question in ACP 2011,
+probably because the option was printed as "Hanger".</p>
+<p><strong>Number analogy:</strong> 7 : 56 :: 9 : ? Here 7 × 8 = 56,
+that is n × (n + 1). So 9 × 10 = <strong>90</strong>.</p>
+<h2 id="odd-one-out">Odd one out</h2>
+<p>Name the group that three of the four belong to. The fourth one is
+the answer.</p>
+<ul>
+<li><strong>Numbers:</strong> prime, square, cube, even, perfect (6, 28,
+496 are perfect: each equals the sum of its other divisors, 6 = 1 + 2 +
+3). In 6, 28, 496, 120, the odd one is <strong>120</strong>.</li>
+<li><strong>Words:</strong> kind of thing (Mars, Phobos, Titan, Moon:
+Mars is the only planet), use, place.</li>
+</ul>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: two possible groups</strong> If you can see two
+rules, choose the one that leaves <strong>exactly one</strong> word
+outside.</p>
+</blockquote>
+<p><strong>Dictionary order:</strong> compare letter by letter.
+<em>Bead, Beak, Beam, Bean, Bear</em> is the right order, since only the
+fourth letter differs.</p>
+<p><strong>Logical order:</strong> follow the order in life: <em>seed,
+plant, flower, fruit</em>; <em>birth, education, job,
+retirement</em>.</p>
+<h2 id="coding-and-decoding">Coding and decoding</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Code type</th>
+<th>Example</th>
+<th>How to find it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shift by k</td>
+<td>CAT → DBU</td>
+<td>every letter +1</td>
+</tr>
+<tr>
+<td>Shift in turns</td>
+<td>NOIDA → QLLAD</td>
+<td>+3, −3, +3, −3, +3</td>
+</tr>
+<tr>
+<td>Opposite letter</td>
+<td>GOOD → TLLW</td>
+<td>each letter to its 27 − n</td>
+</tr>
+<tr>
+<td>Swap in pairs</td>
+<td>MOTHER → OMHTRE</td>
+<td>MO TH ER → OM HT RE</td>
+</tr>
+<tr>
+<td>Reverse</td>
+<td>PEN → NEP</td>
+<td>read backwards</td>
+</tr>
+<tr>
+<td>Number for a word</td>
+<td>CAT → 24</td>
+<td>3 + 1 + 20</td>
+</tr>
+<tr>
+<td>Word codes</td>
+<td>"sky is blue" = "pa ka ta"</td>
+<td>compare two sentences</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>From the papers:</strong> <strong>NOIDA is coded as QLLAD.
+What is AJMER?</strong> (Programmer 2024). N + 3 = Q, O − 3 = L, I + 3 =
+L, D − 3 = A, A + 3 = D. So AJMER becomes A + 3 = D, J − 3 = G, M + 3 =
+P, E − 3 = B, R + 3 = U: <strong>DGPBU</strong>.</p>
+<p><strong>Word codes:</strong> a word that is in two sentences has the
+code that is in both codes.</p>
+<ul>
+<li>"sky is blue" = "pa ka ta" and "blue is nice" = "ka ma pa".</li>
+<li>The shared words "is, blue" have the shared codes "pa, ka". So
+"nice" = <strong>ma</strong> and "sky" = <strong>ta</strong>.</li>
+</ul>
+<h2 id="signs-and-operations">Signs and operations</h2>
+<p>Always work in the order <strong>BODMAS</strong>: brackets, then ÷
+and ×, then + and −, each from left to right.</p>
+<p><strong>Substitution:</strong> if × means −, ÷ means × and + means ÷,
+then 15 × 3 ÷ 4 + 2 becomes 15 − 3 × 4 ÷ 2 = 15 − 6 =
+<strong>9</strong>.</p>
+<p><strong>Interchange:</strong> try each pair of signs from the options
+until the equation is right.</p>
+<p><strong>From the papers:</strong> <strong>9 + 5 ÷ 4 × 3 − 6 =
+12</strong> (Programmer 2024). Interchanging ÷ and − gives 9 + 5 − 4 × 3
+÷ 6 = 9 + 5 − 2 = <strong>12</strong>.</p>
+<h2 id="number-puzzles">Number puzzles</h2>
+<p>Write the rules as equations and test the options. Two options may
+both fit.</p>
+<p><strong>ACP 2014:</strong> in a four-digit number the fourth digit is
+twice the first. The third is three more than the second. The first and
+fourth add up to twice the third.</p>
+<ul>
+<li>4368: 8 = 2 × 4, 6 = 3 + 3, 4 + 8 = 12 = 2 × 6. It fits.</li>
+<li>2034: 4 = 2 × 2, 3 = 0 + 3, 2 + 4 = 6 = 2 × 3. It fits too.</li>
+</ul>
+<p>So the answer is <strong>"both 4368 and 2034"</strong>.</p>
+<p><strong>ACP 2024:</strong> each digit of 54638 grows by the number of
+zeros in its place value. The 5 stands in the ten-thousands (4 zeros),
+and the last 8 stands in the units (0 zeros).</p>
+<p>The new number is 9 7 8 4 8. The difference is 97848 − 54638 =
+<strong>43210</strong>. Shortcut: the difference is just 4, 3, 2, 1, 0
+in their places.</p>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1000, 200, 40, ?</td>
+<td>8 (÷ 5)</td>
+</tr>
+<tr>
+<td>664, 332, 340, 170, ?</td>
+<td>178 (÷ 2, + 8)</td>
+</tr>
+<tr>
+<td>11, 12, 16, 25, 41, 66, ?</td>
+<td>102 (differences are squares)</td>
+</tr>
+<tr>
+<td>6, 10, 18, ?, 66</td>
+<td>34 (differences double)</td>
+</tr>
+<tr>
+<td>Wrong term in 2, 6, 24, 96, 285</td>
+<td>24 (× k − k)</td>
+</tr>
+<tr>
+<td>Opposite letter</td>
+<td>places add up to 27</td>
+</tr>
+<tr>
+<td>k-th letter from the right</td>
+<td>27 − k</td>
+</tr>
+<tr>
+<td>NOIDA → QLLAD, AJMER → ?</td>
+<td>DGPBU</td>
+</tr>
+<tr>
+<td>Car : Garage :: Aeroplane : ?</td>
+<td>Hangar (cancelled question)</td>
+</tr>
+<tr>
+<td>9 + 5 ÷ 4 × 3 − 6 = 12</td>
+<td>interchange ÷ and −</td>
+</tr>
+<tr>
+<td>54638, digits + zeros of their place</td>
+<td>difference 43210</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Test a series in a fixed order: differences, second differences,
+ratios, alternate terms, known numbers.</li>
+<li>Check your rule on every term, including the one after the gap.</li>
+<li>Letters become numbers: A = 1 … Z = 26, opposite pairs add to
+27.</li>
+<li>In coding, find the rule on the first two letters and confirm it on
+the rest.</li>
+<li>With signs, BODMAS decides the order, not the order on the
+page.</li>
+</ul>
+</div>

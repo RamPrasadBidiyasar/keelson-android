@@ -1,0 +1,385 @@
+<div class="chap-head"><div class="chap-num">04</div><div><div class="chap-kicker">Chapter 4</div><h1>Sharing the medium: ALOHA, CSMA, Ethernet, Wi-Fi</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> When many stations share one
+channel, a <strong>MAC protocol</strong> decides who sends. It avoids,
+detects or prevents collisions.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 32 questions, <strong>4 in each 2024
+paper</strong>. Favourites: ALOHA throughput, probability of one sender,
+CSMA/CD, IEEE numbers, Wi-Fi terms.</p>
+<h2 id="three-families">Three families</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Members</th>
+<th>Collisions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Random access</strong> (contention)</td>
+<td><strong>ALOHA, CSMA, Ethernet</strong> (ACP 2014)</td>
+<td>possible</td>
+</tr>
+<tr>
+<td><strong>Controlled access</strong></td>
+<td>reservation, polling, <strong>token passing</strong></td>
+<td>none</td>
+</tr>
+<tr>
+<td><strong>Channelisation</strong></td>
+<td>FDMA, TDMA, CDMA</td>
+<td>none</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="aloha">ALOHA</h2>
+<p><strong>Pure:</strong> send at any time. <strong>Slotted:</strong>
+send only at the start of a slot. No ACK: wait a <strong>random</strong>
+time and repeat.</p>
+<figure><img src="diagrams/aloha.svg" alt="Throughput against load"><figcaption>Throughput against load</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Pure</th>
+<th>Slotted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Throughput S</td>
+<td><strong>G × e^(−2G)</strong></td>
+<td><strong>G × e^(−G)</strong> (Programmer 2024)</td>
+</tr>
+<tr>
+<td>Maximum</td>
+<td><strong>18.4%</strong> at G = 0.5</td>
+<td><strong>36.8%</strong> at G = 1</td>
+</tr>
+<tr>
+<td>Vulnerable time</td>
+<td>2 frame times</td>
+<td>1 frame time</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Example (ACP 2014):</em> 9,600 bps, 120-bit packets.</p>
+<ol type="1">
+<li>9,600 / 120 = 80 packets per second</li>
+<li>80 × 0.184 = 14.7: <strong>14 packets</strong></li>
+</ol>
+<p><strong>Exactly one sender (Programmer 2011 and 2024):</strong> n
+stations, each sends with probability p: <strong>n p (1 −
+p)^(n−1)</strong>. Best p = 1/n.</p>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: "only one station"</strong> p (1 − p)^(n−1) is for
+one <strong>named</strong> station. For <strong>any</strong> one of
+them, multiply by n.</p>
+</blockquote>
+<h2 id="csma-listen-first">CSMA: listen first</h2>
+<p>It uses the channel <strong>better than slotted ALOHA</strong>, since
+stations <strong>sense before sending and avoid collisions</strong> (ACP
+2024). Collisions still occur because signals need time to travel.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Busy line</th>
+<th>Idle line</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1-persistent</strong></td>
+<td>keep listening</td>
+<td>send at once</td>
+</tr>
+<tr>
+<td><strong>Non-persistent</strong></td>
+<td>wait a random time</td>
+<td>send at once</td>
+</tr>
+<tr>
+<td><strong>p-persistent</strong></td>
+<td>keep listening</td>
+<td><strong>send with probability p</strong> (Programmer 2013)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="csmacd">CSMA/CD</h2>
+<p><strong>Listen while sending.</strong> On a collision: stop, send a
+<strong>jam</strong> signal (Programmer 2013), wait, try again. It rules
+<strong>how devices respond when two use the channel at the same
+time</strong> (ACP 2011).</p>
+<figure><img src="diagrams/collision.svg" alt="Why frames need a minimum length"><figcaption>Why frames need a minimum length</figcaption></figure>
+<p><em>Example (Programmer 2011):</em> 2 km, 10⁷ bps, 2 × 10⁸ m/s.</p>
+<ol type="1">
+<li>Round trip: 2 × 2,000 / (2 × 10⁸) = 20 μs</li>
+<li>20 μs × 10 bits per μs = 200 bits = <strong>25 bytes</strong>: "none
+of the above" there</li>
+</ol>
+<h3 id="binary-exponential-backoff">Binary exponential backoff</h3>
+<p>After the <strong>k-th</strong> collision in a row, wait a random
+number of slots from <strong>0 to 2^k − 1</strong>. From k = 10 the
+range stays 0 to 1,023. After <strong>16</strong> the station gives
+up.</p>
+<p><em>Example (Programmer 2013):</em> one-way time 25 μs, 5 collisions.
+Slot = 50 μs. The paper takes 2⁵ × 50 = <strong>1,600 μs</strong>.
+Strictly, the longest wait is 31 × 50 = 1,550 μs.</p>
+<p><em>Example (Programmer 2011):</em> A won the first race. In the
+second, A chooses 0 or 1, B chooses 0 to 3. A is smaller in 5 of 8
+cases: <strong>0.625</strong>.</p>
+<h2 id="ethernet-ieee-8023">Ethernet, IEEE 802.3</h2>
+<figure><img src="diagrams/ethernet-frame.svg" alt="The Ethernet frame"><figcaption>The Ethernet frame</figcaption></figure>
+<ul>
+<li><strong>Preamble:</strong> <strong>synchronises the clock</strong>
+(Programmer 2011). SFD 10101011 starts the frame.</li>
+<li><strong>Minimum 64 bytes</strong>, <strong>maximum data 1,500
+bytes</strong> (ACP 2014). Less than 46 bytes of data: padding.</li>
+<li><strong>Broadcast: FF:FF:FF:FF:FF:FF</strong> (ACP 2024).</li>
+<li>Basic elements: frame, access rules, medium. <strong>Not a
+router</strong> (ACP 2014).</li>
+<li><strong>Classic Ethernet: 3 to 10 Mbps</strong> (ACP 2024). Slot
+time at 10 Mbps: 51.2 μs.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Cable</th>
+<th>Segment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>10Base5</strong></td>
+<td>thick coaxial</td>
+<td><strong>500 m</strong></td>
+</tr>
+<tr>
+<td><strong>10Base2</strong></td>
+<td>thin coaxial</td>
+<td><strong>185 m</strong></td>
+</tr>
+<tr>
+<td><strong>10BaseT</strong></td>
+<td>twisted pair</td>
+<td>100 m</td>
+</tr>
+<tr>
+<td><strong>10BaseF</strong></td>
+<td>fibre</td>
+<td>2,000 m</td>
+</tr>
+<tr>
+<td><strong>100Base-TX</strong> (802.3u)</td>
+<td>2 pairs of category 5</td>
+<td>100 m</td>
+</tr>
+<tr>
+<td><strong>1000Base-T</strong> (802.3ab)</td>
+<td>4 pairs</td>
+<td>100 m</td>
+</tr>
+</tbody>
+</table></div>
+<p>10Base2 and 10Base5 differ in the <strong>maximum segment
+length</strong> (ACP 2014). Full-duplex switched Ethernet needs no
+CSMA/CD.</p>
+<h2 id="ieee-802-numbers">IEEE 802 numbers</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Number</th>
+<th>Subject</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>802.1D, 802.1Q</td>
+<td>spanning tree; VLAN</td>
+</tr>
+<tr>
+<td><strong>802.2</strong></td>
+<td><strong>LLC</strong></td>
+</tr>
+<tr>
+<td><strong>802.3</strong></td>
+<td><strong>CSMA/CD, Ethernet</strong></td>
+</tr>
+<tr>
+<td><strong>802.4</strong></td>
+<td><strong>token bus</strong></td>
+</tr>
+<tr>
+<td><strong>802.5</strong></td>
+<td><strong>token ring</strong></td>
+</tr>
+<tr>
+<td>802.6</td>
+<td>DQDB, a MAN</td>
+</tr>
+<tr>
+<td><strong>802.11</strong></td>
+<td>wireless LAN</td>
+</tr>
+<tr>
+<td><strong>802.15</strong></td>
+<td>Bluetooth, PAN</td>
+</tr>
+<tr>
+<td><strong>802.16</strong></td>
+<td>WiMAX</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Collision-free:</strong> 802.4 <strong>and</strong> 802.5
+(ACP 2014).</p>
+<h2 id="token-networks">Token networks</h2>
+<ul>
+<li><strong>Only the holder of the token sends.</strong> The sender
+removes its own frame. The <strong>monitor</strong> replaces a lost
+token.</li>
+<li>Good at high load and gives a known longest wait. At low load
+Ethernet is quicker.</li>
+<li><strong>Token bus:</strong> logical ring on a physical bus.</li>
+<li><strong>FDDI is a ring</strong> (Programmer 2013): 100 Mbps, fibre,
+two rings for safety.</li>
+</ul>
+<p><em>One bit as cable length (Programmer 2011):</em> 10⁷ bps, 200
+m/μs. One bit lasts 0.1 μs: <strong>20 m</strong>.</p>
+<p><em>Bits on a ring:</em> 200 km, 200 m/μs, 20 Mbps: 1,000 μs × 20 =
+<strong>20,000 bits</strong>. Programmer 2013 printed wrong units, and
+the question was cancelled.</p>
+<h2 id="wi-fi-ieee-80211">Wi-Fi, IEEE 802.11</h2>
+<p><strong>CSMA/CA:</strong> collision <strong>avoidance</strong>. Meant
+for wireless, <strong>not suitable for wired</strong> networks
+(Programmer 2024). Detection does not work by radio, since the own
+signal is too strong and some stations are hidden. So <strong>each frame
+is acknowledged</strong>.</p>
+<figure><img src="diagrams/wireless.svg" alt="Hidden station and its cure"><figcaption>Hidden station and its cure</figcaption></figure>
+<ul>
+<li><strong>RTS = Request to Send</strong> (Programmer 2013), CTS =
+Clear to Send.</li>
+<li><strong>NAV</strong> (network allocation vector): timer, how long
+others hold the channel. It belongs to <strong>Wi-Fi</strong>
+(Programmer 2024).</li>
+<li><strong>Exposed station:</strong> stays silent without need.</li>
+<li>Waiting times: <strong>SIFS &lt; PIFS &lt; DIFS</strong>. ACK and
+CTS use SIFS.</li>
+<li><strong>BSS without an access point: ad hoc</strong> (Programmer
+2013); with one: infrastructure. Several BSS joined:
+<strong>ESS</strong>.</li>
+<li><strong>DCF:</strong> CSMA/CA, mandatory. <strong>PCF:</strong>
+polling by the access point.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Band</th>
+<th>Rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>802.11b</td>
+<td>2.4 GHz</td>
+<td>11 Mbps</td>
+</tr>
+<tr>
+<td>802.11a</td>
+<td>5 GHz</td>
+<td>54 Mbps</td>
+</tr>
+<tr>
+<td>802.11g</td>
+<td>2.4 GHz</td>
+<td>54 Mbps</td>
+</tr>
+<tr>
+<td>802.11n</td>
+<td>both</td>
+<td>up to 600 Mbps</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bluetooth:</strong> <strong>piconet</strong> = 1 master + up
+to <strong>7</strong> active slaves, 1,600 frequency hops per second.
+Several piconets: <strong>scatternet</strong>.</p>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pure ALOHA maximum</td>
+<td>18.4%</td>
+</tr>
+<tr>
+<td>Slotted ALOHA</td>
+<td>G e^(−G), 36.8%</td>
+</tr>
+<tr>
+<td>Exactly one of n sends</td>
+<td>n p (1 − p)^(n−1)</td>
+</tr>
+<tr>
+<td>p-persistent, idle line</td>
+<td>Sends with probability p</td>
+</tr>
+<tr>
+<td>After a collision</td>
+<td>Jam signal</td>
+</tr>
+<tr>
+<td>Minimum frame time</td>
+<td>2 × propagation time</td>
+</tr>
+<tr>
+<td>Backoff after k collisions</td>
+<td>0 to 2^k − 1 slots</td>
+</tr>
+<tr>
+<td>Ethernet frame</td>
+<td>64 to 1,518 bytes</td>
+</tr>
+<tr>
+<td>Preamble</td>
+<td>Synchronisation</td>
+</tr>
+<tr>
+<td>CSMA/CD, token bus, token ring</td>
+<td>802.3, 802.4, 802.5</td>
+</tr>
+<tr>
+<td>Not for wires</td>
+<td>CSMA/CA</td>
+</tr>
+<tr>
+<td>NAV</td>
+<td>Wi-Fi</td>
+</tr>
+<tr>
+<td>BSS without AP</td>
+<td>Ad hoc</td>
+</tr>
+<tr>
+<td>FDDI</td>
+<td>Ring</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Slots double the best throughput of ALOHA.</li>
+<li>CSMA/CD needs frames that last a round trip.</li>
+<li>Backoff ranges double with each collision.</li>
+<li>Wi-Fi avoids and acknowledges, Ethernet detects and does not
+acknowledge.</li>
+</ul>
+</div>

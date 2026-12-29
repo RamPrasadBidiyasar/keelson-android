@@ -1,0 +1,305 @@
+<div class="chap-head"><div class="chap-num">08</div><div><div class="chap-kicker">Chapter 8</div><h1>DNS and the application protocols</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> Programs talk with
+<strong>application protocols</strong>: DNS finds addresses, HTTP brings
+pages, SMTP carries mail, FTP copies files.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 27 questions, <strong>4 in
+Programmer 2024</strong>, 11 in ACP 2011. Favourites: DNS, SMTP, DHCP,
+FTP, full forms, ports.</p>
+<h2 id="ports-to-learn">Ports to learn</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Port</th>
+<th>Service</th>
+<th style="text-align: right;">Port</th>
+<th>Service</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><strong>20, 21</strong></td>
+<td>FTP data, control</td>
+<td style="text-align: right;"><strong>80</strong></td>
+<td><strong>HTTP</strong> (ACP 2011)</td>
+</tr>
+<tr>
+<td style="text-align: right;">22</td>
+<td>SSH</td>
+<td style="text-align: right;"><strong>110</strong></td>
+<td>POP3</td>
+</tr>
+<tr>
+<td style="text-align: right;">23</td>
+<td>TELNET</td>
+<td style="text-align: right;">143</td>
+<td>IMAP</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>25</strong></td>
+<td>SMTP</td>
+<td style="text-align: right;">161</td>
+<td>SNMP</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>53</strong></td>
+<td>DNS</td>
+<td style="text-align: right;"><strong>443</strong></td>
+<td>HTTPS</td>
+</tr>
+<tr>
+<td style="text-align: right;">67, 68</td>
+<td>DHCP</td>
+<td style="text-align: right;">69</td>
+<td>TFTP</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>TELNET, FTP and SMTP</strong> all run on top of TCP/IP (ACP
+2011). One computer <strong>can be an FTP and a web server at
+once</strong>, since the ports differ (ACP 2011).</p>
+<h2 id="dns">DNS</h2>
+<p><strong>Domain Name System</strong> (ACP 2011): <strong>maps a domain
+name to an IP address</strong> (Programmer 2024). It is a distributed
+database in the form of a tree.</p>
+<figure><img src="diagrams/dns-query.svg" alt="How www.example.co.in is found"><figcaption>How www.example.co.in is found</figcaption></figure>
+<ol type="1">
+<li>The program calls the <strong>resolver</strong></li>
+<li>The resolver asks the <strong>local name server</strong>: a
+<strong>recursive</strong> query (ACP 2011)</li>
+<li>The local server asks root, top-level and authoritative servers:
+<strong>iterative</strong></li>
+<li>The answer stays in the <strong>cache</strong> for its
+time-to-live</li>
+</ol>
+<p><strong>Queries and answers are UDP packets</strong>, port 53. "They
+are sent as TCP packets" is the <strong>false</strong> statement of ACP
+2024. TCP is used for zone transfers and long answers.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Record</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong>, AAAA</td>
+<td>IPv4, IPv6 address</td>
+</tr>
+<tr>
+<td><strong>PTR</strong></td>
+<td>name for an address: <strong>reverse lookup</strong> (Programmer
+2024)</td>
+</tr>
+<tr>
+<td><strong>MX</strong></td>
+<td>mail server</td>
+</tr>
+<tr>
+<td><strong>CNAME</strong></td>
+<td>alias</td>
+</tr>
+<tr>
+<td><strong>NS</strong></td>
+<td>name server</td>
+</tr>
+<tr>
+<td><strong>SOA</strong></td>
+<td>data of the zone</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>HOSTS file:</strong> <strong>IP address, tab or space,
+name</strong> (ACP 2011).</li>
+<li><strong>WINS:</strong> Windows Internet Name Service (ACP 2011), for
+NetBIOS names.</li>
+</ul>
+<h2 id="dhcp">DHCP</h2>
+<p><strong>Dynamic Host Configuration Protocol</strong> (ACP 2011):
+<strong>assigns IP addresses dynamically</strong> (ACP 2014).</p>
+<ul>
+<li>Called <strong>plug-and-play, zeroconf</strong> (Programmer
+2024).</li>
+<li>Uses <strong>UDP</strong> (ACP 2011).</li>
+<li>The lease is first renewed after <strong>50%</strong> of its time
+(ACP 2011, cancelled question).</li>
+</ul>
+<h2 id="the-web">The Web</h2>
+<p><strong>URL = protocol :// host : port / path.</strong> The
+<strong>first part is the protocol</strong> (Programmer 2013).</p>
+<p><strong>HTTP = Hypertext Transfer Protocol</strong> (Programmer
+2013), port 80, over TCP, <strong>stateless</strong>. Cookies recognise
+a client again.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td>fetch; form data in the URL</td>
+</tr>
+<tr>
+<td>POST</td>
+<td>send data in the body</td>
+</tr>
+<tr>
+<td>HEAD</td>
+<td>header only</td>
+</tr>
+<tr>
+<td>PUT, DELETE</td>
+<td>store, remove</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Status:</strong> 200 OK, 301 moved, 304 not changed, 401 log
+in, 403 forbidden, <strong>404 not found</strong>, 500 server error, 503
+overloaded.</p>
+<ul>
+<li><strong>Proxy server:</strong> keeps <strong>copies of answers to
+recent requests</strong> (Programmer 2013).</li>
+<li><strong>Persistent</strong> connection: several objects over one TCP
+connection.</li>
+<li><strong>HTTPS</strong> = HTTP + TLS.</li>
+</ul>
+<p><em>Loading time:</em> one page and 10 pictures. Persistent: 2 + 10 =
+12 round trips. New connection each time: 11 × 2 = 22.</p>
+<h2 id="electronic-mail">Electronic mail</h2>
+<figure><img src="diagrams/mail-path.svg" alt="SMTP pushes, POP3 and IMAP pull"><figcaption>SMTP pushes, POP3 and IMAP pull</figcaption></figure>
+<ul>
+<li><strong>SMTP = Simple Mail Transfer Protocol</strong> (ACP 2011):
+carries mail <strong>from machine to machine</strong> (Programmer 2024).
+It is the protocol <strong>between MTA client and MTA server</strong>
+(Programmer 2013).</li>
+<li><strong>POP3</strong> downloads. <strong>IMAP</strong> keeps folders
+on the server.</li>
+<li><em>Programmer 2011:</em> send = <strong>SMTP</strong>, download =
+<strong>POP</strong>, read in a browser = <strong>HTTP</strong>.</li>
+<li><strong>MIME:</strong> pictures and other data in mail.</li>
+</ul>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: SMTP or SNMP?</strong> SMTP: <strong>M</strong>ail.
+S<strong>N</strong>MP: <strong>N</strong>etwork management.</p>
+</blockquote>
+<h2 id="ftp">FTP</h2>
+<p>Two connections:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Port</th>
+<th>Opened</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Control</strong></td>
+<td>21</td>
+<td>once, stays open</td>
+</tr>
+<tr>
+<td><strong>Data</strong></td>
+<td>20</td>
+<td><strong>as many times as needed</strong> (Programmer 2013)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Transmission modes: stream, block, compressed</strong>
+(Programmer 2013).</li>
+<li>File types: ASCII, EBCDIC, image. Structures: file, record,
+page.</li>
+<li><strong>TFTP:</strong> UDP, no login.</li>
+</ul>
+<h2 id="remote-login-and-others">Remote login and others</h2>
+<ul>
+<li><strong>TELNET:</strong> port 23, no encryption, network virtual
+terminal. <strong>SSH:</strong> port 22, encrypted.</li>
+<li>NTP: clock. LDAP: directory. RTP: live sound. SIP: calls.</li>
+<li><strong>Not client-server: ping</strong> (Programmer 2011). It is
+answered by ICMP, not by a server program.</li>
+<li><strong>Not an application layer protocol: RPC</strong> (ACP
+2014).</li>
+</ul>
+<p><em>Programmer 2013, match:</em> HTTP: web pages. SMTP: e-mail. NAT:
+protects inner IP addresses. WAP: access point.</p>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Role of DNS</td>
+<td>Name to IP address</td>
+</tr>
+<tr>
+<td>Reverse lookup</td>
+<td>IP address to name, PTR</td>
+</tr>
+<tr>
+<td>DNS transport</td>
+<td>UDP, port 53</td>
+</tr>
+<tr>
+<td>Client's query</td>
+<td>Recursive</td>
+</tr>
+<tr>
+<td>HOSTS file</td>
+<td>IP address, space, name</td>
+</tr>
+<tr>
+<td>Mail between machines</td>
+<td>SMTP, port 25</td>
+</tr>
+<tr>
+<td>Reading mail</td>
+<td>POP3, IMAP</td>
+</tr>
+<tr>
+<td>Plug-and-play</td>
+<td>DHCP</td>
+</tr>
+<tr>
+<td>First part of a URL</td>
+<td>Protocol</td>
+</tr>
+<tr>
+<td>Copies of recent answers</td>
+<td>Proxy server</td>
+</tr>
+<tr>
+<td>FTP data connection</td>
+<td>As often as needed</td>
+</tr>
+<tr>
+<td>FTP modes</td>
+<td>Stream, block, compressed</td>
+</tr>
+<tr>
+<td>HTTP port</td>
+<td>80</td>
+</tr>
+<tr>
+<td>Not client-server</td>
+<td>Ping</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>The host asks recursively, the local server iteratively.</li>
+<li>SMTP pushes mail, POP3 and IMAP pull it.</li>
+<li>FTP: control stays open, data opens for each file.</li>
+<li>UDP: DNS, DHCP, TFTP, SNMP. TCP: HTTP, SMTP, FTP, TELNET, SSH.</li>
+</ul>
+</div>

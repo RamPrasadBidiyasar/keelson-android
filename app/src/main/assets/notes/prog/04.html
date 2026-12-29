@@ -1,0 +1,244 @@
+<div class="chap-head"><div class="chap-num">04</div><div><div class="chap-kicker">Chapter 4</div><h1>Classes, inheritance and interfaces</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong>
+<strong>Constructors</strong> build objects from the top of the family
+down, <strong>access words</strong> decide who may look in, and
+<strong>overridden</strong> methods follow the real object.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 31 questions, <strong>13 in
+Programmer 2024</strong>. This is the biggest Java topic.</p>
+<h2 id="constructors">Constructors</h2>
+<ul>
+<li>Name of the class, <strong>no return type, not even void</strong>
+(Programmer 2024). They can be overloaded.</li>
+<li><strong><code>new</code> creates a new object instance</strong>
+(Programmer 2024) and <strong>allocates its memory</strong> (Programmer
+2013).</li>
+<li>No own constructor: the compiler adds one without parameters, with
+the access of the class: <strong><code>public Test()</code></strong>
+(Programmer 2011).</li>
+</ul>
+<pre><code>class Test {
+  int var; String s;
+  Test() { this(0, &quot;Default&quot;); }
+  Test(int var, String s) {
+    this.var = var; this.s = s;
+  }
+}</code></pre>
+<p><code>new Test()</code> gives <strong>var = 0 and "Default"</strong>
+(Programmer 2024).</p>
+<ul>
+<li><strong><code>this.var = var;</code> assigns the parameter to the
+instance variable</strong> (Programmer 2024). The word for this conflict
+is <strong>this</strong> (Programmer 2013).</li>
+<li><code>this(…)</code> or <code>super(…)</code> must be the
+<strong>first statement</strong>.</li>
+</ul>
+<figure><img src="diagrams/constructors.svg" alt="Constructors run from the top"><figcaption>Constructors run from the top</figcaption></figure>
+<p><strong>A superclass, B, C: the order is A, B, C</strong> (Programmer
+2024).</p>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: the missing constructor</strong> If A has only
+<code>A(int n)</code>, then <code>class B extends A { B() { } }</code>
+does <strong>not compile</strong>: <code>B()</code> silently calls
+<code>super()</code>.</p>
+</blockquote>
+<h2 id="static">static</h2>
+<p>One variable <strong>for the whole class</strong>. A static method
+has <strong>no this</strong> and cannot use instance variables
+directly.</p>
+<h2 id="overloading-or-overriding">Overloading or overriding</h2>
+<p><strong>Overloading: same name, different parameters</strong>
+(Programmer 2024). The return type alone is not enough.</p>
+<p><strong>Order of the search:</strong> exact type → widening → boxing
+→ <code>int...</code>.</p>
+<p><strong>Overriding:</strong> same signature in a subclass.
+<code>Vehicle v = new Car(); v.move();</code> prints <strong>"Car is
+moving"</strong> (Programmer 2024).</p>
+<ul>
+<li>The access must not become weaker: <code>public</code> stays
+<code>public</code>.</li>
+<li><strong>final, private and static</strong> methods are not
+overridden.</li>
+</ul>
+<h2 id="access">Access</h2>
+<figure><img src="diagrams/access.svg" alt="Who may use a member?"><figcaption>Who may use a member?</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Not an access modifier (2024)</td>
+<td><strong>external</strong></td>
+</tr>
+<tr>
+<td>True statement (2024)</td>
+<td><strong>public members can be accessed from any other
+class</strong></td>
+</tr>
+<tr>
+<td>Subclasses in any package (2011)</td>
+<td><strong>protected</strong></td>
+</tr>
+<tr>
+<td>Same package only (2011)</td>
+<td><strong>default access</strong></td>
+</tr>
+<tr>
+<td>Incorrect (2013)</td>
+<td>protected in a <strong>non-subclass of another package</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="inheritance">Inheritance</h2>
+<ul>
+<li>Keyword <strong>extends</strong> (Programmer 2024). One superclass
+only.</li>
+<li><strong>Base class: a foundation for other classes to inherit
+from</strong> (Programmer 2024).</li>
+<li><strong>Object</strong> is the superclass of all classes (Programmer
+2013).</li>
+<li><code>super.f()</code> calls the version above,
+<code>super(…)</code> the constructor above.</li>
+</ul>
+<h2 id="abstract-and-final">abstract and final</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Class</th>
+<th>Method</th>
+<th>Variable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>abstract</strong></td>
+<td>no objects</td>
+<td>no body</td>
+<td>–</td>
+</tr>
+<tr>
+<td><strong>final</strong></td>
+<td>no subclass</td>
+<td>not overridden</td>
+<td>set once</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Correct form (Programmer 2024):</strong>
+<code>abstract class Demo { abstract void fun(); }</code></p>
+<p>A <code>final</code> reference is fixed, but the object behind it can
+still change.</p>
+<h2 id="interfaces">Interfaces</h2>
+<figure><img src="diagrams/interfaces.svg" alt="Class and interface"><figcaption>Class and interface</figcaption></figure>
+<ul>
+<li><strong>A class can implement multiple interfaces</strong>
+(Programmer 2024).</li>
+<li><strong>Not true: interfaces can be instantiated</strong>
+(Programmer 2013).</li>
+<li>Fields: <strong>public static final</strong>. Methods:
+<strong>public abstract</strong>. The implementing method must be
+written with <strong>public</strong>.</li>
+<li><em>Programmer 2011:</em> <code>interface X extends DoMath</code>
+and <code>abstract class X implements DoMath, MathPlus</code> compile. A
+class cannot <em>extend</em> an interface.</li>
+<li><strong>Serializable has no methods</strong> (Programmer 2013).</li>
+</ul>
+<blockquote class="warn">
+<p><strong>⚠️ A key that is wrong</strong> <em>Programmer 2013:</em>
+which field is legal in an interface? The key says
+<code>int answer</code>. The compiler rejects it ("= expected"). Legal
+is <strong><code>public static int answer = 42;</code></strong>.</p>
+</blockquote>
+<blockquote class="beyond">
+<p><strong>➕ Since Java 8</strong> Interfaces may also contain
+<code>default</code> and <code>static</code> methods with a body. The
+keys follow the classic rule.</p>
+</blockquote>
+<h2 id="packages">Packages</h2>
+<p><strong>A collection of classes and interfaces</strong> (Programmer
+2013). <code>package</code> stands before all imports.
+<code>import java.util.*;</code> does not include subpackages.</p>
+<h2 id="object-methods-and-inner-classes">Object methods and inner
+classes</h2>
+<ul>
+<li><strong>StringBuffer does not override equals() and
+hashCode()</strong> (Programmer 2011). String and the wrapper classes
+do.</li>
+<li><strong>hashCode may be negative</strong> (Programmer 2011). Equal
+objects need equal hash codes.</li>
+<li>A <strong>class inside a method</strong> can be
+<strong>abstract</strong> or final, not public, static or private
+(Programmer 2011).</li>
+<li><code>instanceof</code>: object on the left, type on the right
+(Programmer 2011). <code>null instanceof A</code> is false.</li>
+</ul>
+<p><strong>Casting:</strong> up is automatic, down needs a cast. A wrong
+one gives <strong>ClassCastException</strong>.</p>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Return type of a constructor</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Order for A → B → C</td>
+<td>A, B, C</td>
+</tr>
+<tr>
+<td>Inherit a class</td>
+<td>extends</td>
+</tr>
+<tr>
+<td>Same name, other parameters</td>
+<td>Overloading</td>
+</tr>
+<tr>
+<td>Vehicle v = new Car()</td>
+<td>Version of Car</td>
+</tr>
+<tr>
+<td>Not an access modifier</td>
+<td>external</td>
+</tr>
+<tr>
+<td>Superclass of all</td>
+<td>Object</td>
+</tr>
+<tr>
+<td>Several of them possible</td>
+<td>Interfaces</td>
+</tr>
+<tr>
+<td>Package</td>
+<td>Classes and interfaces</td>
+</tr>
+<tr>
+<td>Methods in Serializable</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Conflict of names</td>
+<td>this</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Constructors run top-down.</li>
+<li>Private &lt; default &lt; protected &lt; public.</li>
+<li>extends: one class. implements: many interfaces.</li>
+<li>The object decides the method, the variable decides what you may
+call.</li>
+</ul>
+</div>

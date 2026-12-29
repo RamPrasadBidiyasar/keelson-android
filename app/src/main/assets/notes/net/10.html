@@ -1,0 +1,271 @@
+<div class="chap-head"><div class="chap-num">10</div><div><div class="chap-kicker">Chapter 10</div><h1>Network management, interoperability and WAN technologies</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> <strong>SNMP</strong> lets
+one manager watch devices of all makers. <strong>X.25, Frame Relay, ATM
+and ISDN</strong> are the classic networks over long distances.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 13 questions, 8 of them in
+Programmer 2011 (mostly ATM). ACP 2024 asked about SNMP.</p>
+<h2 id="snmp">SNMP</h2>
+<p><strong>Simple Network Management Protocol:</strong> an
+<strong>application layer protocol that manages and monitors devices
+across heterogeneous networks</strong> (ACP 2024). It is
+<strong>not</strong> a transport, network or physical layer
+protocol.</p>
+<figure><img src="diagrams/snmp.svg" alt="Manager and agents"><figcaption>Manager and agents</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Manager</strong></td>
+<td>asks and controls</td>
+</tr>
+<tr>
+<td><strong>Agent</strong></td>
+<td>program on the device</td>
+</tr>
+<tr>
+<td><strong>MIB</strong></td>
+<td>the objects that can be managed</td>
+</tr>
+<tr>
+<td><strong>SMI</strong></td>
+<td>how objects are named and typed</td>
+</tr>
+<tr>
+<td><strong>RMON</strong></td>
+<td>probe that watches a whole segment</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Messages: <strong>Get, GetNext, GetBulk, Set, Response,
+Trap</strong>. Only a <strong>trap</strong> comes without a
+request.</li>
+<li>UDP 161, traps UDP 162. Objects have number names: 1.3.6.1.2.1…</li>
+<li><strong>SNMPv3</strong> adds security. Older versions send a
+community string in plain text.</li>
+</ul>
+<p><strong>Five areas, FCAPS:</strong> <strong>F</strong>ault,
+<strong>C</strong>onfiguration, <strong>A</strong>ccounting,
+<strong>P</strong>erformance, <strong>S</strong>ecurity.</p>
+<p><strong>Availability:</strong> two parts of 99% in a row: 98%. In
+parallel: 99.99%.</p>
+<h2 id="interoperability">Interoperability</h2>
+<p>Systems of <strong>different makers work together</strong>, thanks to
+open standards.</p>
+<ul>
+<li><strong>Gateway:</strong> connects LANs with WANs (ACP 2011),
+translates protocols.</li>
+<li><strong>Tunnelling:</strong> a packet travels inside another
+one.</li>
+<li><strong>Byte order:</strong> the network uses big-endian.</li>
+</ul>
+<h3 id="rpc">RPC</h3>
+<p>A program <strong>calls a procedure on another machine</strong> as if
+it were local.</p>
+<ol type="1">
+<li>The <strong>client stub</strong> packs the parameters
+(<strong>marshalling</strong>)</li>
+<li>The message travels</li>
+<li>The <strong>server stub</strong> unpacks and calls the
+procedure</li>
+<li>The result comes back in the same way</li>
+</ol>
+<blockquote class="warn">
+<p><strong>⚠️ Trap (ACP 2014)</strong> RPC does <strong>not</strong>
+allow communication through <strong>global variables</strong>. The two
+programs have separate memories.</p>
+</blockquote>
+<h2 id="x25-frame-relay-atm">X.25, Frame Relay, ATM</h2>
+<figure><img src="diagrams/wan-layers.svg" alt="Layers and error control"><figcaption>Layers and error control</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>X.25</th>
+<th>Frame Relay</th>
+<th>ATM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit</td>
+<td>packet</td>
+<td>frame, variable</td>
+<td><strong>cell, 53 bytes</strong></td>
+</tr>
+<tr>
+<td>Layers</td>
+<td>physical, <strong>data link and network</strong> (ACP 2014)</td>
+<td>physical, data link</td>
+<td>physical, ATM, AAL</td>
+</tr>
+<tr>
+<td>Errors</td>
+<td>repeated <strong>on every hop</strong></td>
+<td>bad frames dropped</td>
+<td><strong>header only</strong> checked</td>
+</tr>
+<tr>
+<td>Circuit named by</td>
+<td>channel number</td>
+<td><strong>DLCI</strong></td>
+<td><strong>VPI/VCI</strong></td>
+</tr>
+<tr>
+<td>Rate</td>
+<td>low</td>
+<td>medium</td>
+<td>high</td>
+</tr>
+</tbody>
+</table></div>
+<p>All three are <strong>connection-oriented</strong> and use virtual
+circuits. In all packet switching, <strong>bandwidth is used only when
+there is something to send</strong> (Programmer 2011).</p>
+<p><strong>Frame Relay:</strong> FECN and BECN report congestion. CIR =
+promised rate.</p>
+<h3 id="atm">ATM</h3>
+<ul>
+<li><strong>53 = 5 + 48 bytes: a compromise between voice and
+data</strong> (Programmer 2011).</li>
+<li><strong>Connection-oriented:</strong> cells take the <strong>same
+path</strong>, so they <strong>need not be rearranged</strong>
+(Programmer 2011).</li>
+<li><strong>ATM has no error detection on the data</strong>, packet
+switching has (Programmer 2011).</li>
+<li>It is faster than Frame Relay, because it needs <strong>no CRC over
+the data and no bit stuffing</strong> (Programmer 2011).</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Work (Programmer 2011)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AAL</strong></td>
+<td>segmentation and reassembly, lost cells, delay variation;
+<strong>not</strong> the cell header</td>
+</tr>
+<tr>
+<td><strong>ATM layer</strong></td>
+<td>cell header, multiplexing, generic flow control</td>
+</tr>
+<tr>
+<td><strong>Physical</strong></td>
+<td><strong>generation and recovery of the transmission
+frame</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Cells for 1,500 bytes:</em> 1,500 / 48 = 31.25: <strong>32
+cells</strong>.</p>
+<h2 id="isdn-and-access">ISDN and access</h2>
+<p><strong>Integrated Services Digital Network</strong> (ACP 2011):
+voice and data over one digital line.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Channels</th>
+<th>Rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Basic (BRI)</strong></td>
+<td><strong>2B + D</strong></td>
+<td>144 kbps</td>
+</tr>
+<tr>
+<td><strong>Primary (PRI)</strong></td>
+<td>30B + D (Europe, India), 23B + D (USA)</td>
+<td>2.048, 1.544 Mbps</td>
+</tr>
+</tbody>
+</table></div>
+<p>B = 64 kbps for voice and data. D = signalling.</p>
+<p><strong>B-ISDN</strong> (Programmer 2011): based on
+<strong>ATM</strong>, very high rates, optical fibre. <strong>Not
+true:</strong> "ISDN does not perform packet switching". It can.</p>
+<ul>
+<li><strong>ADSL:</strong> telephone line, faster download than
+upload.</li>
+<li><strong>Cable modem:</strong> the street shares the cable.</li>
+<li><strong>MPLS:</strong> forwarding by short labels.</li>
+<li><strong>Leased line:</strong> rented for one customer.</li>
+</ul>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SNMP</td>
+<td>Application layer, manages devices</td>
+</tr>
+<tr>
+<td>Message without request</td>
+<td>Trap</td>
+</tr>
+<tr>
+<td>FCAPS</td>
+<td>Fault, configuration, accounting, performance, security</td>
+</tr>
+<tr>
+<td>Not true for RPC</td>
+<td>Global variables</td>
+</tr>
+<tr>
+<td>LAN to WAN</td>
+<td>Gateway</td>
+</tr>
+<tr>
+<td>X.25 layers</td>
+<td>Data link and network (and physical)</td>
+</tr>
+<tr>
+<td>ATM cell</td>
+<td>53 = 5 + 48 bytes</td>
+</tr>
+<tr>
+<td>Why 53</td>
+<td>Compromise, voice and data</td>
+</tr>
+<tr>
+<td>Not a task of the AAL</td>
+<td>Cell header</td>
+</tr>
+<tr>
+<td>Physical layer of ATM</td>
+<td>Transmission frame</td>
+</tr>
+<tr>
+<td>ISDN</td>
+<td>Integrated Services Digital Network</td>
+</tr>
+<tr>
+<td>BRI</td>
+<td>2B + D</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>SNMP manages, SMTP mails.</li>
+<li>From X.25 to ATM, less and less is checked inside the network.</li>
+<li>ATM checks only the header of a cell.</li>
+<li>RPC hides the network, but shares no memory.</li>
+</ul>
+</div>

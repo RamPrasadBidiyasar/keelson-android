@@ -1,0 +1,335 @@
+<div class="chap-head"><div class="chap-num">06</div><div><div class="chap-kicker">Chapter 6</div><h1>Design, cohesion and coupling</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> Divide the system into
+<strong>modules</strong> that do <strong>one thing each</strong> (high
+cohesion) and <strong>depend little on each other</strong> (low
+coupling).</p>
+</blockquote>
+<p><strong>In past papers:</strong> 24 questions, <strong>3 in each 2024
+paper</strong>. Nearly always: cohesion, coupling, modularity, or
+top-down design.</p>
+<h2 id="fundamentals">Fundamentals</h2>
+<p><strong>When? After the final specifications are approved</strong> by
+the management (Programmer 2024, ACP 2011), not as soon as the
+requirements are determined.</p>
+<p><strong>Tools of the design phase: abstraction, refinement,
+information hiding: all of these</strong> (Programmer 2013).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Abstraction</strong></td>
+<td>leave out details</td>
+</tr>
+<tr>
+<td><strong>Refinement</strong></td>
+<td>add details step by step</td>
+</tr>
+<tr>
+<td><strong>Modularity</strong></td>
+<td>divide into <strong>discrete components</strong> (ACP 2014)</td>
+</tr>
+<tr>
+<td><strong>Information hiding</strong></td>
+<td>others see only the interface</td>
+</tr>
+<tr>
+<td><strong>Separation of concerns</strong></td>
+<td><strong>each module addresses one aspect of the problem</strong>
+(ACP 2024)</td>
+</tr>
+<tr>
+<td><strong>Simplification</strong></td>
+<td><strong>organising subsystems to reduce the number of
+interconnections</strong> (Programmer 2024)</td>
+</tr>
+<tr>
+<td><strong>Decoupling</strong></td>
+<td>loosening two tightly connected subsystems, by stocks, slack or
+standards</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Long use, maintenance, upgrades: independent
+modules</strong> (ACP 2014).</li>
+<li>Modularity <strong>makes large programs more understandable</strong>
+(Programmer 2013).</li>
+<li>Desirable: <strong>independence</strong> (Programmer 2013), a
+<strong>modular approach</strong> (Programmer 2011; no official key, our
+answer).</li>
+<li>Not a primary aim: <strong>understandable code for the user</strong>
+(ACP 2014).</li>
+<li>Functions and procedures <strong>have side effects which require
+special care if used as subsystems</strong> (Programmer 2013). They are
+useful too, but this was the key.</li>
+</ul>
+<figure><img src="diagrams/modules-cost.svg" alt="Not too few, not too many modules"><figcaption>Not too few, not too many modules</figcaption></figure>
+<h2 id="cohesion-inside-a-module">Cohesion: inside a module</h2>
+<blockquote>
+<p><strong>Relative functional strength of a module</strong> (Programmer
+2024).</p>
+</blockquote>
+<figure><img src="diagrams/cohesion.svg" alt="The ladder of cohesion"><figcaption>The ladder of cohesion</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Why are the parts together?</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Functional</strong></td>
+<td>one task</td>
+<td>square root</td>
+</tr>
+<tr>
+<td><strong>Sequential</strong></td>
+<td>output of one is input of the next</td>
+<td>read → split → count</td>
+</tr>
+<tr>
+<td><strong>Communicational</strong></td>
+<td>same data</td>
+<td>print and store one record</td>
+</tr>
+<tr>
+<td><strong>Procedural</strong></td>
+<td>fixed order of steps</td>
+<td>ask password, then delete files</td>
+</tr>
+<tr>
+<td><strong>Temporal</strong></td>
+<td><strong>same time span</strong> (ACP 2024)</td>
+<td>start-up routine</td>
+</tr>
+<tr>
+<td><strong>Logical</strong></td>
+<td>same kind, chosen by a flag</td>
+<td>read from disk or keyboard</td>
+</tr>
+<tr>
+<td><strong>Coincidental</strong></td>
+<td>chance</td>
+<td>"misc" routines</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>To remember, best to worst:</em> <strong>F</strong>riends
+<strong>S</strong>hare <strong>C</strong>ake; <strong>P</strong>eople
+<strong>T</strong>hen <strong>L</strong>eave
+<strong>C</strong>rumbs.</p>
+<h2 id="coupling-between-modules">Coupling: between modules</h2>
+<blockquote>
+<p><strong>The strength of the connection between modules</strong> (ACP
+2024).</p>
+</blockquote>
+<figure><img src="diagrams/coupling.svg" alt="The ladder of coupling"><figcaption>The ladder of coupling</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>What is shared?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Data</strong></td>
+<td>simple values that are needed</td>
+</tr>
+<tr>
+<td><strong>Stamp</strong></td>
+<td>a whole record, only part used</td>
+</tr>
+<tr>
+<td><strong>Control</strong></td>
+<td>a flag that says what to do</td>
+</tr>
+<tr>
+<td><strong>External</strong></td>
+<td>a format or device from outside</td>
+</tr>
+<tr>
+<td><strong>Common</strong></td>
+<td>global data</td>
+</tr>
+<tr>
+<td><strong>Content</strong></td>
+<td>the inside of another module: <strong>the worst</strong> (Programmer
+2013)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ACP 2014, "all of these":</strong> coupling is between
+modules, cohesion inside a module; very high cohesion; very low
+coupling.</p>
+<p><strong>Cohesion and coupling are represented by a dependence
+matrix</strong> (Programmer 2013). A structure chart shows only the
+coupling.</p>
+<p><em>Matching question of ACP 2014:</em> import = declaration in
+another module; procedure call = nominal communication; external =
+internal modules and collaborators; low = minimum communication.</p>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: mixed names</strong> <em>Sequential, temporal,
+logical</em> are cohesion. <em>Stamp, common, content</em> are coupling.
+<em>Procedural</em> is cohesion, <em>control</em> is coupling.</p>
+</blockquote>
+<h3 id="read-the-code">Read the code</h3>
+<ul>
+<li><code>if kind = 1 … if kind = 2 …</code>: <strong>logical</strong>
+cohesion inside, <strong>control</strong> coupling outside.</li>
+<li><code>total</code> used by two functions as a global:
+<strong>common</strong> coupling.</li>
+<li><code>printName(employee)</code>, only the name is used:
+<strong>stamp</strong>. Pass <code>employee.name</code> and it becomes
+<strong>data</strong>.</li>
+</ul>
+<p><strong>Connections:</strong> n modules have at most <strong>n(n − 1)
+÷ 2</strong> pairs. 5 modules: 10.</p>
+<h2 id="top-down-and-bottom-up">Top-down and bottom-up</h2>
+<p><strong>Top-down:</strong> <strong>identify a top-level function,
+then a hierarchy of lower-level modules</strong> (ACP 2011). In
+programming, <strong>the top module is tested first, then lower ones are
+added</strong> (Programmer 2011, our answer).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Top-down</th>
+<th>Bottom-up</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start</td>
+<td>whole system</td>
+<td>small existing parts</td>
+</tr>
+<tr>
+<td>Needs</td>
+<td>stubs</td>
+<td>drivers</td>
+</tr>
+<tr>
+<td>Strong point</td>
+<td>structure seen early</td>
+<td>reuse</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Not required: flowcharting</strong> (Programmer 2013).</li>
+<li><strong>Not an advantage of structured design: modelling real-life
+systems easily</strong> (ACP 2014). That is object-oriented design.</li>
+</ul>
+<h2 id="four-parts-of-the-design">Four parts of the design</h2>
+<figure><img src="diagrams/design-model.svg" alt="From the analysis model to the design"><figcaption>From the analysis model to the design</figcaption></figure>
+<p><strong>Architectural styles</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Style</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Repository</strong></td>
+<td>programs around one database</td>
+</tr>
+<tr>
+<td><strong>Pipe and filter</strong></td>
+<td>compiler, Unix pipes</td>
+</tr>
+<tr>
+<td><strong>Layered</strong></td>
+<td>OSI model</td>
+</tr>
+<tr>
+<td><strong>Client-server, three-tier</strong></td>
+<td>Web shop; rules in the middle tier</td>
+</tr>
+<tr>
+<td><strong>MVC</strong></td>
+<td>model = data and rules, view = display, controller = input</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Procedural design:</strong> sequence, selection, repetition;
+<strong>one entry, one exit</strong>. A while loop may run 0 times, a
+do-while at least once.</p>
+<p><strong>Structure:</strong> depth = levels, width = most modules on a
+level, fan-out = modules called, fan-in = callers. Aim for <strong>high
+fan-in below, moderate fan-out above</strong>.</p>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>When is design carried out</td>
+<td>After approved specifications</td>
+</tr>
+<tr>
+<td>Reduce the number of interconnections</td>
+<td>Simplification</td>
+</tr>
+<tr>
+<td>Functional strength of a module</td>
+<td>Cohesion</td>
+</tr>
+<tr>
+<td>Same time span</td>
+<td>Temporal cohesion</td>
+</tr>
+<tr>
+<td>Connection between modules</td>
+<td>Coupling</td>
+</tr>
+<tr>
+<td>Worst coupling</td>
+<td>Content</td>
+</tr>
+<tr>
+<td>Best cohesion</td>
+<td>Functional</td>
+</tr>
+<tr>
+<td>Represents both</td>
+<td>Dependence matrix</td>
+</tr>
+<tr>
+<td>One aspect per module</td>
+<td>Separation of concerns</td>
+</tr>
+<tr>
+<td>Discrete components</td>
+<td>Modular</td>
+</tr>
+<tr>
+<td>Top-down not needed</td>
+<td>Flowcharting</td>
+</tr>
+<tr>
+<td>Desirable property</td>
+<td>Independence</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>High cohesion, low coupling.</li>
+<li>Same time: temporal. Flag: logical inside, control outside.</li>
+<li>Record: stamp. Global: common. Inside: content.</li>
+<li>Top-down starts from the whole, bottom-up from the parts.</li>
+</ul>
+</div>

@@ -1,0 +1,385 @@
+<div class="chap-head"><div class="chap-num">03</div><div><div class="chap-kicker">Chapter 3</div><h1>The data link layer: framing, errors, ARQ</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> The data link layer carries
+<strong>frames</strong> over <strong>one hop</strong>, finds errors in
+them, and sends lost frames again.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 32 questions, <strong>5 in
+Programmer 2024</strong>. Favourites: CRC, number of ACKs in
+stop-and-wait, window sizes, efficiency, MAC address.</p>
+<p><strong>Its duties:</strong> framing, <strong>MAC
+addressing</strong>, error control, flow control on the link, access to
+the medium. <strong>Congestion control is not</strong> its job
+(Programmer 2024). It has two sublayers: <strong>LLC</strong> and
+<strong>MAC</strong>.</p>
+<h2 id="mac-address">MAC address</h2>
+<p><strong>Media Access Control</strong> address, also hardware or
+physical address.</p>
+<ul>
+<li><strong>48 bits = 6 bytes = 12 hexadecimal digits</strong>
+(Programmer 2024, ACP 2011)</li>
+<li>First 24 bits: the manufacturer (<strong>OUI</strong>)</li>
+<li>Broadcast: FF:FF:FF:FF:FF:FF. Multicast: the lowest bit of the
+<strong>first byte</strong> is 1, so its second digit is odd.</li>
+</ul>
+<h2 id="framing">Framing</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Idea</th>
+<th>Weakness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Character count</strong></td>
+<td>length at the start</td>
+<td>one wrong count loses all boundaries</td>
+</tr>
+<tr>
+<td><strong>Byte stuffing</strong></td>
+<td>FLAG at both ends; <strong>ESC</strong> before a FLAG or ESC in the
+data</td>
+<td>needs 8-bit characters</td>
+</tr>
+<tr>
+<td><strong>Bit stuffing</strong></td>
+<td>flag <strong>01111110</strong>; a <strong>0 after every five
+1s</strong></td>
+<td>little overhead, at most 20%</td>
+</tr>
+<tr>
+<td>Code violations</td>
+<td>illegal signals mark the ends</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<figure><img src="diagrams/frame.svg" alt="The HDLC frame and bit stuffing"><figcaption>The HDLC frame and bit stuffing</figcaption></figure>
+<p>The receiver removes the 0 after five 1s. Six 1s mean: flag.</p>
+<h2 id="finding-errors">Finding errors</h2>
+<p><strong>Single-bit error:</strong> one bit. <strong>Burst
+error:</strong> length from the first to the last wrong bit. All methods
+add <strong>redundant bits</strong>.</p>
+<h3 id="parity">Parity</h3>
+<p><strong>Even parity:</strong> the total number of 1s is even. It
+finds every <strong>odd</strong> number of errors, no even number. The
+rule says nothing about the number of <strong>0s</strong> (Programmer
+2011: unknown).</p>
+<p><strong>Two-dimensional parity:</strong> a parity bit for each row
+and column. It corrects one wrong bit and finds up to 3. Four at the
+corners of a rectangle escape.</p>
+<h3 id="crc">CRC</h3>
+<p>The usual method in the data link layer (Programmer 2013).</p>
+<ol type="1">
+<li>Write the generator as bits: x³ + x + 1 = <strong>1011</strong></li>
+<li>Add <strong>r zeros</strong> to the data (r = degree)</li>
+<li>Divide modulo 2 (<strong>XOR</strong>), keep the remainder</li>
+<li>The remainder replaces the zeros</li>
+</ol>
+<figure><img src="diagrams/crc.svg" alt="Data 1001, generator x³ + x + 1 (Programmer 2024)"><figcaption>Data 1001, generator x³ + x + 1 (Programmer 2024)</figcaption></figure>
+<p>Answer: <strong>1001110</strong>. The receiver divides again:
+<strong>remainder zero means no error found</strong> (ACP 2014).</p>
+<p>What a generator finds:</p>
+<ul>
+<li>a factor <strong>x + 1</strong>: every <strong>odd</strong> number
+of errors (Programmer 2011)</li>
+<li>degree r: all bursts <strong>up to r</strong> bits</li>
+<li><strong>CRC-32</strong> protects Ethernet frames.</li>
+</ul>
+<h3 id="checksum">Checksum</h3>
+<p>It <strong>verifies that the data arrived correctly</strong> (ACP
+2011). Used in IP, TCP and UDP: add the 16-bit words in one's
+complement, then invert.</p>
+<p><em>Example with 4 bits:</em> 7 + 11 + 12 + 0 + 6 = 36 = 2 × 16 + 4.
+Add the carry: 4 + 2 = 6. Invert: 15 − 6 = <strong>9</strong>.</p>
+<p>It misses words that have changed places. CRC finds more.</p>
+<h2 id="correcting-errors">Correcting errors</h2>
+<p><strong>Hamming distance:</strong> number of positions in which two
+words differ. 10101 and 11110: <strong>3</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>To</th>
+<th>the code needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>detect s errors</td>
+<td>distance <strong>s + 1</strong></td>
+</tr>
+<tr>
+<td>correct t errors</td>
+<td>distance <strong>2t + 1</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Hamming code:</strong> <strong>detects and corrects</strong>
+(ACP 2014) single errors.</p>
+<ul>
+<li>Check bits at positions <strong>1, 2, 4, 8 …</strong></li>
+<li>Number r of check bits for m data bits: <strong>2^r ≥ m + r +
+1</strong>. 4 data bits: 3. 7: 4. 16: 5. 32: 6.</li>
+</ul>
+<figure><img src="diagrams/hamming.svg" alt="Data 1011 become 0110011"><figcaption>Data 1011 become 0110011</figcaption></figure>
+<p><em>Example:</em> 0110001 arrives. P1 is right, P2 fails, P4 fails: 2
++ 4 = <strong>position 6</strong> is wrong.</p>
+<p><strong>Forward error correction</strong> repairs without sending
+again: good for simplex or very long links. Against bursts:
+interleaving, Reed-Solomon.</p>
+<h2 id="arq">ARQ</h2>
+<p><strong>Automatic repeat request</strong> gives
+<strong>reliability</strong> (Programmer 2024). <strong>Flow
+control</strong> keeps a fast sender from flooding a slow receiver.</p>
+<h3 id="stop-and-wait">Stop-and-wait</h3>
+<p>One frame, then wait for the ACK.</p>
+<figure><img src="diagrams/stop-wait.svg" alt="What happens when something is lost"><figcaption>What happens when something is lost</figcaption></figure>
+<ul>
+<li>The sender keeps a <strong>copy</strong> and starts the
+<strong>timer when it sends a packet</strong> (ACP 2014).</li>
+<li><strong>10 packets need 10 ACKs</strong> (asked twice).</li>
+<li>Numbers are <strong>modulo 2</strong>: 0, 1, 0, 1. The ACK carries
+the <strong>next</strong> number expected (ACP 2024).</li>
+<li>Windows: <strong>sender 1, receiver 1</strong>.</li>
+</ul>
+<p><strong>Efficiency = 1 / (1 + 2a)</strong>, a = propagation time /
+transmission time.</p>
+<p><em>Example (Programmer 2013):</em> 4 kbps, 20 ms one way, at least
+50%.</p>
+<ol type="1">
+<li>50% means transmission time = round trip = 40 ms</li>
+<li>4,000 × 0.04 = <strong>160 bits</strong></li>
+</ol>
+<p><strong>Timeout:</strong> a little more than the round trip. 20 km at
+2 × 10⁸ m/s: 0.1 ms one way, 0.2 ms both ways. So 0.2 ms is the bare
+minimum.</p>
+<p><strong>Piggybacking:</strong> the ACK travels <strong>inside a data
+frame</strong> (ACP 2014).</p>
+<h3 id="sliding-window">Sliding window</h3>
+<p>Several frames may be on the way (<strong>pipelining</strong>).</p>
+<figure><img src="diagrams/go-back.svg" alt="One lost frame, two answers"><figcaption>One lost frame, two answers</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Go-Back-N</th>
+<th>Selective repeat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sender window</td>
+<td>up to <strong>2^m − 1</strong></td>
+<td>up to <strong>2^(m−1)</strong></td>
+</tr>
+<tr>
+<td>Receiver window</td>
+<td><strong>1</strong></td>
+<td>same as the sender's</td>
+</tr>
+<tr>
+<td>Sent again</td>
+<td>lost frame <strong>and all after it</strong></td>
+<td><strong>only</strong> the lost frame</td>
+</tr>
+<tr>
+<td>Frames out of order</td>
+<td>discarded</td>
+<td>stored</td>
+</tr>
+<tr>
+<td>Receiver buffer</td>
+<td>little</td>
+<td>much</td>
+</tr>
+<tr>
+<td>Noisy line</td>
+<td>poor</td>
+<td><strong>better utilisation</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>m = 3: Go-Back-N <strong>7</strong>, selective repeat
+<strong>4</strong>.</li>
+<li>Window 63 in Go-Back-N: numbers <strong>0 to 63</strong> (ACP
+2014).</li>
+<li>Programmer 2013 asked for the largest window with 4 bits. Its key
+says 16. The safe answer in books is <strong>15</strong>; 15 was also an
+option.</li>
+</ul>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: numbers or window?</strong> m bits give 2^m
+<strong>numbers</strong>: 0 to 2^m − 1. The largest Go-Back-N
+<strong>window</strong> is one less than their count.</p>
+</blockquote>
+<p><strong>Utilisation = W / (1 + 2a)</strong>, at most 1. The line is
+always busy if W ≥ 1 + 2a.</p>
+<p><em>Example (Programmer 2011):</em> 32-byte packets, round trip 80
+ms, 128 kbps.</p>
+<ol type="1">
+<li>Bits in one round trip: 128,000 × 0.08 = 10,240</li>
+<li>One packet: 256 bits. Window = 10,240 / 256 =
+<strong>40</strong></li>
+</ol>
+<p><em>Example (Programmer 2011):</em> window 5, packets of 1,000 bytes,
+50 μs each, 200 μs one way. Cycle = 50 + 400 = 450 μs. 5,000 bytes / 450
+μs = <strong>11.11 × 10⁶ bytes per second</strong> (the paper printed
+bps).</p>
+<p><em>Example (Programmer 2011):</em> 9 packets, Go-Back-N with window
+3, every 5th transmission is lost.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Transmissions</th>
+<th>Packets sent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 to 4</td>
+<td>1, 2, 3, 4</td>
+</tr>
+<tr>
+<td>5 to 7</td>
+<td><strong>5 lost</strong>, 6, 7</td>
+</tr>
+<tr>
+<td>8 to 12</td>
+<td>5, 6, <strong>7 lost</strong>, 8, 9</td>
+</tr>
+<tr>
+<td>13 to 15</td>
+<td>7, 8, <strong>9 lost</strong></td>
+</tr>
+<tr>
+<td>16</td>
+<td>9</td>
+</tr>
+</tbody>
+</table></div>
+<p>After each loss, everything from the lost packet on is sent again:
+<strong>16</strong> transmissions.</p>
+<h2 id="hdlc-and-ppp">HDLC and PPP</h2>
+<p><strong>HDLC is bit-oriented</strong>, like its relatives
+<strong>SDLC, LAPB and LAPD</strong> (ACP 2014).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Frame</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>I</strong> (information)</td>
+<td>data, with piggybacked ACK</td>
+</tr>
+<tr>
+<td><strong>S</strong> (supervisory)</td>
+<td>RR, RNR, REJ, SREJ; <strong>the shortest</strong> (ACP 2014)</td>
+</tr>
+<tr>
+<td><strong>U</strong> (unnumbered)</td>
+<td>set-up and end of the link</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>RR</strong> = ready, <strong>RNR</strong> = not ready,
+<strong>REJ</strong> = go back, <strong>SREJ</strong> = repeat one.</li>
+<li>N(S): number of this frame. N(R): next frame expected. Normally 3
+bits.</li>
+<li><strong>NRM:</strong> a secondary speaks only when asked.
+<strong>ABM:</strong> both equal.</li>
+</ul>
+<p><strong>PPP</strong> is <strong>byte-oriented</strong>, for
+point-to-point links. <strong>LCP</strong> sets up the link, an
+<strong>NCP</strong> prepares it for IP, <strong>PAP</strong> (sends the
+password) or <strong>CHAP</strong> (challenge) checks the user. PPP
+detects errors, but has <strong>no flow control</strong>.</p>
+<p><strong>Ethernet</strong> gives an unacknowledged connectionless
+service. <strong>Wi-Fi</strong> acknowledges each frame.</p>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Not a data link job</td>
+<td>Congestion control</td>
+</tr>
+<tr>
+<td>MAC address</td>
+<td>48 bits, 12 hex digits</td>
+</tr>
+<tr>
+<td>Sent word for 1001 with x³ + x + 1</td>
+<td>1001110</td>
+</tr>
+<tr>
+<td>CRC, no error</td>
+<td>Remainder 0</td>
+</tr>
+<tr>
+<td>Finds odd numbers of errors</td>
+<td>Factor x + 1</td>
+</tr>
+<tr>
+<td>ACKs for 10 packets</td>
+<td>10</td>
+</tr>
+<tr>
+<td>ARQ gives</td>
+<td>Reliability</td>
+</tr>
+<tr>
+<td>Timer starts</td>
+<td>When a packet is sent</td>
+</tr>
+<tr>
+<td>ACK inside data</td>
+<td>Piggybacking</td>
+</tr>
+<tr>
+<td>Stop-and-wait numbers</td>
+<td>Modulo 2</td>
+</tr>
+<tr>
+<td>Go-Back-N window</td>
+<td>2^m − 1, receiver 1</td>
+</tr>
+<tr>
+<td>Selective repeat window</td>
+<td>2^(m−1)</td>
+</tr>
+<tr>
+<td>Efficiency</td>
+<td>W / (1 + 2a)</td>
+</tr>
+<tr>
+<td>Shortest HDLC frame</td>
+<td>Supervisory</td>
+</tr>
+<tr>
+<td>Detect s, correct t</td>
+<td>s + 1, 2t + 1</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>CRC: add as many zeros as the degree, divide with XOR, append the
+remainder.</li>
+<li>Hamming: the failing checks add up to the position of the wrong
+bit.</li>
+<li>Go-Back-N repeats everything after the loss, selective repeat only
+the loss.</li>
+<li>Efficiency falls when the link is long or fast, and rises with
+longer frames.</li>
+</ul>
+</div>

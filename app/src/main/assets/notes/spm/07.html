@@ -1,0 +1,464 @@
+<div class="chap-head"><div class="chap-num">07</div><div><div class="chap-kicker">Chapter 7</div><h1>Software configuration management</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> Software will change.
+Configuration management makes sure that everybody knows
+<strong>what</strong> was changed, <strong>who</strong> did it,
+<strong>when</strong> and <strong>why</strong>.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 7 questions: 5 in ACP 2024 and 2 in
+2014.</p>
+<h2 id="why-it-is-needed">Why it is needed</h2>
+<p><strong>Primary goal: maintain control over software changes</strong>
+(ACP 2024). It does not aim to prevent changes.</p>
+<p><strong>First law of system engineering:</strong> wherever you are in
+the life cycle, the system will change, and the wish to change it
+persists.</p>
+<p><strong>Four sources of change</strong></p>
+<ol type="1">
+<li>New business or market conditions</li>
+<li>New customer needs</li>
+<li>Reorganisation, growth or downsizing of the business</li>
+<li>Budget or schedule constraints</li>
+</ol>
+<blockquote class="warn">
+<p><strong>⚠️ Trap</strong> (ACP 2014) <strong>"Commitment to other
+customer" is not a source of change.</strong> "Problems in the
+organization" was accepted as one, since it belongs to
+reorganisation.</p>
+</blockquote>
+<p><strong>Without good policies it is difficult to track the
+modifications in each system version</strong> (ACP 2024).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Support</th>
+<th>Configuration management</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>begins after the delivery</td>
+<td>begins with the project</td>
+</tr>
+<tr>
+<td>activities for users</td>
+<td>tracking and control</td>
+</tr>
+<tr>
+<td></td>
+<td>ends when the software is retired</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Four elements of a system for it:</strong> component (file
+tools), process (procedures), construction (build tools), human
+(skills).</p>
+<h2 id="items-and-objects">Items and objects</h2>
+<p>A <strong>software configuration item (SCI)</strong> is a work
+product under control: a specification, a module, a set of test cases, a
+manual, even the <strong>compiler</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Galin's class</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Design documents</td>
+<td>specification, plans</td>
+</tr>
+<tr>
+<td>Software code</td>
+<td>source, object code</td>
+</tr>
+<tr>
+<td>Data files</td>
+<td>parameters, codes</td>
+</tr>
+<tr>
+<td>Development tools</td>
+<td>compiler, editor</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Basic object:</strong> one unit, for example a section or a
+module.</li>
+<li><strong>Aggregate object:</strong> a collection of objects, for
+example the design specification.</li>
+<li>Each object has a <strong>name, description, resources and
+realisation</strong>.</li>
+<li><strong>Part-of</strong> shows the hierarchy. An
+<strong>interrelationship</strong> links objects such as data model and
+module.</li>
+</ul>
+<p><strong>A software configuration version is a documented and approved
+set of SCI versions at a specific time</strong> (ACP 2024). "Selected
+modules from various versions" is not enough: the approval is
+missing.</p>
+<h2 id="baselines">Baselines</h2>
+<p><strong>IEEE:</strong> a specification or product that has been
+<strong>formally reviewed and agreed on</strong>, that serves as the
+<strong>basis for further development</strong>, and that can be changed
+<strong>only through formal change control</strong>.</p>
+<figure><img src="diagrams/baseline.svg" alt="Before and after the baseline"><figcaption>Before and after the baseline</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System engineering</td>
+<td>system specification</td>
+</tr>
+<tr>
+<td>Requirements</td>
+<td>software requirements specification</td>
+</tr>
+<tr>
+<td>Design</td>
+<td>design specification</td>
+</tr>
+<tr>
+<td>Coding</td>
+<td>source code</td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>test plan, procedures, data</td>
+</tr>
+<tr>
+<td>Release</td>
+<td>operational system</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Other names:</em> <strong>functional</strong> baseline (what the
+system must do), <strong>allocated</strong> (requirements given to
+components), <strong>product</strong> (ready for release).</p>
+<blockquote class="warn">
+<p><strong>⚠️ Trap</strong> A baseline <strong>can</strong> be changed,
+but only by the formal way.</p>
+</blockquote>
+<h2 id="the-repository">The repository</h2>
+<p>It is the set of mechanisms and data structures for managing
+change.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data integrity</td>
+<td>related objects stay consistent</td>
+</tr>
+<tr>
+<td>Information sharing</td>
+<td>many users and tools, with locks</td>
+</tr>
+<tr>
+<td>Tool and data integration</td>
+<td>one model for all tools</td>
+</tr>
+<tr>
+<td>Methodology enforcement</td>
+<td>leads through the steps of the process</td>
+</tr>
+<tr>
+<td>Document standardisation</td>
+<td>uniform form</td>
+</tr>
+</tbody>
+</table></div>
+<p>It also gives <strong>versioning, dependency tracking, requirements
+tracing</strong> and <strong>audit trails</strong> (when, why, by
+whom).</p>
+<blockquote class="warn">
+<p><strong>⚠️ Trap</strong> (ACP 2024) <strong>"It is only used during
+the testing phase" is not correct.</strong> The repository serves the
+whole life of the software.</p>
+</blockquote>
+<h2 id="the-five-tasks">The five tasks</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Identification</td>
+<td>Which items form the software?</td>
+</tr>
+<tr>
+<td>2 Version control</td>
+<td>How are the many versions managed?</td>
+</tr>
+<tr>
+<td>3 Change control</td>
+<td>Who approves and ranks changes?</td>
+</tr>
+<tr>
+<td>4 Configuration audit</td>
+<td>Was the change made properly?</td>
+</tr>
+<tr>
+<td>5 Status reporting</td>
+<td>Who must know about it?</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Sommerville names four:</em> version management, system building,
+change management, release management.</p>
+<h2 id="version-control">Version control</h2>
+<p><strong>It combines procedures and tools to manage the versions of
+configuration objects</strong> (ACP 2014).</p>
+<figure><img src="diagrams/versions.svg" alt="Main line, branch and merge"><figcaption>Main line, branch and merge</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Check-out, check-in</td>
+<td>take a copy, store the new version</td>
+</tr>
+<tr>
+<td>Delta</td>
+<td>difference between two versions</td>
+</tr>
+<tr>
+<td>Change set</td>
+<td>all changes from a baseline to a version</td>
+</tr>
+<tr>
+<td>Branch, merge</td>
+<td>separate line, joining of lines</td>
+</tr>
+<tr>
+<td>Tag</td>
+<td>name for the state of all files</td>
+</tr>
+<tr>
+<td>Variant</td>
+<td>version for another environment</td>
+</tr>
+<tr>
+<td>Revision</td>
+<td>replaces the earlier version</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Four capabilities:</strong> repository, version management,
+<strong>make</strong> facility, issue tracking.</li>
+<li><strong>Centralised:</strong> CVS, Subversion.
+<strong>Distributed</strong> (each developer has a complete repository):
+Git, Mercurial.</li>
+<li><strong>Merge conflict:</strong> both lines changed the <strong>same
+part</strong> differently. A person decides.</li>
+</ul>
+<p><strong>Storage:</strong> 400 KB, 10 versions, deltas of 20 KB: 400 +
+9 × 20 = <strong>580 KB</strong> instead of 4,000 KB.</p>
+<p><strong>Reverse deltas:</strong> the newest version is full. From 12
+back to 8: <strong>4 deltas</strong>.</p>
+<p><strong>Version number major.minor.patch:</strong> incompatible
+change, new function, correction. 1.4.2 → function →
+<strong>1.5.0</strong> → correction → <strong>1.5.1</strong>.</p>
+<h2 id="change-control">Change control</h2>
+<figure><img src="diagrams/change-control.svg" alt="The way of a formal change"><figcaption>The way of a formal change</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Document</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Change <strong>request</strong></td>
+<td>the wish, from anyone</td>
+</tr>
+<tr>
+<td>Change <strong>report</strong></td>
+<td>technical merit, side effects, cost</td>
+</tr>
+<tr>
+<td>Engineering change <strong>order</strong> (ECO)</td>
+<td>the approved change, limits, criteria</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The change control authority or board (CCA, CCB) decides on
+status and priority.</strong></p>
+<ul>
+<li><strong>Access control:</strong> who may read or change an
+object?</li>
+<li><strong>Synchronisation control:</strong> parallel changes do not
+overwrite each other.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>When</th>
+<th>Who approves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Informal</td>
+<td>before the baseline</td>
+<td>the developer</td>
+</tr>
+<tr>
+<td>Project</td>
+<td>baseline, not yet released</td>
+<td>project manager, or the authority if other items are affected</td>
+</tr>
+<tr>
+<td>Formal</td>
+<td>released to customers</td>
+<td>the authority</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>✏️ Worked example</strong> (ACP 2024) Submitted on 15 January
+2024, approved on 10 March 2024, the first day included. January 15 to
+31: <strong>17</strong> days. February 2024: <strong>29</strong> days
+(leap year). March: <strong>10</strong> days. Together
+<strong>56</strong>.</p>
+</blockquote>
+<h2 id="audit-and-status-report">Audit and status report</h2>
+<p>A <strong>formal technical review</strong> checks the technical
+correctness. The <strong>audit</strong> adds:</p>
+<ul>
+<li>Was the change in the ECO made? Anything else?</li>
+<li>Was a review held, and were the standards followed?</li>
+<li>Are date and author marked in the item?</li>
+<li>Were the rules for recording followed?</li>
+<li><strong>Have all related items been updated?</strong></li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Audit</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Functional (FCA)</td>
+<td>Does it perform as specified?</td>
+</tr>
+<tr>
+<td>Physical (PCA)</td>
+<td>Do product and documents agree?</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Status report: What happened? Who did it? When? What else is
+affected?</strong></p>
+<h2 id="system-building-and-release">System building and release</h2>
+<ul>
+<li><strong>System building:</strong> compile and link the right
+versions of components, data and libraries. A <strong>daily
+build</strong> shows integration problems early.</li>
+<li><code>make</code> builds a target again if a source is
+<strong>newer</strong> than the target.</li>
+<li><strong>Release:</strong> a version for <strong>customers</strong>:
+code, configuration files, data, installation program, documents.</li>
+<li>Order: alpha, beta, release candidate, final release.</li>
+<li><strong>Codeline:</strong> versions of <strong>one</strong>
+component. <strong>Baseline:</strong> one version of
+<strong>each</strong> component.</li>
+<li><strong>Web applications:</strong> content, people, scalability,
+politics. Change classes 1 (small correction) to 4 (major design
+change).</li>
+<li>Standard for the plan: <strong>IEEE 828</strong>.</li>
+</ul>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary goal</td>
+<td>control over changes</td>
+</tr>
+<tr>
+<td>Not a source of change</td>
+<td>commitment to other customer</td>
+</tr>
+<tr>
+<td>Manages versions of objects</td>
+<td>version control</td>
+</tr>
+<tr>
+<td>Approved set of item versions</td>
+<td>configuration version</td>
+</tr>
+<tr>
+<td>No policy, problem</td>
+<td>modifications hard to track</td>
+</tr>
+<tr>
+<td>Repository</td>
+<td>used in all phases</td>
+</tr>
+<tr>
+<td>Reviewed, agreed, formal change</td>
+<td>baseline</td>
+</tr>
+<tr>
+<td>Decides on a change</td>
+<td>change control authority</td>
+</tr>
+<tr>
+<td>After the approval</td>
+<td>engineering change order</td>
+</tr>
+<tr>
+<td>Parallel changes</td>
+<td>synchronisation control</td>
+</tr>
+<tr>
+<td>What, who, when, what else</td>
+<td>status report</td>
+</tr>
+<tr>
+<td>FCA, PCA</td>
+<td>function, documents</td>
+</tr>
+<tr>
+<td>Plan standard</td>
+<td>IEEE 828</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Change cannot be prevented, but it can be controlled.</li>
+<li>Before the baseline: informal. After it: request, report, decision,
+order.</li>
+<li>Five tasks: identify, version, control, audit, report.</li>
+<li>The review asks "is it right?", the audit asks "was it done by the
+rules?".</li>
+<li>Every release is a version, but not every version is a release.</li>
+</ul>
+</div>

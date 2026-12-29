@@ -1,0 +1,280 @@
+<div class="chap-head"><div class="chap-num">01</div><div><div class="chap-kicker">Chapter 1</div><h1>Systems, information systems and the analyst</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> A <strong>system</strong> is
+a group of related parts with <strong>one purpose</strong>. The
+<strong>system analyst</strong> studies it, finds what is needed and
+proposes a better one.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 22 questions, <strong>6 in each 2024
+paper</strong>. Favourites: definition, elements against
+characteristics, open and closed, entropy, interface, roles of the
+analyst.</p>
+<blockquote class="beyond">
+<p><strong>➕ About Programmer 2011</strong> RPSC published no answer
+key for this paper. Wherever these notes quote it, the answer is ours,
+compared with later papers that repeat the question.</p>
+</blockquote>
+<h2 id="what-a-system-is">What a system is</h2>
+<blockquote>
+<p>An <strong>orderly grouping of interdependent components linked
+together according to a plan to achieve a specific objective</strong>
+(ACP 2024).</p>
+</blockquote>
+<p>Components <strong>serve a common purpose</strong> (Programmer 2024).
+Things that lie side by side without a common goal are not a system.</p>
+<h3 id="five-characteristics">Five characteristics</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Characteristic</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Organisation</strong></td>
+<td><strong>structure and order</strong></td>
+</tr>
+<tr>
+<td><strong>Interaction</strong></td>
+<td><strong>how each component functions with others</strong></td>
+</tr>
+<tr>
+<td><strong>Interdependence</strong></td>
+<td>parts <strong>depend on one another</strong></td>
+</tr>
+<tr>
+<td><strong>Integration</strong></td>
+<td><strong>holism</strong>: parts work together as a whole (Programmer
+2011)</td>
+</tr>
+<tr>
+<td><strong>Central objective</strong></td>
+<td>one goal, real or stated</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="elements">Elements</h3>
+<figure><img src="diagrams/system-elements.svg" alt="Elements of a system"><figcaption>Elements of a system</figcaption></figure>
+<ul>
+<li><strong>Input, output</strong> (find the output first),
+<strong>processor</strong></li>
+<li><strong>Control:</strong> guides the system</li>
+<li><strong>Feedback:</strong> compares the output with a standard</li>
+<li><strong>Environment:</strong> everything outside, <strong>the
+condition immediately outside the system</strong> (Programmer 2011)</li>
+<li><strong>Boundary:</strong> the limit of the system</li>
+<li><strong>Interface:</strong> <strong>interconnections and
+interactions between subsystems</strong> (Programmer 2024), a channel
+across a boundary (Programmer 2011)</li>
+</ul>
+<blockquote class="warn">
+<p><strong>⚠️ Trap (ACP 2024): element or characteristic?</strong>
+<strong>Integration is not an element.</strong> It is a characteristic.
+Elements: input, output, processor, control, feedback, environment,
+boundary, interface.</p>
+</blockquote>
+<p><strong>Subsystem:</strong> a system within a larger one. Dividing a
+system into components, processes and subsystems is <strong>functional
+decomposition</strong> (Programmer 2013). <strong>Black box:</strong>
+only input and output are known.</p>
+<h2 id="types-of-systems">Types of systems</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Physical</strong></td>
+<td>can be touched</td>
+<td><strong>a car engine</strong> (ACP 2024)</td>
+</tr>
+<tr>
+<td><strong>Abstract</strong></td>
+<td><strong>conceptual, non-physical</strong>: formulas, models
+(Programmer 2024)</td>
+<td>equations of traffic</td>
+</tr>
+<tr>
+<td><strong>Open</strong></td>
+<td><strong>interacts and exchanges with its environment</strong> (ACP
+2024)</td>
+<td>a company</td>
+</tr>
+<tr>
+<td><strong>Closed</strong></td>
+<td>no exchange</td>
+<td>a sealed bottle</td>
+</tr>
+<tr>
+<td><strong>Deterministic</strong></td>
+<td>result is certain</td>
+<td>a correct program</td>
+</tr>
+<tr>
+<td><strong>Probabilistic</strong></td>
+<td>result is only likely</td>
+<td>demand forecast</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>ACP 2024:</em> a closed university admission system without
+feedback gets more complaints. Its drawback: <strong>no environmental
+interaction</strong>.</p>
+<p><strong>Information systems</strong> in a company:
+<strong>formal</strong> (organisation chart), <strong>informal</strong>
+(personal contacts), <strong>computer-based</strong>.</p>
+<h3 id="entropy">Entropy</h3>
+<ul>
+<li><strong>Entropy:</strong> the tendency towards disorder and
+decay.</li>
+<li><strong>Negative entropy:</strong> the <strong>maintenance input of
+matter and energy</strong> to repair, replenish and maintain the system
+(Programmer 2024).</li>
+<li>Closed systems run down. Open systems can take in new energy.</li>
+</ul>
+<h2 id="kinds-of-information-systems">Kinds of information systems</h2>
+<figure><img src="diagrams/is-pyramid.svg" alt="Who uses which system"><figcaption>Who uses which system</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TPS</strong></td>
+<td><strong>large amounts of data, routine business
+transactions</strong>: payroll, inventory (Programmer 2024)</td>
+</tr>
+<tr>
+<td><strong>MIS</strong></td>
+<td>regular reports for control</td>
+</tr>
+<tr>
+<td><strong>DSS</strong></td>
+<td>"what if" models for semi-structured decisions</td>
+</tr>
+<tr>
+<td><strong>ESS</strong></td>
+<td>overview for top management</td>
+</tr>
+<tr>
+<td><strong>Expert system</strong></td>
+<td>rules of a specialist</td>
+</tr>
+<tr>
+<td><strong>OAS, KWS</strong></td>
+<td>office work; engineers and scientists</td>
+</tr>
+<tr>
+<td><strong>GDSS</strong></td>
+<td>several people solve a problem together</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>An MIS starts with the <strong>identification of the business
+processes that are the essence of the business</strong> (Programmer
+2011), not with buying computers.</li>
+<li><strong>Data</strong> are raw facts, <strong>information</strong> is
+useful for a decision.</li>
+<li><strong>Turnkey</strong> package: <strong>hardware + software +
+training</strong> (Programmer 2011 and 2013).</li>
+</ul>
+<h2 id="the-system-analyst">The system analyst</h2>
+<p>The analyst <strong>visits the client, interviews the staff, finds
+the drawbacks and future requirements</strong> (Programmer 2024).
+Analysts spend most time in the <strong>early stages of the
+SDLC</strong> (Programmer 2011).</p>
+<p><strong>Tasks (ACP 2014):</strong></p>
+<ol type="1">
+<li>define and prioritise information requirements</li>
+<li>gather data, facts and opinions of users</li>
+<li>draw up specifications</li>
+</ol>
+<p>Designing and coding were <strong>not</strong> counted there.</p>
+<p><strong>Roles (ACP 2024):</strong> <strong>consultant</strong>,
+<strong>supporting expert</strong>, <strong>agent of change</strong>:
+all three. Other lists add investigator, architect, psychologist,
+salesperson, motivator, politician.</p>
+<p><strong>Skills:</strong> interpersonal (communication, understanding,
+teaching, selling) and technical.</p>
+<p><strong>Clients</strong> <strong>fund</strong> the project (ACP
+2014). <strong>Programmers</strong> turn the design into code.</p>
+<p><strong>Analysis: what? Design: how?</strong></p>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Definition of a system</td>
+<td>Related components, common purpose</td>
+</tr>
+<tr>
+<td>Not an element</td>
+<td>Integration</td>
+</tr>
+<tr>
+<td>Integration means</td>
+<td>Holism</td>
+</tr>
+<tr>
+<td>Between subsystems</td>
+<td>Interface</td>
+</tr>
+<tr>
+<td>Immediately outside</td>
+<td>Environment</td>
+</tr>
+<tr>
+<td>Open system</td>
+<td>Exchange with the environment</td>
+</tr>
+<tr>
+<td>Conceptual, non-physical</td>
+<td>Abstract system</td>
+</tr>
+<tr>
+<td>Maintenance input of energy</td>
+<td>Negative entropy</td>
+</tr>
+<tr>
+<td>Payroll, inventory</td>
+<td>TPS</td>
+</tr>
+<tr>
+<td>Interviews the staff</td>
+<td>System analyst</td>
+</tr>
+<tr>
+<td>Roles of the analyst</td>
+<td>Consultant, supporting expert, agent of change</td>
+</tr>
+<tr>
+<td>Clients</td>
+<td>Fund the project</td>
+</tr>
+<tr>
+<td>Turnkey</td>
+<td>Hardware, software, training</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Characteristics are ideas (integration), elements are parts
+(control, feedback).</li>
+<li>Interface: between subsystems. Boundary: around the system.</li>
+<li>Entropy destroys order, negative entropy keeps it.</li>
+<li>The analyst stands between users and programmers.</li>
+</ul>
+</div>

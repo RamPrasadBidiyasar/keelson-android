@@ -1,0 +1,587 @@
+<div class="chap-head"><div class="chap-num">08</div><div><div class="chap-kicker">Chapter 8</div><h1>JSP and servlets</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> A <strong>servlet</strong>
+is a Java class on the server that answers requests. A <strong>JSP
+page</strong> is HTML with Java in it, and the server turns it into a
+servlet.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 17 questions: 10 in Programmer 2011,
+3 in 2013 and 4 in 2024. They ask for the life cycle, the implicit
+objects and the <code>&lt;% … %&gt;</code> signs.</p>
+<h2 id="the-servlet">The servlet</h2>
+<p><strong>Java Servlet is the technology for server-side
+programming</strong> (Programmer 2024). Swing and JavaFX are for the
+desktop, applets ran in the browser.</p>
+<ul>
+<li>It runs in a <strong>web container</strong> (servlet container), for
+example Tomcat.</li>
+<li>Each request gets a <strong>thread</strong>, not a new process. That
+is why servlets are faster than CGI.</li>
+<li>Interface <strong>Servlet</strong> ← class
+<strong>GenericServlet</strong> (any protocol) ← class
+<strong>HttpServlet</strong> (HTTP).</li>
+<li>GenericServlet leaves only <strong>service()</strong> abstract.</li>
+</ul>
+<h3 id="life-cycle">Life cycle</h3>
+<figure><img src="diagrams/servlet-life.svg" alt="Life cycle of a servlet"><figcaption>Life cycle of a servlet</figcaption></figure>
+<p><strong>Correct sequence: init, service, destroy</strong> (Programmer
+2024). doGet and doPost are called <strong>by</strong> service() and are
+no steps of their own.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>How often</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>init()</code></td>
+<td>once, before the first request</td>
+</tr>
+<tr>
+<td><code>service()</code></td>
+<td>for every request</td>
+</tr>
+<tr>
+<td><code>destroy()</code></td>
+<td>once, at the end</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: fields are shared</strong> There is only <strong>one
+object</strong> of the servlet. A field keeps its value for the next
+request and is seen by <strong>all users</strong>. Local variables are
+safe.</p>
+</blockquote>
+<p>If only doGet() is written, a POST request gets <strong>status
+405</strong> (method not allowed).</p>
+<h3 id="webxml">web.xml</h3>
+<p>The deployment descriptor <strong>WEB-INF/web.xml</strong> names the
+servlets and their addresses. Since Servlet 3.0 the annotation
+<code>@WebServlet("/login")</code> can do this. An application is packed
+as a <strong>WAR</strong> file.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Read with</th>
+<th>Belongs to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;init-param&gt;</code></td>
+<td>getInitParameter()</td>
+<td>one servlet (ServletConfig)</td>
+</tr>
+<tr>
+<td><code>&lt;context-param&gt;</code></td>
+<td>getServletContext(). getInitParameter()</td>
+<td>the whole application</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>&lt;load-on-startup&gt;1</code> loads the servlet at the start,
+not at the first request.</p>
+<h2 id="request-and-response">Request and response</h2>
+<pre><code>protected void doGet(HttpServletRequest req,
+    HttpServletResponse res) throws IOException {
+  String n = req.getParameter(&quot;name&quot;);
+  res.setContentType(&quot;text/html&quot;);
+  PrintWriter out = res.getWriter();
+  out.println(&quot;&lt;h1&gt;Hello &quot; + n + &quot;&lt;/h1&gt;&quot;);
+}</code></pre>
+<p><strong><code>getWriter()</code> is a method of
+HttpServletResponse</strong> (Programmer 2013). It gives a PrintWriter
+for text. <code>getOutputStream()</code> is for bytes. Use only
+<strong>one</strong> of the two.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>getParameter</th>
+<th>getAttribute</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Comes from</td>
+<td>the client: form or address</td>
+<td>server code: setAttribute</td>
+</tr>
+<tr>
+<td>Type</td>
+<td>String</td>
+<td>Object</td>
+</tr>
+<tr>
+<td>Missing</td>
+<td>null</td>
+<td>null</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Parameters are <strong>text</strong>: with x=3 and y=5,
+<code>getParameter("x") + getParameter("y")</code> is
+<strong>"35"</strong>.</li>
+<li>Several values of one name: <code>getParameterValues()</code>.
+getParameter() gives only the first.</li>
+<li><strong>GET</strong> shows the fields in the address.
+<strong>POST</strong> sends them in the body.</li>
+</ul>
+<h3 id="forward-or-redirect">forward or redirect</h3>
+<figure><img src="diagrams/forward-redirect.svg" alt="forward and sendRedirect"><figcaption>forward and sendRedirect</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>forward</th>
+<th>sendRedirect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Works</td>
+<td>on the server</td>
+<td>through the browser</td>
+</tr>
+<tr>
+<td>Requests</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Address shown</td>
+<td>stays</td>
+<td>changes</td>
+</tr>
+<tr>
+<td>Request attributes</td>
+<td>kept</td>
+<td><strong>lost</strong></td>
+</tr>
+<tr>
+<td>Target</td>
+<td>same application</td>
+<td>any site</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>include()</code> adds the output of the other page and
+<strong>comes back</strong>. forward() does not come back.</p>
+<h2 id="cookies-and-sessions">Cookies and sessions</h2>
+<p>HTTP is <strong>stateless</strong>: the server does not remember the
+last request. Ways to keep track: <strong>cookies, URL rewriting, hidden
+form fields, HttpSession</strong>.</p>
+<p>A <strong>cookie</strong> is a small text that the browser stores.
+Its attributes are name, value, <strong>path, domain, secure</strong>
+and age. <strong><code>host</code> is not an attribute</strong>
+(Programmer 2013).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>setMaxAge</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3600</td>
+<td>keep for one hour (seconds)</td>
+</tr>
+<tr>
+<td>0</td>
+<td>delete at once</td>
+</tr>
+<tr>
+<td>negative</td>
+<td>until the browser is closed (default)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Send: <code>res.addCookie(c)</code>. Read:
+<code>req.getCookies()</code>, which is <strong>null</strong> if none
+came.</p>
+<p>A <strong>session</strong> holds data of one user on the server. The
+browser only keeps its number, in the cookie
+<strong>JSESSIONID</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>req.getSession()</code></td>
+<td>the session, a new one if needed</td>
+</tr>
+<tr>
+<td><code>req.getSession(false)</code></td>
+<td>the session or null</td>
+</tr>
+<tr>
+<td><code>session.setAttribute("k", v)</code></td>
+<td>store</td>
+</tr>
+<tr>
+<td><code>session.invalidate()</code></td>
+<td>end it, at logout</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: two units</strong>
+<code>setMaxInactiveInterval(600)</code> is in <strong>seconds</strong>.
+<code>&lt;session-timeout&gt;</code> in web.xml is in
+<strong>minutes</strong>.</p>
+</blockquote>
+<h2 id="jsp-from-page-to-servlet">JSP: from page to servlet</h2>
+<figure><img src="diagrams/jsp-translation.svg" alt="What happens to a JSP page"><figcaption>What happens to a JSP page</figcaption></figure>
+<p><strong>JSP pages are compiled into servlets</strong> (Programmer
+2024). The life cycle: translate, compile, load,
+<strong>jspInit()</strong>, <strong>_jspService()</strong> for each
+request, <strong>jspDestroy()</strong>. You may write jspInit and
+jspDestroy, but never _jspService.</p>
+<p>In a JSP the language is <strong>Java only</strong> (Programmer
+2011). VBScript and JScript belong to classic ASP.</p>
+<h3 id="the-elements">The elements</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sign</th>
+<th>Name</th>
+<th>Becomes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;% … %&gt;</code></td>
+<td>scriptlet</td>
+<td>statements in the service method</td>
+</tr>
+<tr>
+<td><code>&lt;%= … %&gt;</code></td>
+<td>expression</td>
+<td>out.print( … ), <strong>no semicolon</strong></td>
+</tr>
+<tr>
+<td><code>&lt;%! … %&gt;</code></td>
+<td>declaration</td>
+<td>field or method of the class</td>
+</tr>
+<tr>
+<td><code>&lt;%@ … %&gt;</code></td>
+<td>directive</td>
+<td>a message to the container</td>
+</tr>
+<tr>
+<td><code>&lt;%-- … --%&gt;</code></td>
+<td>JSP comment</td>
+<td>nothing, the user never sees it</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: counter in a declaration</strong> (Programmer 2024)
+<code>&lt;%! int val = 0; %&gt;  &lt;% val++; %&gt;  &lt;%= val %&gt;</code>
+At the third access the page shows <strong>3</strong>, because val is a
+field. With <code>&lt;% int val = 0; %&gt;</code> it would always show
+1.</p>
+</blockquote>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: request in a declaration</strong> (Programmer 2011)
+<code>&lt;%! String s = request.getParameter("a"); %&gt;</code> does
+<strong>not compile</strong>. A declaration stands outside the service
+method, where the implicit objects are not known.</p>
+</blockquote>
+<h2 id="directives">Directives</h2>
+<p>There are three: <strong>page, include, taglib</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Attribute of page</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>import</code></td>
+<td>the only one that may be repeated</td>
+</tr>
+<tr>
+<td><code>contentType</code></td>
+<td>type of the answer, <code>text/xml</code> for an
+<strong>XML</strong> page (Programmer 2011)</td>
+</tr>
+<tr>
+<td><code>session</code></td>
+<td>default <strong>true</strong></td>
+</tr>
+<tr>
+<td><code>errorPage</code></td>
+<td>page shown after an exception</td>
+</tr>
+<tr>
+<td><code>isErrorPage</code></td>
+<td>default false. If true, the object <code>exception</code> is
+known</td>
+</tr>
+<tr>
+<td><code>isThreadSafe</code></td>
+<td>default <strong>true</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>isThreadSafe</strong> (Programmer 2011): true means many
+requests run <strong>at the same time</strong>, each in its own thread.
+false lets them in one by one, which is slow.</p>
+<h3 id="two-kinds-of-include">Two kinds of include</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Directive</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Form</td>
+<td><code>&lt;%@ include file="a.jsp" %&gt;</code></td>
+<td><code>&lt;jsp:include page="a.jsp" /&gt;</code></td>
+</tr>
+<tr>
+<td>Attribute</td>
+<td><strong>file</strong></td>
+<td><strong>page</strong></td>
+</tr>
+<tr>
+<td>When</td>
+<td>at translation</td>
+<td>at each request</td>
+</tr>
+<tr>
+<td>What</td>
+<td>the text is copied in</td>
+<td>the result is added</td>
+</tr>
+<tr>
+<td>Variables shared</td>
+<td><strong>yes</strong></td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>With the directive, the file is treated <strong>as if it was part of
+the original file</strong> (Programmer 2011).</li>
+<li>XML form of the directive:
+<strong><code>&lt;jsp:directive.include file="a.jsp"/&gt;</code></strong>
+(Programmer 2011). <code>&lt;jsp:include …&gt;</code> is the action, not
+the XML form.</li>
+</ul>
+<h2 id="actions">Actions</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;jsp:include&gt;</code></td>
+<td>add the result of a page</td>
+</tr>
+<tr>
+<td><code>&lt;jsp:forward&gt;</code></td>
+<td>hand over to a page</td>
+</tr>
+<tr>
+<td><code>&lt;jsp:param&gt;</code></td>
+<td>send a parameter with it</td>
+</tr>
+<tr>
+<td><code>&lt;jsp:useBean&gt;</code></td>
+<td>find or make a JavaBean</td>
+</tr>
+<tr>
+<td><code>&lt;jsp:setProperty&gt;</code></td>
+<td>call a set method. <code>property="*"</code> fills all from the
+form</td>
+</tr>
+<tr>
+<td><code>&lt;jsp:getProperty&gt;</code></td>
+<td>call a get method and print</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Rules of useBean</strong> (Programmer 2011):</p>
+<ul>
+<li>It needs a <strong>class</strong> or a <strong>type</strong>. Only
+<code>id</code> and <code>scope</code> is wrong.</li>
+<li><strong>beanName</strong> goes with <strong>type</strong>, never
+with class.</li>
+<li>The class needs a public constructor <strong>without
+parameters</strong>.</li>
+<li>Default scope: <strong>page</strong>.</li>
+</ul>
+<p><em>Note:</em> the 2011 question asks for two correct lines. Lines 2
+and 3 are right by these rules, but this pair is not offered, so we
+answer "None of the above". RPSC published no key for that paper.</p>
+<h2 id="implicit-objects">Implicit objects</h2>
+<p>Nine objects are ready in scriptlets and expressions:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>request</code></td>
+<td><strong>HttpServletRequest</strong> (Programmer 2011)</td>
+</tr>
+<tr>
+<td><code>response</code></td>
+<td>HttpServletResponse</td>
+</tr>
+<tr>
+<td><code>out</code></td>
+<td>JspWriter</td>
+</tr>
+<tr>
+<td><code>session</code></td>
+<td><strong>HttpSession</strong> (Programmer 2011)</td>
+</tr>
+<tr>
+<td><code>application</code></td>
+<td>ServletContext</td>
+</tr>
+<tr>
+<td><code>config</code></td>
+<td>ServletConfig</td>
+</tr>
+<tr>
+<td><code>pageContext</code></td>
+<td>PageContext</td>
+</tr>
+<tr>
+<td><code>page</code></td>
+<td>Object, the servlet itself</td>
+</tr>
+<tr>
+<td><code>exception</code></td>
+<td>Throwable, only in error pages</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>pageContext gives access to all the others</strong>
+(Programmer 2011).</li>
+<li><strong><code>httpsession</code> does not exist</strong> (Programmer
+2013). The name is <code>session</code>.</li>
+</ul>
+<h2 id="scopes">Scopes</h2>
+<figure><img src="diagrams/scopes.svg" alt="The four scopes"><figcaption>The four scopes</figcaption></figure>
+<ul>
+<li>Shopping cart: <strong>session</strong>. List of countries for all:
+<strong>application</strong>.</li>
+<li><code>pageContext.findAttribute("k")</code> and <code>${k}</code>
+search from the smallest scope to the largest.</li>
+<li>A request attribute survives forward and include, but not a
+redirect.</li>
+</ul>
+<p><strong>Expression language:</strong> <code>${param.name}</code>
+prints <strong>nothing</strong> for a missing value, while
+<code>&lt;%= … %&gt;</code> prints <strong>null</strong>. In it, 10 / 4
+is <strong>2.5</strong>.</p>
+<h2 id="mvc-and-filters">MVC and filters</h2>
+<ul>
+<li><strong>Model 2 (MVC):</strong> servlet =
+<strong>controller</strong>, JSP = <strong>view</strong>, JavaBean =
+<strong>model</strong>.</li>
+<li>A <strong>filter</strong> checks or changes requests before a
+servlet, for example for a login. <code>chain.doFilter(req, res)</code>
+passes the request on. Without it the servlet is never reached.</li>
+</ul>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Life cycle</td>
+<td>init, service, destroy</td>
+</tr>
+<tr>
+<td>Called for each request</td>
+<td>service()</td>
+</tr>
+<tr>
+<td>Class to extend</td>
+<td>HttpServlet</td>
+</tr>
+<tr>
+<td>Where is getWriter()</td>
+<td>HttpServletResponse</td>
+</tr>
+<tr>
+<td>JSP becomes</td>
+<td>a servlet</td>
+</tr>
+<tr>
+<td><code>&lt;%! %&gt;</code>, <code>&lt;%= %&gt;</code>,
+<code>&lt;%@ %&gt;</code></td>
+<td>declaration, expression, directive</td>
+</tr>
+<tr>
+<td>Directives</td>
+<td>page, include, taglib</td>
+</tr>
+<tr>
+<td>Leads to all other objects</td>
+<td>pageContext</td>
+</tr>
+<tr>
+<td>Type of application</td>
+<td>ServletContext</td>
+</tr>
+<tr>
+<td>Default of session and isThreadSafe</td>
+<td>true</td>
+</tr>
+<tr>
+<td>Scopes, small to large</td>
+<td>page, request, session, application</td>
+</tr>
+<tr>
+<td>End a session</td>
+<td>invalidate()</td>
+</tr>
+<tr>
+<td>Redirect loses</td>
+<td>request attributes</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>init() and destroy() run once, service() runs for each request.</li>
+<li>A variable in <code>&lt;%! … %&gt;</code> lives on between requests.
+One in <code>&lt;% … %&gt;</code> does not.</li>
+<li>The include <strong>directive</strong> copies text at translation,
+the include <strong>action</strong> adds a result at each request.</li>
+<li>Learn the nine implicit objects with their types.</li>
+<li>forward stays on the server, sendRedirect makes the browser ask
+again.</li>
+</ul>
+</div>

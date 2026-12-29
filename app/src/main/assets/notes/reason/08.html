@@ -1,0 +1,221 @@
+<div class="chap-head"><div class="chap-num">08</div><div><div class="chap-kicker">Chapter 8</div><h1>Data sufficiency</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> You do not have to find the
+answer, only to know <strong>whether it can be found</strong>. Test each
+statement <strong>alone</strong> first, then the two
+<strong>together</strong>.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 8 questions: 3 in Programmer 2024, 3
+in ACP 2024, and 1 each in Programmer 2011 and Programmer 2013.</p>
+<h2 id="the-five-answers">The five answers</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Answer</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I alone is enough, but II is not</td>
+<td>I gives one sure answer, II does not</td>
+</tr>
+<tr>
+<td>II alone is enough, but I is not</td>
+<td>the other way round</td>
+</tr>
+<tr>
+<td>Each of I and II alone is enough</td>
+<td>both give the answer on their own</td>
+</tr>
+<tr>
+<td>Both together are needed</td>
+<td>neither alone, but the two together do</td>
+</tr>
+<tr>
+<td>Both together are still not enough</td>
+<td>even together more than one answer is left</td>
+</tr>
+</tbody>
+</table></div>
+<p>The wording differs from paper to paper. Read the five options once
+before you start.</p>
+<figure><img src="diagrams/ds-flow.svg" alt="The order in which to test the statements"><figcaption>The order in which to test the statements</figcaption></figure>
+<h2 id="rules-that-save-time">Rules that save time</h2>
+<ol type="1">
+<li><strong>Stop as soon as you know.</strong> If a statement fixes one
+value, you need not work it out.</li>
+<li><strong>A yes or no question</strong> is answered by a <strong>sure
+"no"</strong> too. "Is x odd?" is answered when x must be even.</li>
+<li><strong>Read the conditions</strong> in the question: integer,
+positive, different, whole number. They often decide.</li>
+<li><strong>The two statements never contradict each other.</strong> If
+they seem to, read them again.</li>
+<li><strong>Two unknowns need two different equations.</strong> 2x + 3y
+= 12 and 4x + 6y = 24 are the <strong>same</strong> equation, so they do
+not fix x.</li>
+<li><strong>Ratios alone never give an amount.</strong> Without one
+number in rupees, kilograms or years, only ratios can be found.</li>
+</ol>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: solving too early</strong> Do not join the two
+statements before testing each alone. If I alone is enough, the answer
+is not "both together", even though both together also work.</p>
+</blockquote>
+<h2 id="from-the-papers">From the papers</h2>
+<p><strong>What is the sum of 5 real numbers? (Programmer
+2013)</strong></p>
+<ul>
+<li>I: the product is 630. A product does not fix a sum.</li>
+<li>II: the average is 30. The sum is 5 × 30 = 150.</li>
+</ul>
+<p><strong>II alone</strong> is enough.</p>
+<p><strong>Three consecutive integers. What is the second? (Programmer
+2024)</strong></p>
+<p>Call them n − 1, n, n + 1.</p>
+<ul>
+<li>(i) The first plus the third is 22: 2n = 22, so n = 11.</li>
+<li>(ii) Three times the third plus the first plus the second is 57: 3(n
++ 1) + (n − 1) + n = 5n + 2 = 57, so n = 11.</li>
+</ul>
+<p><strong>Each alone</strong> is enough.</p>
+<p><strong>Salaries of Amit and Vikas are 4 : 5. What is Vikas's
+expenditure? (Programmer 2024)</strong></p>
+<ul>
+<li>(i) Their expenses are 5 : 6.</li>
+<li>(ii) Their savings are equal.</li>
+</ul>
+<p>Together: 4x − 5y = 5x − 6y, so x = y. That is still only a ratio,
+and no amount is given: <strong>not enough</strong>, even together.</p>
+<p><strong>Is x odd? (ACP 2024)</strong></p>
+<ul>
+<li>I: x² + x is even. But x² + x = x(x + 1) is always even, so I tells
+nothing.</li>
+<li>II: x is a prime greater than 2. Every such prime is odd.</li>
+</ul>
+<p><strong>II alone</strong> is enough.</p>
+<p><strong>60 students choose History, Hindi or both. How many choose
+History only? (ACP 2024)</strong></p>
+<ul>
+<li>I: 18 choose both. Then History only + Hindi only = 42, which is not
+enough.</li>
+<li>II: History only = Hindi only. This is not enough alone either.</li>
+</ul>
+<p>Together: 2x = 42, so x = 21. <strong>Both together</strong> are
+needed.</p>
+<h3 id="three-statements">Three statements</h3>
+<p>Some papers give three statements and ask for <strong>the
+set</strong> that is enough. Find the smallest set that works.</p>
+<p><strong>Who is the tallest of M, P, Q and R? (ACP 2024)</strong></p>
+<ul>
+<li>(I) P is taller than Q but not as tall as R, so R &gt; P &gt;
+Q.</li>
+<li>(II) R is taller than M.</li>
+</ul>
+<p>With (II), R is above everyone: <strong>(I) and (II)</strong> are
+enough. (I) and (III) leave R and M open.</p>
+<p><strong>In which direction is city C from city A? (Programmer
+2024)</strong></p>
+<ul>
+<li>I: C is north of D, and D is west of B.</li>
+<li>III: D is north-east of A.</li>
+</ul>
+<p>III puts D north-east of A, and I puts C north of D. Only <strong>I
+and III</strong> together link C with A. II does not mention A at
+all.</p>
+<h3 id="a-question-without-a-key">A question without a key</h3>
+<p><strong>Cows and hens have 60 legs in all. How many of each?</strong>
+(Programmer 2011: RPSC gave no key, so this answer is ours.)</p>
+<p>4c + 2h = 60 has many answers: 10 and 10, 5 and 20, 15 and 0. The
+data is <strong>not enough</strong>: the number of heads is missing.</p>
+<h2 id="quick-checks-by-kind">Quick checks by kind</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Kind of question</th>
+<th>Usually needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A single number</td>
+<td>one equation that fixes it</td>
+</tr>
+<tr>
+<td>Two unknowns</td>
+<td>two different equations</td>
+</tr>
+<tr>
+<td>An age</td>
+<td>ages linked to a real number of years</td>
+</tr>
+<tr>
+<td>Speed or work</td>
+<td>a distance or an amount of work, not only ratios</td>
+</tr>
+<tr>
+<td>An order of people</td>
+<td>a chain that places every person</td>
+</tr>
+<tr>
+<td>A direction</td>
+<td>a path that links the two places</td>
+</tr>
+<tr>
+<td>A code word</td>
+<td>a common word in two coded sentences</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sum of 5 numbers (Programmer 2013)</td>
+<td>II alone, the average</td>
+</tr>
+<tr>
+<td>Second of three consecutive integers (Programmer 2024)</td>
+<td>each alone</td>
+</tr>
+<tr>
+<td>Vikas's expenditure (Programmer 2024)</td>
+<td>not enough, even together</td>
+</tr>
+<tr>
+<td>Is x odd? (ACP 2024)</td>
+<td>II alone</td>
+</tr>
+<tr>
+<td>History only (ACP 2024)</td>
+<td>both together</td>
+</tr>
+<tr>
+<td>Tallest of M, P, Q, R (ACP 2024)</td>
+<td>I and II</td>
+</tr>
+<tr>
+<td>City C from A (Programmer 2024)</td>
+<td>I and III</td>
+</tr>
+<tr>
+<td>Cows and hens, 60 legs (Programmer 2011)</td>
+<td>not enough (our answer)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Test I alone, II alone, then both together. Stop as soon as you
+know.</li>
+<li>A sure "no" answers a yes or no question.</li>
+<li>The same equation written twice is still one equation.</li>
+<li>Ratios without one real amount never give an amount.</li>
+<li>Read the conditions in the question: integer, positive,
+different.</li>
+</ul>
+</div>

@@ -1,0 +1,398 @@
+<div class="chap-head"><div class="chap-num">09</div><div><div class="chap-kicker">Chapter 9</div><h1>Applets, RMI and JDBC</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> An <strong>applet</strong>
+runs in the client's browser. <strong>RMI</strong> calls a method of an
+object in another JVM. <strong>JDBC</strong> connects Java with a
+database.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 6 questions: 1 in Programmer 2011, 3
+in 2013 and 2 in 2024. All are short and ask for basic facts.</p>
+<h2 id="applets">Applets</h2>
+<p><strong>They run within a web browser and work at the client
+side</strong> (Programmer 2024). The same fact was asked in 2013: what
+loads and executes at the client side? <strong>Applet</strong>. A JSP
+runs on the server.</p>
+<ul>
+<li>Applets make <strong>graphical and interactive</strong> programs
+(Programmer 2013).</li>
+<li>They needed a Java <strong>plug-in</strong>. Modern browsers no
+longer run them, but the syllabus still has them.</li>
+<li>An applet has <strong>no main()</strong>.</li>
+</ul>
+<h3 id="life-cycle">Life cycle</h3>
+<figure><img src="diagrams/applet-life.svg" alt="Life cycle of an applet"><figcaption>Life cycle of an applet</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>When</th>
+<th>How often</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>init()</code></td>
+<td>after loading</td>
+<td>once</td>
+</tr>
+<tr>
+<td><code>start()</code></td>
+<td>after init, and when the user comes back</td>
+<td>many times</td>
+</tr>
+<tr>
+<td><code>paint(Graphics g)</code></td>
+<td>whenever it must be drawn</td>
+<td>many times</td>
+</tr>
+<tr>
+<td><code>stop()</code></td>
+<td>when the page is left</td>
+<td>many times</td>
+</tr>
+<tr>
+<td><code>destroy()</code></td>
+<td>at the end, after stop</td>
+<td>once</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>import java.applet.Applet;
+import java.awt.Graphics;
+public class Hello extends Applet {
+  public void paint(Graphics g) {
+    g.drawString(&quot;Hello&quot;, 20, 50);
+  }
+}</code></pre>
+<p>20 is x, 50 is y. The origin is the <strong>upper left</strong>
+corner, and y grows downwards.</p>
+<p>To draw again, call <strong>repaint()</strong>, never paint() itself.
+repaint() leads to update(), and update() calls paint().</p>
+<h3 id="applet-and-its-superclasses">Applet and its superclasses</h3>
+<p><strong>Object → Component → Container → Panel → Applet →
+JApplet</strong></p>
+<p>Component, Container and Panel stand in <strong>java.awt</strong>,
+JApplet in javax.swing.</p>
+<blockquote class="warn">
+<p><strong>⚠️ Doubtful official key</strong> (Programmer 2013) "Which is
+NOT true about the Applet class?" The key says: "java.awt contains some
+superclass of applet". But Panel <strong>is</strong> in java.awt, so
+this statement is true. The false statement is "Using applet we cannot
+process graphics". We answer that one.</p>
+</blockquote>
+<h3 id="in-the-web-page">In the web page</h3>
+<pre><code>&lt;applet code=&quot;Hello.class&quot; width=&quot;200&quot; height=&quot;100&quot;&gt;
+  &lt;param name=&quot;speed&quot; value=&quot;10&quot;&gt;
+&lt;/applet&gt;</code></pre>
+<ul>
+<li>Required: <strong>code, width, height</strong>.
+<code>codebase</code> gives the folder of the class.</li>
+<li><code>getParameter("speed")</code> returns the
+<strong>String</strong> "10", or null.</li>
+<li>Test without a browser: <strong>appletviewer</strong>.</li>
+</ul>
+<h3 id="security-the-sandbox">Security: the sandbox</h3>
+<p>An unsigned applet may <strong>not</strong> read or write the user's
+files, start programs, or connect to other computers. It
+<strong>may</strong> connect to the server it came from. So the
+statement "applets are not secured" is wrong (Programmer 2024).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Application</th>
+<th>Applet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>starts with main()</td>
+<td>starts with init()</td>
+</tr>
+<tr>
+<td>run by java</td>
+<td>run by the browser</td>
+</tr>
+<tr>
+<td>full rights</td>
+<td>sandbox</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="rmi-remote-method-invocation">RMI: Remote Method Invocation</h2>
+<figure><img src="diagrams/rmi.svg" alt="A remote call"><figcaption>A remote call</figcaption></figure>
+<p><strong>RMI uses TCP/IP to communicate</strong> (Programmer 2024).
+Its own protocol on top is <strong>JRMP</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stub</strong></td>
+<td>on the client, stands for the remote object</td>
+</tr>
+<tr>
+<td><strong>Skeleton</strong></td>
+<td>on the server, passes the call on. Not needed since Java 2</td>
+</tr>
+<tr>
+<td><strong>Registry</strong></td>
+<td>gives the stub for a name, port <strong>1099</strong></td>
+</tr>
+<tr>
+<td>Marshalling</td>
+<td>packs the arguments into bytes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Layers: stub and skeleton, <strong>remote reference</strong>,
+<strong>transport</strong>.</p>
+<h3 id="steps">Steps</h3>
+<p><strong>1. Remote interface.</strong> It extends
+<strong>Remote</strong>, and every method declares
+<strong>RemoteException</strong>.</p>
+<pre><code>interface Adder extends Remote {
+  int add(int a, int b) throws RemoteException;
+}</code></pre>
+<p><strong>2. Implementation.</strong> It extends
+<strong>UnicastRemoteObject</strong>. The constructor must be written,
+since it throws RemoteException.</p>
+<pre><code>class AdderImpl extends UnicastRemoteObject
+    implements Adder {
+  AdderImpl() throws RemoteException { }
+  public int add(int a, int b) { return a + b; }
+}</code></pre>
+<p><strong>3. Server:</strong>
+<code>Naming.rebind("calc", new AdderImpl());</code></p>
+<p><strong>4. Client:</strong></p>
+<pre><code>Adder a = (Adder) Naming.lookup(&quot;rmi://host/calc&quot;);
+System.out.println(a.add(4, 5));   // 9</code></pre>
+<p>In old versions <strong>rmic</strong> made the stub class. Since Java
+5 it is made at run time. The registry is started with
+<strong>rmiregistry</strong> or
+<code>LocateRegistry.createRegistry(1099)</code>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Exception</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>name taken, <code>bind()</code></td>
+<td>AlreadyBoundException</td>
+</tr>
+<tr>
+<td>name unknown, <code>lookup()</code></td>
+<td>NotBoundException</td>
+</tr>
+<tr>
+<td>argument not Serializable</td>
+<td>MarshalException</td>
+</tr>
+<tr>
+<td>network fails</td>
+<td>RemoteException</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>rebind()</code> replaces an old entry without an exception.</p>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: arguments are copies</strong> An ordinary
+Serializable object is sent as a <strong>copy</strong>. If the remote
+method changes it, the client's object stays the same. Only remote
+objects are passed by reference, as stubs.</p>
+</blockquote>
+<p><strong>Limit:</strong> both sides must normally be written in Java.
+CORBA joins different languages.</p>
+<h2 id="jdbc">JDBC</h2>
+<p>JDBC is the Java API for databases, in the package
+<strong>java.sql</strong>.</p>
+<h3 id="four-types-of-drivers">Four types of drivers</h3>
+<figure><img src="diagrams/jdbc-drivers.svg" alt="The four types of JDBC drivers"><figcaption>The four types of JDBC drivers</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Name</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>JDBC-ODBC bridge</td>
+<td>needs ODBC, removed in Java 8</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Native API</td>
+<td>needs the vendor's library</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Network protocol</td>
+<td>through a middleware server</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Thin driver</td>
+<td>pure Java, usual today</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Three-tier architecture, web server and DBMS on one machine:
+all of Types 1, 2, 3 and 4 can be used</strong> (Programmer 2011). The
+driver runs on the server, where anything can be installed. RPSC
+published no key for that paper, so this answer is ours.</p>
+<h3 id="steps-1">Steps</h3>
+<pre><code>Class.forName(&quot;com.mysql.cj.jdbc.Driver&quot;);
+Connection con = DriverManager.getConnection(
+    &quot;jdbc:mysql://localhost:3306/school&quot;, user, pw);
+Statement st = con.createStatement();
+ResultSet rs = st.executeQuery(&quot;SELECT * FROM emp&quot;);
+while (rs.next())
+  System.out.println(rs.getString(&quot;name&quot;));
+rs.close(); st.close(); con.close();</code></pre>
+<p><strong>Load driver, get connection, make statement, execute, read,
+close.</strong> Since JDBC 4 the first step is not needed.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Interface</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Statement</td>
+<td>fixed SQL</td>
+</tr>
+<tr>
+<td><strong>PreparedStatement</strong></td>
+<td>SQL with <code>?</code>, safe from SQL injection</td>
+</tr>
+<tr>
+<td><strong>CallableStatement</strong></td>
+<td>stored procedures</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>For</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>executeQuery()</code></td>
+<td>SELECT</td>
+<td>ResultSet</td>
+</tr>
+<tr>
+<td><code>executeUpdate()</code></td>
+<td>INSERT, UPDATE, DELETE, DDL</td>
+<td>number of rows</td>
+</tr>
+<tr>
+<td><code>execute()</code></td>
+<td>anything</td>
+<td>true if a ResultSet comes</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="warn">
+<p><strong>⚠️ Traps</strong></p>
+<ul>
+<li>The cursor stands <strong>before</strong> the first row. Call
+<code>next()</code> first, or an SQLException follows.</li>
+<li>Columns and question marks are counted from <strong>1</strong>.</li>
+<li><code>getInt()</code> gives <strong>0</strong> for SQL NULL. Ask
+<code>wasNull()</code>.</li>
+<li>A second query on the same Statement closes the first
+ResultSet.</li>
+</ul>
+</blockquote>
+<h3 id="transactions">Transactions</h3>
+<p><strong>Auto-commit is true</strong> at the start: each statement is
+saved at once.</p>
+<pre><code>con.setAutoCommit(false);
+// several statements
+con.commit();      // or con.rollback();</code></pre>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runs at the client side</td>
+<td>applet</td>
+</tr>
+<tr>
+<td>Applet: order of calls</td>
+<td>init, start, paint, stop, destroy</td>
+</tr>
+<tr>
+<td>Direct superclass of Applet</td>
+<td>java.awt.Panel</td>
+</tr>
+<tr>
+<td>Applet without a browser</td>
+<td>appletviewer</td>
+</tr>
+<tr>
+<td>Protocol under RMI</td>
+<td>TCP/IP (own protocol JRMP)</td>
+</tr>
+<tr>
+<td>Remote interface extends</td>
+<td>java.rmi.Remote</td>
+</tr>
+<tr>
+<td>Every remote method declares</td>
+<td>RemoteException</td>
+</tr>
+<tr>
+<td>Client side proxy</td>
+<td>stub</td>
+</tr>
+<tr>
+<td>Registry port</td>
+<td>1099</td>
+</tr>
+<tr>
+<td>Pure Java, direct driver</td>
+<td>Type 4</td>
+</tr>
+<tr>
+<td>SELECT</td>
+<td>executeQuery()</td>
+</tr>
+<tr>
+<td>INSERT, UPDATE, DELETE</td>
+<td>executeUpdate()</td>
+</tr>
+<tr>
+<td>Stored procedure</td>
+<td>CallableStatement</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Applet = client side, servlet and JSP = server side.</li>
+<li>init() and destroy() run once, start() and stop() many times.</li>
+<li>RMI: interface, implementation, bind, lookup, call.</li>
+<li>JDBC counts from 1, and the cursor starts before the first row.</li>
+<li>PreparedStatement is the answer to SQL injection.</li>
+</ul>
+</div>

@@ -1,0 +1,194 @@
+/* Print stylesheet (A4). Every colour/font is a CSS variable.
+   build_pdf.py injects the chosen theme as :root overrides — do not hard-code colours below. */
+:root {
+  /* theme colours (overridden at build time) */
+  --primary: #1b2a55;      /* darkest: cover start, banners */
+  --accent: #2b59c3;       /* main accent: h2, table headers, links */
+  --accent-2: #0f8b8d;     /* secondary accent: h3, numbers, asides */
+  --highlight: #b7791f;    /* "beyond" callouts, stars */
+  --danger: #c0392b;       /* warnings */
+  /* derived tints (also injected) */
+  --accent-soft: #eef3fc;  --accent-border: #c9d7f4;
+  --accent2-soft: #e8f6f5; --accent2-border: #bfe3e0;
+  --highlight-soft: #fdf6e7; --highlight-border: #f0dcae;
+  --danger-soft: #fdf0ee;  --danger-border: #f1c9c2;
+  /* neutrals */
+  --ink: #1d2433; --muted: #5b6478; --rule: #d9deea; --code-bg: #f5f7fb; --row-alt: #f7f9fd;
+  /* fonts */
+  --font-body: "Charter", "Iowan Old Style", Georgia, serif;
+  --font-head: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", Menlo, Consolas, monospace;
+}
+
+@page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: var(--font-body); font-size: 10.4pt; line-height: 1.5; color: var(--ink); margin: 0; background: #fff; }
+h1, h2, h3, h4, th, .cover, .toc, .chap-num, .kicker, figcaption { font-family: var(--font-head); }
+
+/* ---------- Cover ---------- */
+.cover {
+  height: 296.5mm; width: 100%; padding: 34mm 22mm 24mm;
+  background: linear-gradient(160deg, var(--primary) 0%, var(--accent) 55%, var(--accent-2) 100%);
+  color: #fff; display: flex; flex-direction: column;
+  page-break-after: always; break-after: page; position: relative; overflow: hidden;
+}
+.cover .bars { position: absolute; right: 14mm; top: 40mm; opacity: .16; }
+.cover .kicker { letter-spacing: .25em; text-transform: uppercase; font-size: 9.5pt; opacity: .85; }
+.cover h1 { font-size: 40pt; line-height: 1.05; margin: 8mm 0 4mm; font-weight: 700; }
+.cover .sub { font-size: 15pt; font-weight: 400; opacity: .92; max-width: 140mm; }
+.cover .meta { margin-top: auto; font-size: 10pt; opacity: .9; line-height: 1.7; }
+.cover .pill { display: inline-block; border: 1px solid rgba(255,255,255,.5); border-radius: 20px; padding: 1.5mm 4mm; margin: 0 2mm 2mm 0; font-size: 9pt; }
+
+/* ---------- Contents ---------- */
+.toc { page-break-after: always; break-after: page; }
+.toc h2 { font-size: 22pt; color: var(--accent); border: 0; margin: 0 0 6mm; }
+.toc ol { list-style: none; padding: 0; margin: 0; }
+.toc li { display: grid; grid-template-columns: 14mm 1fr; gap: 3mm; padding: 2.4mm 0; border-bottom: 1px solid var(--rule); }
+.toc .n { font-size: 18pt; font-weight: 700; color: var(--accent-2); line-height: 1; }
+.toc .t { font-size: 12pt; font-weight: 600; }
+.toc .d { font-size: 9.2pt; color: var(--muted); font-family: var(--font-body); }
+.toc .legend { margin-top: 5mm; font-size: 9.5pt; color: var(--muted); font-family: var(--font-body); }
+
+/* ---------- Chapters ---------- */
+section.chapter { page-break-before: always; break-before: page; }
+.chap-head {
+  border-radius: 3mm; background: linear-gradient(120deg, var(--primary), var(--accent) 70%, var(--accent-2));
+  color: #fff; padding: 7mm 8mm; margin-bottom: 6mm; display: flex; align-items: center; gap: 6mm;
+}
+.chap-num { font-size: 34pt; font-weight: 700; line-height: 1; opacity: .9; }
+.chap-head h1 { font-size: 21pt; margin: 0; color: #fff; line-height: 1.15; }
+.chap-head .chap-kicker { font-size: 8.5pt; letter-spacing: .2em; text-transform: uppercase; opacity: .8; font-family: var(--font-head); }
+
+h2 { font-size: 14.5pt; color: var(--accent); margin: 7mm 0 2.5mm; padding-bottom: 1.2mm;
+  border-bottom: 2px solid var(--accent-soft); break-after: avoid; page-break-after: avoid; }
+h3 { font-size: 11.8pt; color: var(--accent-2); margin: 5mm 0 2mm; break-after: avoid; page-break-after: avoid; }
+h4 { font-size: 10.6pt; margin: 4mm 0 1.5mm; break-after: avoid; }
+p { margin: 0 0 2.4mm; orphans: 3; widows: 3; }
+ul, ol { margin: 0 0 2.6mm; padding-left: 5.5mm; }
+li { margin: .6mm 0; }
+li::marker { color: var(--accent-2); }
+strong { color: var(--ink); }
+hr { border: 0; border-top: 1px dashed var(--rule); margin: 5mm 0; }
+a { color: var(--accent); text-decoration: none; }
+
+/* ---------- Tables ---------- */
+table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 2mm 0 4mm; font-size: 8.7pt; line-height: 1.35;
+  border: 1px solid var(--rule); border-radius: 2mm; overflow: hidden; break-inside: auto; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+th { background: var(--accent); color: #fff; text-align: left; font-weight: 600; padding: 1.8mm 2.2mm; font-size: 8.6pt; }
+td { padding: 1.6mm 2.2mm; border-top: 1px solid var(--rule); vertical-align: top; }
+tbody tr:nth-child(even) td { background: var(--row-alt); }
+td code, th code { font-size: 8pt; }
+
+/* ---------- Code ---------- */
+code { font-family: var(--font-mono); font-size: 8.6pt; background: var(--code-bg); padding: .2mm 1mm; border-radius: 1mm; color: var(--primary); }
+pre { background: var(--code-bg); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 2mm;
+  padding: 2.6mm 3.2mm; margin: 2mm 0 3.5mm; white-space: pre-wrap; word-break: break-word; font-size: 8.1pt; line-height: 1.42;
+  break-inside: avoid; page-break-inside: avoid; }
+pre code { background: none; padding: 0; font-size: inherit; }
+pre.long { break-inside: auto; page-break-inside: auto; }
+
+/* ---------- Callouts (class chosen by the first emoji in the blockquote) ---------- */
+blockquote { margin: 3mm 0 4mm; padding: 3mm 4mm 1.5mm; background: var(--accent2-soft);
+  border: 1px solid var(--accent2-border); border-left: 4px solid var(--accent-2); border-radius: 2mm; font-size: 9.6pt; }
+blockquote.beyond { background: var(--highlight-soft); border-color: var(--highlight-border); border-left-color: var(--highlight); }
+blockquote.beyond > p:first-child strong:first-child { color: var(--highlight); }
+blockquote.idea { background: var(--accent-soft); border-color: var(--accent-border); border-left: 5px solid var(--accent);
+  font-size: 10.6pt; line-height: 1.55; padding: 4mm 5mm 2.5mm; margin: 0 0 5mm; }
+blockquote.idea > p:first-child strong:first-child { color: var(--accent); font-size: 11.5pt; display: block; margin-bottom: 1mm; }
+blockquote.warn { background: var(--danger-soft); border-color: var(--danger-border); border-left: 4px solid var(--danger); }
+blockquote.warn > p:first-child strong:first-child { color: var(--danger); }
+blockquote pre { background: #fff; }
+blockquote table td { background: #fff; }
+
+/* ---------- Figures ---------- */
+figure { margin: 4mm 0 5mm; padding: 3mm 3mm 2mm; border: 1px solid var(--rule); border-radius: 3mm; background: #fff;
+  break-inside: avoid; page-break-inside: avoid; text-align: center; }
+figure img { width: 100%; height: auto; display: block; }
+figcaption { font-size: 8.6pt; color: var(--muted); margin-top: 2mm; letter-spacing: .02em; }
+figcaption::before { content: "Figure · "; font-weight: 600; color: var(--accent-2); }
+
+/* ---------- Key takeaways ---------- */
+.takeaways { background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: 3mm;
+  padding: 3.5mm 5mm 2mm; margin-top: 6mm; break-inside: avoid; page-break-inside: avoid; }
+.takeaways h3 { margin-top: 0; color: var(--accent); }
+.takeaways h3::before { content: "★ "; color: var(--highlight); }
+
+/* ===== Mobile + Hindi overrides ===== */
+@font-face{font-family:'NSer';font-weight:400;src:url('file:///Users/B0296099/Documents/Learning/CET-college/Notes/13-New-Question-Formats/source/fonts/noto-serif-devanagari-devanagari-500-normal.woff2') format('woff2');}
+@font-face{font-family:'NSer';font-weight:700;src:url('file:///Users/B0296099/Documents/Learning/CET-college/Notes/13-New-Question-Formats/source/fonts/noto-serif-devanagari-devanagari-700-normal.woff2') format('woff2');}
+@font-face{font-family:'NSans';font-weight:400;src:url('file:///Users/B0296099/Documents/Learning/CET-college/Notes/13-New-Question-Formats/source/fonts/noto-sans-devanagari-devanagari-500-normal.woff2') format('woff2');}
+@font-face{font-family:'NSans';font-weight:700;src:url('file:///Users/B0296099/Documents/Learning/CET-college/Notes/13-New-Question-Formats/source/fonts/noto-sans-devanagari-devanagari-700-normal.woff2') format('woff2');}
+@font-face{font-family:'NSans';font-weight:400;src:url('file:///Users/B0296099/Documents/Learning/CET-college/Notes/13-New-Question-Formats/source/fonts/noto-sans-devanagari-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF;}
+@font-face{font-family:'NSans';font-weight:700;src:url('file:///Users/B0296099/Documents/Learning/CET-college/Notes/13-New-Question-Formats/source/fonts/noto-sans-devanagari-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF;}
+:root { --font-body: 'NSer', 'FreeSerif', serif; --font-head: 'NSans', 'FreeSans', sans-serif; --font-mono: 'FreeMono', monospace; }
+@page { size: 100mm 185mm; margin: 6mm 5mm 12mm 5mm; }
+body { font-size: 10.4pt; line-height: 1.58; }
+.cover { height: 184.5mm; padding: 16mm 8mm 10mm; }
+.cover .bars { right: 2mm; top: 10mm; transform: scale(.55); transform-origin: top right; }
+.cover h1 { font-size: 22pt; line-height: 1.25; margin: 5mm 0 3mm; }
+.cover .sub { font-size: 10.5pt; max-width: none; line-height: 1.5; }
+.cover .kicker { font-size: 7.5pt; letter-spacing: .12em; }
+.cover .pill { font-size: 7.5pt; padding: 1mm 2.6mm; margin: 0 1.5mm 1.5mm 0; }
+.cover .meta { font-size: 7.8pt; line-height: 1.6; }
+.toc h2 { font-size: 15pt; margin-bottom: 3mm; }
+.toc li { grid-template-columns: 9mm 1fr; gap: 2mm; padding: 1.5mm 0; }
+.toc .n { font-size: 12pt; }
+.toc .t { font-size: 9.6pt; }
+.toc .d { font-size: 7.6pt; line-height: 1.35; }
+.toc .legend { font-size: 7.8pt; margin-top: 3mm; }
+.chap-head { padding: 3.5mm 4mm; gap: 3mm; margin-bottom: 4mm; border-radius: 2.5mm; }
+.chap-num { font-size: 20pt; }
+.chap-head h1 { font-size: 13.5pt; line-height: 1.3; }
+.chap-head .chap-kicker { font-size: 7pt; letter-spacing: .1em; }
+h2 { font-size: 12.2pt; margin: 5mm 0 2mm; }
+h3 { font-size: 10.8pt; margin: 4mm 0 1.5mm; }
+ul, ol { padding-left: 4.5mm; }
+table { font-size: 8.5pt; margin: 1.5mm 0 3mm; }
+th { font-size: 8.4pt; padding: 1.3mm 1.6mm; }
+td { padding: 1.2mm 1.6mm; }
+blockquote { font-size: 9.5pt; padding: 2.2mm 3mm 1mm; margin: 2.5mm 0 3mm; }
+blockquote.idea { font-size: 10pt; padding: 2.6mm 3.2mm 1.4mm; margin-bottom: 4mm; }
+blockquote.idea > p:first-child strong:first-child { font-size: 10.6pt; }
+figure { margin: 3mm 0 4mm; padding: 1.5mm 1.5mm 1mm; border-radius: 2mm; }
+figcaption { font-size: 7.8pt; }
+figcaption::before { content: "Figure · "; }
+.takeaways { padding: 2.6mm 3.4mm 1.4mm; margin-top: 4mm; }
+.cover .bars { top: auto; bottom: 26mm; right: 4mm; }
+.toc h2 { font-size: 13.5pt; margin-bottom: 2mm; }
+.toc li { padding: 0.9mm 0; }
+.toc .t { font-size: 9pt; line-height: 1.3; }
+.toc .d { font-size: 7pt; line-height: 1.25; }
+.toc .n { font-size: 10.5pt; }
+.toc .legend { font-size: 7pt; margin-top: 2mm; line-height: 1.4; }
+@font-face{font-family:'NSer';font-weight:400;src:url('file:///Users/B0296099/Documents/Learning/CET-college/Notes/13-New-Question-Formats/source/fonts/noto-serif-devanagari-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D;}
+@font-face{font-family:'NSer';font-weight:700;src:url('file:///Users/B0296099/Documents/Learning/CET-college/Notes/13-New-Question-Formats/source/fonts/noto-serif-devanagari-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D;}
+td code { background: none; padding: 0; color: inherit; font-family: var(--font-head); font-size: 8.5pt; }
+
+/* New-formats guide additions */
+.qcard{border:1px solid var(--rule);border-radius:2mm;padding:2.4mm 3mm 1.2mm;margin:2mm 0 3mm;background:#fff;break-inside:avoid;page-break-inside:avoid;}
+blockquote{break-inside:avoid;page-break-inside:avoid;}
+
+/* ===== In-app reader (phone screen) — appended after the PDFs' stylesheet by tools/pack_notes.py =====
+   The PDF page was 100mm wide (≈378 CSS px), close to a phone's ≈360–412 px, so the print sizes are kept and
+   only the page frame changes: no page breaks, the page margins become body padding. */
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; padding: 4.5mm 4.5mm 2mm; background: #fff; }
+section.chapter { break-before: auto; page-break-before: auto; }
+.chap-head { margin-top: 0; }
+
+/* a wide table scrolls sideways inside the page instead of squeezing every column */
+.tw { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1.5mm 0 3mm; border-radius: 2mm; }
+.tw table { margin: 0; min-width: 100%; }
+img { max-width: 100%; height: auto; }
+
+/* end of chapter: practise its questions, go on to the next chapter */
+.end { margin: 7mm 0 3mm; padding-top: 4mm; border-top: 1px solid var(--rule); }
+.end a { display: block; text-align: center; font-family: var(--font-head); font-weight: 700; font-size: 11pt;
+  line-height: 1.35; padding: 3.2mm 4mm; border-radius: 2.5mm; border: 1.5px solid var(--accent); color: var(--accent);
+  margin-bottom: 2.5mm; }
+.end a.go { background: var(--accent); color: #fff; }
+.end a:active { opacity: .75; }
+.missing { font-family: var(--font-head); color: var(--danger); padding: 6mm 0; }

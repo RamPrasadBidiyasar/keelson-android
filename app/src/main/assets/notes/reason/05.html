@@ -1,0 +1,365 @@
+<div class="chap-head"><div class="chap-num">05</div><div><div class="chap-kicker">Chapter 5</div><h1>Numbers, percentages, ratios and averages</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> Most of these questions are
+<strong>one equation</strong>. Name the unknown, write what the question
+says as an equation, and check the answer against the question.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 8 questions: 3 in Programmer 2013, 2
+in ACP 2014, and 1 each in Programmer 2011, Programmer 2024 and ACP
+2024. Two of them were cancelled.</p>
+<h2 id="kinds-of-numbers">Kinds of numbers</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Meaning</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Natural</td>
+<td>counting numbers</td>
+<td>1, 2, 3 …</td>
+</tr>
+<tr>
+<td>Whole</td>
+<td>natural numbers and 0</td>
+<td>0, 1, 2 …</td>
+</tr>
+<tr>
+<td>Integers</td>
+<td>whole numbers and their negatives</td>
+<td>−2, 0, 5</td>
+</tr>
+<tr>
+<td>Rational</td>
+<td>p ⁄ q with q ≠ 0</td>
+<td>½, 0.75, 0.333…</td>
+</tr>
+<tr>
+<td>Irrational</td>
+<td>cannot be written as p ⁄ q</td>
+<td>√2, π</td>
+</tr>
+<tr>
+<td>Prime</td>
+<td>exactly two divisors</td>
+<td>2, 3, 5, 7, 11</td>
+</tr>
+<tr>
+<td>Co-prime</td>
+<td>HCF is 1</td>
+<td>8 and 15</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>1</strong> is neither prime nor composite.
+<strong>2</strong> is the only even prime.</li>
+<li>There are <strong>15 primes</strong> below 50: 2, 3, 5, 7, 11, 13,
+17, 19, 23, 29, 31, 37, 41, 43, 47.</li>
+</ul>
+<p><strong>From the papers (Programmer 2013):</strong> <em>the remainder
+when a prime greater than 6 is divided by 6.</em> Remainders 0, 2 and 4
+give an even number, and 3 gives a multiple of 3. So it is <strong>1 or
+5</strong>. In general, every prime above 3 has the form <strong>6k ±
+1</strong>.</p>
+<h3 id="divisibility">Divisibility</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>By</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2, 5, 10</td>
+<td>last digit</td>
+</tr>
+<tr>
+<td>4</td>
+<td>last two digits divisible by 4</td>
+</tr>
+<tr>
+<td>8</td>
+<td>last three digits divisible by 8</td>
+</tr>
+<tr>
+<td>3, 9</td>
+<td>sum of the digits divisible by 3 or 9</td>
+</tr>
+<tr>
+<td>6</td>
+<td>by 2 and by 3</td>
+</tr>
+<tr>
+<td>11</td>
+<td>(sum of odd places) − (sum of even places) is 0 or a multiple of
+11</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Is 918082 divisible by 11?</em> (9 + 8 + 8) − (1 + 0 + 2) = 25 −
+3 = 22, so yes.</p>
+<h3 id="hcf-lcm-and-divisors">HCF, LCM and divisors</h3>
+<ul>
+<li><strong>HCF × LCM = the product</strong> of two numbers.</li>
+<li>Bells that ring every 6, 8 and 12 minutes ring together again after
+LCM = <strong>24</strong> minutes.</li>
+<li><strong>Number of divisors:</strong> write the number as primes, add
+1 to each power and multiply. 360 = 2³ × 3² × 5, so it has 4 × 3 × 2 =
+<strong>24</strong> divisors.</li>
+</ul>
+<h3 id="unit-digits-and-counting-digits">Unit digits and counting
+digits</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Last digit</th>
+<th>Cycle of powers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>2, 4, 8, 6</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3, 9, 7, 1</td>
+</tr>
+<tr>
+<td>7</td>
+<td>7, 9, 3, 1</td>
+</tr>
+<tr>
+<td>8</td>
+<td>8, 4, 2, 6</td>
+</tr>
+<tr>
+<td>4 / 9</td>
+<td>4, 6 / 9, 1</td>
+</tr>
+<tr>
+<td>0, 1, 5, 6</td>
+<td>stay the same</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Unit digit of 2⁵⁰:</em> 50 leaves remainder 2 when divided by 4,
+so it is the second of the cycle: <strong>4</strong>.</p>
+<p><strong>From the papers (Programmer 2013):</strong> <em>how many
+numbers between 300 and 500 have the digit 4 exactly once?</em></p>
+<ul>
+<li>From 301 to 399 the 4 must be the tens or the units digit: 9 + 9 =
+18.</li>
+<li>From 400 to 499 the 4 is in front, and the other two digits are not
+4: 9 × 9 = 81.</li>
+</ul>
+<p>Total: <strong>99</strong>.</p>
+<p><strong>Sums to remember:</strong> 1 + 2 + … + n = n(n + 1) ÷ 2 (the
+first 20 make 210). The first n odd numbers add up to n².</p>
+<h2 id="simplification">Simplification</h2>
+<ul>
+<li>Work in the order <strong>BODMAS</strong>.</li>
+<li>(a + b)² = a² + 2ab + b², and a² − b² = (a + b)(a − b).</li>
+<li>If x + 1⁄x = 4, then x² + 1⁄x² = 4² − 2 = <strong>14</strong>.</li>
+<li>√(3 + 2√2) = √2 + 1, because (√2 + 1)² = 2 + 2√2 + 1.</li>
+<li>125^(2/3) = (cube root of 125)² = 5² = <strong>25</strong>.</li>
+<li>√0.0009 = <strong>0.03</strong>. Count the decimal places: they
+halve under a square root.</li>
+</ul>
+<h2 id="percentage">Percentage</h2>
+<p><strong>From the papers (Programmer 2013):</strong> if P = x% of y
+and Q = y% of x, then <strong>P = Q</strong>. Both are xy ⁄ 100. So 30%
+of 70 and 70% of 30 are both 21.</p>
+<figure><img src="diagrams/percent-change.svg" alt="Two changes in a row"><figcaption>Two changes in a row</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two changes a% and b%</td>
+<td>net a + b + ab ⁄ 100</td>
+</tr>
+<tr>
+<td>Price up r%, keep spending the same</td>
+<td>cut use by r ⁄ (100 + r) × 100%</td>
+</tr>
+<tr>
+<td>A is r% more than B</td>
+<td>B is r ⁄ (100 + r) × 100% less than A</td>
+</tr>
+<tr>
+<td>Growth for n years</td>
+<td>P × (1 + r ⁄ 100)ⁿ</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Sugar costs 25% more: cut use by 25 ⁄ 125 =
+<strong>20%</strong>.</li>
+<li>A town of 50,000 grows 10% a year: after 2 years it has 50,000 × 1.1
+× 1.1 = <strong>60,500</strong>.</li>
+<li><strong>Pass mark:</strong> 40% is needed, a student gets 52 and
+fails by 28. So 80 marks are 40%, and the maximum is
+<strong>200</strong>.</li>
+<li><strong>Election:</strong> the winner gets 60% and wins by 1,200.
+The gap of 20% is 1,200 votes, so <strong>6,000</strong> votes were
+cast.</li>
+</ul>
+<h2 id="profit-loss-and-discount">Profit, loss and discount</h2>
+<ul>
+<li><strong>Profit and loss</strong> are per cent of the <strong>cost
+price</strong>. <strong>Discount</strong> is per cent of the
+<strong>marked price</strong>.</li>
+<li>Marked 20% above cost and sold at 10% discount: 1.2 × 0.9 = 1.08, a
+<strong>profit of 8%</strong>.</li>
+<li><strong>False weight:</strong> a shop gives 900 g for 1 kg at cost
+price. It gains 100 on 900, that is <strong>11.11%</strong>.</li>
+<li><strong>Two items at the same price,</strong> one with r% profit and
+one with r% loss, always give an overall <strong>loss of r² ⁄ 100
+%</strong>. At 10% that is a 1% loss.</li>
+<li><em>Selling at 720 gives a 10% loss.</em> The cost is 720 ÷ 0.9 =
+800. For a 10% gain, sell at <strong>880</strong>.</li>
+</ul>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: the base of the per cent</strong> A 10% loss
+followed by a 10% gain does <strong>not</strong> bring you back. Each
+per cent is taken of a different amount.</p>
+</blockquote>
+<h2 id="ratio-and-proportion">Ratio and proportion</h2>
+<ul>
+<li><strong>Joining ratios:</strong> A : B = 2 : 3 and B : C = 4 : 5.
+Make B the same: 8 : 12 : 15. So A : C = <strong>8 : 15</strong>.</li>
+<li><strong>Dividing:</strong> 1,200 rupees in the ratio 3 : 5 gives B 5
+⁄ 8 × 1,200 = <strong>750</strong>.</li>
+<li><strong>Fourth proportional</strong> of a, b, c: x = bc ⁄ a. For 4,
+9, 12 it is 9 × 12 ÷ 4 = <strong>27</strong>.</li>
+<li><strong>Mean proportional</strong> of a and b: √(ab). For 9 and 16
+it is <strong>12</strong>.</li>
+<li><strong>Partnership:</strong> profit is shared in the ratio capital
+× time.</li>
+</ul>
+<h2 id="mixtures">Mixtures</h2>
+<figure><img src="diagrams/alligation.svg" alt="Alligation: the mean price gives the ratio"><figcaption>Alligation: the mean price gives the ratio</figcaption></figure>
+<ul>
+<li><strong>Alligation:</strong> cheaper : dearer = (dearer − mean) :
+(mean − cheaper).</li>
+<li><strong>Replacing part of a mixture n times:</strong> what is left =
+V × (1 − x ⁄ V)ⁿ. Take 6 litres from 60 litres of milk and fill with
+water, twice: 60 × 0.9 × 0.9 = <strong>48.6</strong> litres of
+milk.</li>
+<li><strong>Changing a ratio by adding water:</strong> 40 litres of milk
+and water at 3 : 1 hold 30 litres of milk and 10 of water. For 2 : 1 the
+water must be 15 litres, so <strong>5 litres</strong> are added. The
+milk does not change, so start from it.</li>
+</ul>
+<h2 id="average">Average</h2>
+<ul>
+<li><strong>Average = sum ÷ count.</strong> Work with
+<strong>sums</strong>: they are easier to change.</li>
+<li><em>30 students average 14 years. With the teacher the average is
+15.</em> The teacher is 31 × 15 − 30 × 14 = 465 − 420 =
+<strong>45</strong>.</li>
+<li><em>A batsman scores 80 in his 11th innings and raises his average
+by 3.</em> With the new average x: 10(x − 3) + 80 = 11x, so x =
+<strong>50</strong>.</li>
+</ul>
+<p><strong>From the papers (ACP 2024):</strong> <em>8 shooters. One
+scored 88. If he had scored 94, the average would have been 84.</em>
+That total would be 8 × 84 = 672. He scored 6 less, so the team scored
+<strong>666</strong>.</p>
+<h2 id="equations-and-number-puzzles">Equations and number puzzles</h2>
+<p><strong>Programmer 2011</strong> (RPSC gave no key, so this answer is
+ours): <em>a number is smaller than its 4⁄3 by 17.</em> Then 4x ⁄ 3 − x
+= x ⁄ 3 = 17, so the number is <strong>51</strong>. Check: 4⁄3 of 51 is
+68, which is 17 more.</p>
+<p><strong>Programmer 2024:</strong> <em>a positive number plus its
+reciprocal is twice the number minus its reciprocal.</em> x + 1⁄x = 2x −
+2⁄x gives 3⁄x = x, so x² = 3 and x = <strong>√3</strong>.</p>
+<ul>
+<li><strong>Consecutive numbers:</strong> call them n − 1, n, n + 1.
+Three consecutive even numbers adding to 78 are 24, 26, 28: the largest
+is <strong>28</strong>.</li>
+<li><strong>Ages:</strong> A is twice as old as B, and five years ago A
+was three times as old. 2B − 5 = 3(B − 5) gives B = 10, so <strong>A is
+20</strong>.</li>
+</ul>
+<h2 id="cancelled-in-acp-2014">Cancelled in ACP 2014</h2>
+<ul>
+<li><strong>Binary subtraction:</strong> A − B = A + (2's complement of
+B) = A + (1's complement of B) + 1. The statement that adds <strong>one
+more 1</strong> to the 2's complement is the incorrect one.</li>
+<li><strong>Domain of f(x) + g(x):</strong> x must lie in both domains,
+so it is <strong>A ∩ B</strong>.</li>
+</ul>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prime &gt; 6 divided by 6 (Programmer 2013)</td>
+<td>remainder 1 or 5</td>
+</tr>
+<tr>
+<td>300 to 500 with one 4 (Programmer 2013)</td>
+<td>99</td>
+</tr>
+<tr>
+<td>x% of y and y% of x (Programmer 2013)</td>
+<td>equal</td>
+</tr>
+<tr>
+<td>Number 17 below its 4⁄3 (Programmer 2011)</td>
+<td>51 (our answer)</td>
+</tr>
+<tr>
+<td>x + 1⁄x = 2(x − 1⁄x) (Programmer 2024)</td>
+<td>√3</td>
+</tr>
+<tr>
+<td>Team of 8 shooters (ACP 2024)</td>
+<td>666</td>
+</tr>
+<tr>
+<td>Two changes a% and b%</td>
+<td>a + b + ab ⁄ 100</td>
+</tr>
+<tr>
+<td>Same price, ±r%</td>
+<td>loss r² ⁄ 100 %</td>
+</tr>
+<tr>
+<td>Divisors of 2ᵃ 3ᵇ 5ᶜ</td>
+<td>(a + 1)(b + 1)(c + 1)</td>
+</tr>
+<tr>
+<td>HCF × LCM</td>
+<td>product of the two numbers</td>
+</tr>
+<tr>
+<td>Domain of f + g</td>
+<td>A ∩ B</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Name the unknown and write one equation.</li>
+<li>Profit is on cost, discount on the marked price.</li>
+<li>Two changes in a row: a + b + ab ⁄ 100.</li>
+<li>Work with sums when an average changes.</li>
+<li>In mixtures, the part that does not change is the one to start
+from.</li>
+</ul>
+</div>

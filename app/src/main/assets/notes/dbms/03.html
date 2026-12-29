@@ -1,0 +1,378 @@
+<div class="chap-head"><div class="chap-num">03</div><div><div class="chap-kicker">Chapter 3</div><h1>The relational model, keys and constraints</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> Data is kept in tables.
+<strong>Keys</strong> tell rows apart, <strong>foreign keys</strong>
+link tables, and <strong>constraints</strong> keep wrong data out.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 19 questions, with 4 in Programmer
+2024 and 2 in ACP 2024. Counting super keys, degree and cardinality, and
+what happens when a parent row is deleted are the favourites.</p>
+<h2 id="the-words">The words</h2>
+<figure><img src="diagrams/relation.svg" alt="A relation and the names of its parts"><figcaption>A relation and the names of its parts</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Formal word</th>
+<th>Everyday word</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Relation</strong></td>
+<td>Table</td>
+</tr>
+<tr>
+<td><strong>Tuple</strong></td>
+<td>Row, record</td>
+</tr>
+<tr>
+<td><strong>Attribute</strong></td>
+<td>Column, field</td>
+</tr>
+<tr>
+<td><strong>Domain</strong></td>
+<td>Set of allowed values</td>
+</tr>
+<tr>
+<td><strong>Degree</strong> (arity)</td>
+<td>Number of <strong>columns</strong></td>
+</tr>
+<tr>
+<td><strong>Cardinality</strong></td>
+<td>Number of <strong>rows</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>A table with 5000 rows and 10 columns has cardinality
+<strong>5000</strong> and degree <strong>10</strong> (Programmer
+2024).</p>
+<blockquote class="warn">
+<p><strong>⚠️ The word "cardinality" has two meanings</strong> In a
+<strong>table</strong> it is the number of rows. In an <strong>E-R
+diagram</strong> it is how many entities one entity can be linked
+to.</p>
+</blockquote>
+<h3 id="properties-of-a-relation">Properties of a relation</h3>
+<p>A relation is a <strong>subset of the Cartesian product of its
+domains</strong>, that is a <strong>set</strong> of tuples. So:</p>
+<ul>
+<li>no two tuples are the same;</li>
+<li>the order of tuples has no meaning;</li>
+<li>each value is <strong>atomic</strong> (first normal form);</li>
+<li>attribute names are distinct.</li>
+</ul>
+<p><strong>SQL tables are looser:</strong> without a key they may hold
+duplicate rows. The <strong>nested relational model</strong> allows
+non-atomic domains (Programmer 2013).</p>
+<p>With domains of 4 and 5 values, R(A, B) can have at most 4 × 5 = 20
+tuples.</p>
+<h2 id="keys">Keys</h2>
+<figure><img src="diagrams/keys.svg" alt="How super keys, candidate keys, the primary key and alternate keys fit together"><figcaption>How super keys, candidate keys, the primary key and alternate keys fit together</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Super key</strong></td>
+<td>Any set of attributes that is unique, even with extras</td>
+</tr>
+<tr>
+<td><strong>Candidate key</strong></td>
+<td>A super key with nothing to remove (minimal)</td>
+</tr>
+<tr>
+<td><strong>Primary key</strong></td>
+<td>The candidate key that is chosen; only one</td>
+</tr>
+<tr>
+<td><strong>Alternate key</strong></td>
+<td>The candidate keys left over</td>
+</tr>
+<tr>
+<td><strong>Foreign key</strong></td>
+<td>Refers to a key of another table, or of the same table</td>
+</tr>
+<tr>
+<td><strong>Composite key</strong></td>
+<td>Two or more attributes</td>
+</tr>
+<tr>
+<td><strong>Surrogate key</strong></td>
+<td>A system-made number with no business meaning</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Every candidate key is a super key. The reverse is not true.</li>
+<li>A primary key in one table and a foreign key in another together
+make a <strong>parent-child relationship</strong> between the tables
+(Programmer 2013).</li>
+<li>An attribute that is in <strong>some</strong> candidate key is
+<strong>prime</strong>.</li>
+<li>A key is a rule about <strong>all</strong> possible data. The rows
+you see can <strong>disprove</strong> a key, but never prove it.</li>
+</ul>
+<blockquote class="warn">
+<p><strong>⚠️ Asked in 2011</strong> A joint bank account can belong to
+two students, so <em>account number</em> is <strong>not</strong> a
+candidate key of STUDENT.</p>
+</blockquote>
+<h3 id="counting-super-keys">Counting super keys</h3>
+<p>A super key must contain a candidate key. Every other attribute is
+free: in or out.</p>
+<p><strong>One candidate key</strong> with <em>k</em> of <em>n</em>
+attributes gives <strong>2^(n − k)</strong> super keys.</p>
+<p><em>R(A, B, C), only key B:</em> 2^(3 − 1) = <strong>4</strong>
+(Programmer 2024). They are B, AB, BC, ABC.</p>
+<p><strong>Two candidate keys:</strong> add, then subtract what was
+counted twice.</p>
+<p><em>R(A, B, C, D, E), keys {A} and {B, C}:</em></p>
+<ol type="1">
+<li>With A: 2^4 = 16</li>
+<li>With B, C: 2^3 = 8</li>
+<li>With A, B, C: 2^2 = 4, counted twice</li>
+<li>16 + 8 − 4 = <strong>20</strong></li>
+</ol>
+<p><strong>Every single attribute is a key:</strong> 2^n − 1.</p>
+<p><strong>Most candidate keys possible</strong> with <em>n</em>
+attributes: take all sets of half the size. For n = 4 it is C(4, 2) = 6,
+and for n = 5 it is C(5, 2) = 10.</p>
+<h2 id="integrity-constraints">Integrity constraints</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Constraint</th>
+<th>Rule</th>
+<th>In SQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Domain</strong></td>
+<td>Right type, right limits, atomic</td>
+<td>data type, <code>CHECK</code>, <code>NOT NULL</code></td>
+</tr>
+<tr>
+<td><strong>Key</strong></td>
+<td>No duplicates</td>
+<td><code>UNIQUE</code>, <code>PRIMARY KEY</code></td>
+</tr>
+<tr>
+<td><strong>Entity integrity</strong></td>
+<td>No part of the primary key is null</td>
+<td><code>PRIMARY KEY</code></td>
+</tr>
+<tr>
+<td><strong>Referential integrity</strong></td>
+<td>A foreign key is null or matches an existing key</td>
+<td><code>FOREIGN KEY</code>, <code>REFERENCES</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The constraint that rules out <strong>composite and
+multivalued</strong> attributes is the <strong>domain</strong>
+constraint (Programmer 2024).</li>
+<li>"Salary may not be more than 6000" is an <strong>integrity
+constraint</strong> (Programmer 2013). In SQL, use
+<strong>CHECK</strong>.</li>
+<li>"Salary may not decrease" compares two states, so it is a
+<strong>transition</strong> constraint. A trigger is used.</li>
+<li><code>NOT NULL</code> is written at <strong>column</strong> level. A
+composite primary key needs <strong>table</strong> level.</li>
+</ul>
+<h3 id="primary-key-and-unique">PRIMARY KEY and UNIQUE</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>PRIMARY KEY</th>
+<th>UNIQUE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How many in a table</td>
+<td>One</td>
+<td>Many</td>
+</tr>
+<tr>
+<td>Nulls</td>
+<td>Never</td>
+<td>Allowed</td>
+</tr>
+<tr>
+<td>Duplicates</td>
+<td>Refused</td>
+<td>Refused</td>
+</tr>
+</tbody>
+</table></div>
+<p>In PostgreSQL, two rows with NULL in a UNIQUE column are both
+accepted, because nulls are not equal to each other. SQL Server allows
+only one.</p>
+<h2 id="referential-integrity-in-action">Referential integrity in
+action</h2>
+<figure><img src="diagrams/referential.svg" alt="What happens to child rows when a parent row is deleted"><figcaption>What happens to child rows when a parent row is deleted</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Can it break a reference?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Insert in the <strong>child</strong></td>
+<td>Yes, if the parent is missing</td>
+</tr>
+<tr>
+<td>Delete from the <strong>parent</strong></td>
+<td>Yes, if children exist</td>
+</tr>
+<tr>
+<td>Change the foreign key in the child</td>
+<td>Yes; the new value must be null or exist</td>
+</tr>
+<tr>
+<td>Insert in the parent, delete from the child</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>When a parent row is deleted</strong>, these are valid:
+refuse it, delete the child rows, or set their foreign keys to null or
+to a default. <strong>Doing nothing is not valid</strong> (Programmer
+2013).</p>
+<p>A foreign key may have <strong>duplicates</strong> and may be
+<strong>null</strong>, unless <code>NOT NULL</code> is added.</p>
+<h3 id="worked-example-cascade-on-one-table">Worked example: cascade on
+one table</h3>
+<p>R(a, c), where c refers to a, with <code>ON DELETE CASCADE</code>.
+Rows: (11, 14), (12, 11), (13, 11), (14, 14), (15, 13), (16, 12), (17,
+14). Delete a = 11.</p>
+<ol type="1">
+<li>Rows that refer to 11: <strong>12, 13</strong></li>
+<li>Rows that refer to 12 or 13: <strong>16, 15</strong></li>
+<li>Nothing refers to 15 or 16. Stop.</li>
+<li>Left: 14 and 17. Row 14 is the <em>parent</em> of 11, so it
+stays.</li>
+</ol>
+<p>We ran this in PostgreSQL 14 with the same result.</p>
+<h3 id="which-operations-can-break-what">Which operations can break
+what?</h3>
+<p><strong>Insert</strong> can break all four kinds of constraint.
+<strong>Delete</strong> can break only referential integrity.
+<strong>Update</strong> of an ordinary column can break only domain
+rules.</p>
+<h2 id="null-values">Null values</h2>
+<ul>
+<li><code>NULL = NULL</code> gives <strong>unknown</strong>, not true.
+Use <code>IS NULL</code>.</li>
+<li>A <code>CHECK</code> fails only when it is <strong>false</strong>.
+For a null value it is unknown, so the row is
+<strong>accepted</strong>.</li>
+<li>Null is not zero and not a blank.</li>
+</ul>
+<h2 id="data-types">Data types</h2>
+<ul>
+<li><strong>Primitive</strong> types are single values: integer, real,
+character, date, Boolean.</li>
+<li><strong>Composite</strong> types are built from others: record,
+array, structured address.</li>
+<li><code>CHAR(5)</code> pads to 5 characters. <code>VARCHAR(5)</code>
+keeps the real length.</li>
+<li><code>NUMERIC(5, 2)</code>: 5 digits in all, 2 after the point, so
+the largest is <strong>999.99</strong>.</li>
+<li><code>BLOB</code> is for pictures and sound, <code>CLOB</code> for
+long text.</li>
+</ul>
+<h2 id="codds-rules-worth-knowing">Codd's rules worth knowing</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Information rule</strong></td>
+<td>All information is values in tables</td>
+</tr>
+<tr>
+<td><strong>Guaranteed access</strong></td>
+<td>Table name + primary key + column name reaches every value</td>
+</tr>
+<tr>
+<td><strong>Non-subversion</strong></td>
+<td>A low-level language must not bypass the integrity rules</td>
+</tr>
+</tbody>
+</table></div>
+<p>The relational model has three parts: <strong>structure</strong>
+(relations), <strong>integrity</strong> (constraints) and
+<strong>manipulation</strong> (algebra and calculus).</p>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rows, columns</td>
+<td>Cardinality, degree</td>
+</tr>
+<tr>
+<td>Set of possible values</td>
+<td>Domain</td>
+</tr>
+<tr>
+<td>Minimal super key</td>
+<td>Candidate key</td>
+</tr>
+<tr>
+<td>Only key B in R(A, B, C): super keys</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Links between tables</td>
+<td>Foreign keys</td>
+</tr>
+<tr>
+<td>No null in the primary key</td>
+<td>Entity integrity</td>
+</tr>
+<tr>
+<td>Foreign key matches or is null</td>
+<td>Referential integrity</td>
+</tr>
+<tr>
+<td>Limit the values of a column</td>
+<td>CHECK</td>
+</tr>
+<tr>
+<td>Parent deleted, not allowed</td>
+<td>Leaving child rows as they are</td>
+</tr>
+<tr>
+<td>Non-atomic domains allowed</td>
+<td>Nested relational model</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>One key of size k out of n: 2^(n − k) super keys. Two keys: add and
+subtract the overlap.</li>
+<li>Primary key: one, never null. Foreign key: may repeat, may be
+null.</li>
+<li>Insert is risky in the child, delete is risky in the parent.</li>
+<li>A CHECK lets nulls pass.</li>
+</ul>
+</div>

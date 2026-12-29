@@ -1,0 +1,376 @@
+<div class="chap-head"><div class="chap-num">07</div><div><div class="chap-kicker">Chapter 7</div><h1>Arrays, strings and collections</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> An <strong>array</strong>
+has a fixed length. A <strong>String</strong> never changes. A
+<strong>collection</strong> grows: List keeps the order, Set has no
+duplicates, Map has keys.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 19 questions, <strong>10 of them in
+Programmer 2024</strong>. Most show a few lines of code and ask for the
+output.</p>
+<h2 id="arrays">Arrays</h2>
+<figure><img src="diagrams/arrays.svg" alt="One and two dimensions"><figcaption>One and two dimensions</figcaption></figure>
+<pre><code>int[] a = new int[3];        // 0 0 0
+int[] b = {1, 2, 3};
+int[] c = new int[] {1, 2, 3};</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Element type</th>
+<th>Start value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>numbers</td>
+<td>0 or 0.0</td>
+</tr>
+<tr>
+<td>boolean</td>
+<td>false</td>
+</tr>
+<tr>
+<td>String and all objects</td>
+<td><strong>null</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>String[] arr = new String[3]</code> with two values set:
+<strong>arr[2] is null</strong> (Programmer 2024).</li>
+<li><strong>Length 3 means the indexes 0, 1, 2.</strong>
+<code>a[3] = 9</code> throws
+<strong>ArrayIndexOutOfBoundsException</strong> (Programmer 2024). It
+compiles.</li>
+<li><code>a.length</code> for arrays, <code>s.length()</code> for
+strings.</li>
+</ul>
+<p><strong>Compiler errors</strong> (Programmer 2011):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Wrong</th>
+<th>Right</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>float[] f = new float(3);</code></td>
+<td><code>new float[3]</code></td>
+</tr>
+<tr>
+<td><code>float f2[] = new float[];</code></td>
+<td>a size, or <code>{…}</code></td>
+</tr>
+<tr>
+<td><code>int[3] a;</code></td>
+<td><code>int[] a</code></td>
+</tr>
+<tr>
+<td><code>int myarr = new int[3][4];</code> (Programmer 2024)</td>
+<td><code>int[][] myarr</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="warn">
+<p><strong>⚠️ Trap (Programmer 2024): octal</strong>
+<code>int[] arr = {120, 200, 016}</code> prints <strong>120 200
+14</strong>. A number that begins with 0 is octal: 1 × 8 + 6.</p>
+</blockquote>
+<h3 id="loop-over-an-array">Loop over an array</h3>
+<pre><code>int[] a = {1, 2, 3, 4, 5};
+for (int n : a)
+  System.out.print(n + &quot; &quot;);   // 1 2 3 4 5</code></pre>
+<p>This output was asked in Programmer 2024. <code>n</code> is a copy,
+so a change of <code>n</code> does not change the array.</p>
+<h3 id="two-dimensions">Two dimensions</h3>
+<p><code>int[][] a = {{1, 2, 3}, {4, 5, 6}};</code> Here
+<code>a.length</code> is 2 (rows), <code>a[0].length</code> is 3, and
+<code>a[1][2]</code> is 6.</p>
+<p>Rows may have different lengths. <code>new int[3][]</code> is
+allowed, <code>new int[][3]</code> is not.</p>
+<p><strong>Address of a[i][j]</strong> with R rows, C columns, size w,
+start B, indexes from 0:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>row by row</td>
+<td>B + (i × C + j) × w</td>
+</tr>
+<tr>
+<td>column by column</td>
+<td>B + (j × R + i) × w</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Example:</em> a[5][4], B = 1000, w = 4, element a[2][3]. By rows:
+1000 + (2 × 4 + 3) × 4 = <strong>1044</strong>. By columns: 1000 + (3 ×
+5 + 2) × 4 = <strong>1068</strong>.</p>
+<h3 id="arrays-as-arguments">Arrays as arguments</h3>
+<p><strong><code>public void fun(double[] arr)</code></strong> accepts a
+one-dimensional array of double (Programmer 2024). The call is
+<code>fun(marks)</code>.</p>
+<ul>
+<li>The method gets a copy of the <strong>reference</strong>. A change
+of <code>arr[0]</code> is seen outside. <code>arr = new …</code> is
+not.</li>
+<li><code>int... n</code> takes any number of values.</li>
+</ul>
+<p><strong>Command line</strong> (Programmer 2024):
+<code>java cmd a b c d</code> gives args[0] = a, args[1] = b,
+<strong>args[2] = c</strong>. The class name does not count.</p>
+<h3 id="arrays-of-objects">Arrays of objects</h3>
+<p><code>Student[] s = new Student[3]</code> makes <strong>three null
+references, no student</strong>. Each needs
+<code>s[i] = new Student()</code>. Otherwise NullPointerException.</p>
+<p><strong>Class Arrays:</strong> sort, binarySearch (sorted array
+only), equals, fill, copyOf, toString.</p>
+<h2 id="strings">Strings</h2>
+<figure><img src="diagrams/string-pool.svg" alt="Literals and new"><figcaption>Literals and new</figcaption></figure>
+<ul>
+<li><code>"Program" == "Program"</code> is <strong>true</strong>: both
+literals are one object in the <strong>string pool</strong> (Programmer
+2024).</li>
+<li>With <code>new String("Program")</code> the result of == is
+<strong>false</strong>.</li>
+<li><strong>equals</strong> compares the characters. Use it always.</li>
+</ul>
+<blockquote class="warn">
+<p><strong>⚠️ Trap (Programmer 2011): a String never changes</strong>
+<code>x.toUpperCase();</code> alone does nothing to x. With x = "xyz",
+then <code>y = x.replace('Y', 'y') + "abc"</code>, the output is
+<strong>xyzabc</strong>.</p>
+</blockquote>
+<figure><img src="diagrams/substring.svg" alt="Positions for substring"><figcaption>Positions for substring</figcaption></figure>
+<p><strong>substring(from, to): from is taken, to is not.</strong>
+Length = to − from.</p>
+<ul>
+<li><code>"abcdef".substring(2, 5)</code> is <strong>"cde"</strong>
+(Programmer 2013).</li>
+<li><code>"HelloWorld".substring(5, 10)</code> is
+<strong>"World"</strong> (Programmer 2024).</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"banana".indexOf("an")</code></td>
+<td>1, or -1 if missing</td>
+</tr>
+<tr>
+<td><code>"banana".charAt(0)</code></td>
+<td>b</td>
+</tr>
+<tr>
+<td><code>"abc".compareTo("abe")</code></td>
+<td>-2, 0 if equal</td>
+</tr>
+<tr>
+<td><code>" a b ".trim()</code></td>
+<td>"a b"</td>
+</tr>
+<tr>
+<td><code>"a,b".split(",")</code></td>
+<td>array of 2</td>
+</tr>
+<tr>
+<td><code>1 + 2 + "3"</code></td>
+<td>"33"</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="stringbuffer-and-stringbuilder">StringBuffer and
+StringBuilder</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>String</th>
+<th>StringBuffer</th>
+<th>StringBuilder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Can change</td>
+<td>no</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Synchronised</td>
+<td>–</td>
+<td><strong>yes</strong></td>
+<td>no</td>
+</tr>
+<tr>
+<td>Speed for joining</td>
+<td>slow</td>
+<td>medium</td>
+<td>fast</td>
+</tr>
+</tbody>
+</table></div>
+<p>Methods: <strong>append, insert, delete, reverse, setCharAt</strong>.
+An empty one has the capacity 16.</p>
+<h2 id="vector">Vector</h2>
+<p>An array of objects that <strong>grows</strong>.
+<strong>True</strong> (Programmer 2024): it is in
+<strong>java.util</strong>, it is <strong>synchronised</strong>, it can
+grow or shrink. <strong>False:</strong> "It is part of java.io".</p>
+<ul>
+<li>add, addElement, elementAt, firstElement, size, capacity.</li>
+<li>Start capacity 10, and it doubles when it is full.</li>
+<li><strong>ArrayList</strong> is the same idea without
+synchronisation.</li>
+</ul>
+<h2 id="collections-framework">Collections framework</h2>
+<figure><img src="diagrams/collections.svg" alt="The main interfaces and classes"><figcaption>The main interfaces and classes</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Take</th>
+<th>Asked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Order of insertion, duplicates</td>
+<td><strong>ArrayList</strong></td>
+<td><strong>elements are ordered</strong> (2011)</td>
+</tr>
+<tr>
+<td>No duplicates</td>
+<td><strong>Set</strong></td>
+<td>with natural order: <strong>java.util.Set</strong> (2011)</td>
+</tr>
+<tr>
+<td>Pairs of key and value</td>
+<td><strong>Map</strong></td>
+<td><strong>Hashtable implements Map</strong> (2011)</td>
+</tr>
+<tr>
+<td>Sorted</td>
+<td>TreeSet, TreeMap</td>
+<td>output below (2011)</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Programmer 2011:</em> a TreeSet gets one, two, three, four, one.
+It prints <strong>four one three two</strong>: sorted by the alphabet,
+"one" only once.</p>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: imports (Programmer 2011)</strong> If a program uses
+TreeMap without its package,
+<strong><code>import java.util.*;</code></strong> or
+<strong><code>import java.util.TreeMap;</code></strong> is needed.
+<code>import java.util.Tree*;</code> does not exist.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>HashMap</th>
+<th>Hashtable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>not synchronised</td>
+<td>synchronised</td>
+</tr>
+<tr>
+<td>one null key, null values</td>
+<td><strong>no null</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Map is not a Collection.</strong> Collection is an
+interface, <strong>Collections</strong> a class with sort, reverse,
+max.</li>
+<li><strong>Iterator:</strong> hasNext(), next(), remove(). Removing
+from the list itself inside a for-each loop throws
+ConcurrentModificationException.</li>
+<li><strong>Comparable</strong> has compareTo inside the class,
+<strong>Comparator</strong> has compare outside of it.</li>
+</ul>
+<h3 id="generics">Generics</h3>
+<p><strong>Generics parameterise the collections to allow static type
+checking</strong> (Programmer 2013), that is, by the
+<strong>compiler</strong>. <code>List&lt;String&gt;</code> refuses
+<code>add(5)</code>. At run time the type is erased.
+<code>List&lt;int&gt;</code> is not allowed,
+<code>List&lt;Integer&gt;</code> is.</p>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unset element of String[]</td>
+<td>null</td>
+</tr>
+<tr>
+<td>Index 3 with length 3</td>
+<td>ArrayIndexOutOfBoundsException</td>
+</tr>
+<tr>
+<td>016</td>
+<td>14</td>
+</tr>
+<tr>
+<td>args[2] of a b c d</td>
+<td>c</td>
+</tr>
+<tr>
+<td>Equal literals with ==</td>
+<td>true</td>
+</tr>
+<tr>
+<td>"abcdef".substring(2, 5)</td>
+<td>cde</td>
+</tr>
+<tr>
+<td>Vector stands in</td>
+<td>java.util</td>
+</tr>
+<tr>
+<td>No duplicates</td>
+<td>Set</td>
+</tr>
+<tr>
+<td>Hashtable implements</td>
+<td>Map</td>
+</tr>
+<tr>
+<td>TreeSet output</td>
+<td>sorted, once each</td>
+</tr>
+<tr>
+<td>Generics</td>
+<td>static type checking</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>The last index is length - 1.</li>
+<li>A String method returns a new string.</li>
+<li>== compares references, equals compares content.</li>
+<li>List: order. Set: no duplicates. Map: keys. Tree: sorted.</li>
+</ul>
+</div>

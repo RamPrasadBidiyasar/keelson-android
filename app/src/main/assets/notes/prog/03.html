@@ -1,0 +1,269 @@
+<div class="chap-head"><div class="chap-num">03</div><div><div class="chap-kicker">Chapter 3</div><h1>Types, operators and control flow</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> Know the <strong>eight
+types</strong>, the <strong>order of the operators</strong> and what
+each loop does <strong>step by step</strong>. Most questions ask:
+<em>what is printed?</em></p>
+</blockquote>
+<p><strong>In past papers:</strong> 26 questions: <strong>5 in
+Programmer 2024</strong>, 13 in Programmer 2013, 8 in Programmer
+2011.</p>
+<h2 id="the-eight-primitive-types">The eight primitive types</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th style="text-align: right;">Bits</th>
+<th>Range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>byte</td>
+<td style="text-align: right;">8</td>
+<td>−128 to 127</td>
+</tr>
+<tr>
+<td>short</td>
+<td style="text-align: right;">16</td>
+<td>−32,768 to 32,767</td>
+</tr>
+<tr>
+<td><strong>int</strong></td>
+<td style="text-align: right;"><strong>32</strong></td>
+<td>about ±2.1 billion</td>
+</tr>
+<tr>
+<td>long</td>
+<td style="text-align: right;">64</td>
+<td>about ±9.2 × 10¹⁸</td>
+</tr>
+<tr>
+<td>float</td>
+<td style="text-align: right;">32</td>
+<td>about 7 digits</td>
+</tr>
+<tr>
+<td>double</td>
+<td style="text-align: right;">64</td>
+<td>about 15 digits</td>
+</tr>
+<tr>
+<td><strong>char</strong></td>
+<td style="text-align: right;"><strong>16</strong></td>
+<td><strong>0 to 65,535</strong> (Programmer 2013)</td>
+</tr>
+<tr>
+<td>boolean</td>
+<td style="text-align: right;">–</td>
+<td>true, false</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>int: 32 bits</strong> (Programmer 2024), 4 bytes (Programmer
+2013). <strong>String is not primitive</strong> (Programmer 2013).</li>
+<li><strong>Valid float: <code>float f = 1F;</code></strong> (2011 and
+2013). <code>1.0</code> is a double.</li>
+<li><code>016</code> is <strong>octal</strong> = 14 (Programmer 2024).
+<code>0x1F</code> = 31. <code>0b1011</code> = 11.</li>
+</ul>
+<figure><img src="diagrams/widening.svg" alt="Automatic widening"><figcaption>Automatic widening</figcaption></figure>
+<p>Downwards you need a <strong>cast</strong>. It cuts off:
+<code>(int) 7.99</code> is 7, <code>(int) -7.99</code> is −7,
+<code>(byte) 200</code> is −56.</p>
+<h2 id="names">Names</h2>
+<p>Letters, digits, <code>_</code>, <code>$</code>; <strong>no digit at
+the start</strong>, no minus sign, no reserved word.</p>
+<ul>
+<li>Not valid: <strong>rate-of-taxi</strong> (Programmer 2024),
+<strong>1_var</strong> (Programmer 2013).</li>
+<li><strong><code>native</code></strong> is a reserved word (Programmer
+2013). <code>goto</code> and <code>const</code> are reserved, but not
+used.</li>
+<li><code>private synchronized int e;</code> does not compile
+(Programmer 2011): synchronized is for methods and blocks.</li>
+</ul>
+<h2 id="operators">Operators</h2>
+<figure><img src="diagrams/precedence.svg" alt="First to last"><figcaption>First to last</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Result</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>++x * 2</code>, x = 5</td>
+<td><strong>12</strong> (Programmer 2024)</td>
+<td>x becomes 6 first</td>
+</tr>
+<tr>
+<td><code>b = a++</code>, a = 5</td>
+<td><strong>a = 6, b = 5</strong> (Programmer 2024)</td>
+<td>old value goes to b</td>
+</tr>
+<tr>
+<td><code>17 % 5</code>, <code>-7 % 3</code></td>
+<td>2, −1</td>
+<td>sign of the left number</td>
+</tr>
+<tr>
+<td><code>7 / 2</code>, <code>7 / 2.0</code></td>
+<td>3, 3.5</td>
+<td>int or double</td>
+</tr>
+<tr>
+<td><code>5 &amp; 3</code>, <code>5 | 3</code>, <code>5 ^ 3</code></td>
+<td>1, 7, 6</td>
+<td>bit by bit</td>
+</tr>
+<tr>
+<td><code>3 &lt;&lt; 2</code>, <code>20 &gt;&gt; 2</code></td>
+<td>12, 5</td>
+<td>× 4, ÷ 4</td>
+</tr>
+<tr>
+<td><code>1 + 2 + "3" + 4</code></td>
+<td>334</td>
+<td>joins after the first string</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong><code>&lt;&lt;</code> is a bitwise operator</strong>
+(Programmer 2013).</li>
+<li><code>&amp;&amp;</code> stops if the left side is false.
+<code>&amp;</code> always calculates both sides.</li>
+<li><code>5 / 0</code>: ArithmeticException. <code>5 / 0.0</code>:
+Infinity. <strong><code>Math.sqrt(-9.0)</code>: NaN</strong> (Programmer
+2011).</li>
+</ul>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: conditions must be boolean</strong>
+<code>while (y--)</code> and <code>if (x = 5)</code> are
+<strong>compilation errors</strong> in Java (Programmer 2011). In C they
+are allowed.</p>
+</blockquote>
+<h2 id="control-flow">Control flow</h2>
+<p><strong>Control structures include iteration, rendezvous and
+exception statements: all of these</strong> (Programmer 2013).
+<strong>Unconditional: goto</strong> (Programmer 2013).</p>
+<h3 id="switch">switch</h3>
+<ul>
+<li>Each case ends with <strong>break</strong> (Programmer 2013).
+Without it the program <strong>falls through</strong>.</li>
+<li>Allowed: byte, short, char, int; later enum and String.
+<strong>Not</strong> long, float, double, boolean.</li>
+<li><code>case 0, 1:</code> was an error in classic Java (Programmer
+2011). Since Java 14 it is allowed.</li>
+</ul>
+<figure><img src="diagrams/fallthrough.svg" alt="Falling through"><figcaption>Falling through</figcaption></figure>
+<h3 id="loops">Loops</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Loop</th>
+<th>Condition</th>
+<th style="text-align: right;">Least number of rounds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>while, for</td>
+<td>at the start</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><strong>do-while</strong></td>
+<td>at the end</td>
+<td style="text-align: right;"><strong>1</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>break</strong> leaves the loop, <strong>continue</strong>
+skips the rest of the round.</p>
+<p><em>Trace:</em> <code>int i = 5; while (i-- &gt; 0) print(i);</code>
+compares 5, 4, 3, 2, 1, 0 and prints <strong>4 3 2 1 0</strong>.</p>
+<p><em>Digits:</em>
+<code>while (n &gt; 0) { r = r * 10 + n % 10; n /= 10; }</code> turns
+1234 into 4321.</p>
+<h2 id="wrapper-classes">Wrapper classes</h2>
+<p>int → <strong>Integer</strong>, char → <strong>Character</strong>,
+the others with a capital letter.</p>
+<ul>
+<li><strong>Autoboxing: primitive value → wrapper object</strong>
+(Programmer 2013). Unboxing: back.</li>
+<li>Primitive variables are possible in Java <strong>because of wrapper
+classes</strong> (key of Programmer 2013).</li>
+<li><code>Integer a = 1000, b = 1000;</code> <code>a == b</code> is
+<strong>false</strong>, <code>a.equals(b)</code> is true.</li>
+<li><strong><code>Math.random()</code>: 0.0 ≤ x &lt; 1.0</strong>
+(Programmer 2011).</li>
+<li><code>assert</code> needs a boolean, so
+<code>assert (x &gt; 0) ? "a" : "b";</code> does not compile (Programmer
+2011).</li>
+</ul>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Size of int</td>
+<td>32 bits, 4 bytes</td>
+</tr>
+<tr>
+<td>Range of char</td>
+<td>0 to 65,535</td>
+</tr>
+<tr>
+<td>Not primitive</td>
+<td>String</td>
+</tr>
+<tr>
+<td>Valid float</td>
+<td><code>float f = 1F;</code></td>
+</tr>
+<tr>
+<td><code>016</code></td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>++x*2</code>, x = 5</td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>&lt;&lt;</code></td>
+<td>Bitwise</td>
+</tr>
+<tr>
+<td>Ends a case</td>
+<td>break</td>
+</tr>
+<tr>
+<td>Unconditional</td>
+<td>goto</td>
+</tr>
+<tr>
+<td>Primitive to wrapper</td>
+<td>Autoboxing</td>
+</tr>
+<tr>
+<td>Root of −9</td>
+<td>NaN</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Prefix: change first. Postfix: use first.</li>
+<li>A number that starts with 0 is octal.</li>
+<li>A cast cuts off, it never rounds.</li>
+<li>Only a boolean can be a condition.</li>
+</ul>
+</div>

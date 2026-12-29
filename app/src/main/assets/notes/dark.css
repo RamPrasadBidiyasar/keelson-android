@@ -1,0 +1,14 @@
+/* Dark look of the notes, loaded after a book's theme.css. Only the colour variables change. Diagrams keep their own
+   colours and stay on a white card, because a half-recoloured diagram cannot be read. */
+:root { --accent:#9db7f5; --accent-2:#5cc4c6; --highlight:#e6b366; --danger:#f09a8a;
+  --accent-soft:#1f2738; --accent-border:#38466a; --accent2-soft:#17302f; --accent2-border:#2b5654;
+  --highlight-soft:#332a19; --highlight-border:#5e4d2b; --danger-soft:#372120; --danger-border:#6a3b37;
+  --ink:#e8e4dd; --muted:#aaa397; --rule:#3a3631; --code-bg:#262421; --row-alt:#23211e; }
+body { background:#1b1a18; }
+table { background:#1b1a18; }
+th { background:#2f4378; }
+figure { background:#fff; }
+figure figcaption { color:#5b6478; }
+figure figcaption strong, figure figcaption span { color:#0f8b8d; }
+.end a.go { color:#14202e; }
+.chap-head { background:linear-gradient(120deg, #1b2a55, #274a9e 70%, #0d6f71); }

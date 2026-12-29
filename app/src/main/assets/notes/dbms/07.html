@@ -1,0 +1,328 @@
+<div class="chap-head"><div class="chap-num">07</div><div><div class="chap-kicker">Chapter 7</div><h1>Views, triggers, procedures and embedded SQL</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> A <strong>view</strong> is a
+saved query, a <strong>trigger</strong> runs by itself, a
+<strong>procedure</strong> runs when called, and <strong>embedded
+SQL</strong> puts queries inside a program.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 24 questions, with 4 in Programmer
+2024 and 4 in ACP 2024. Nearly all are direct: match the name with its
+meaning, or pick the right keyword.</p>
+<h2 id="four-things-that-are-easily-mixed">Four things that are easily
+mixed</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>What it is</th>
+<th>Runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>View</strong></td>
+<td>Virtual table from a query</td>
+<td>When it is queried</td>
+</tr>
+<tr>
+<td><strong>Trigger</strong></td>
+<td>Action tied to a table and an event</td>
+<td><strong>Automatically</strong></td>
+</tr>
+<tr>
+<td><strong>Stored procedure</strong></td>
+<td>Named, precompiled program in the server</td>
+<td>By <strong>CALL</strong></td>
+</tr>
+<tr>
+<td><strong>Cursor</strong></td>
+<td>Pointer to one row of a result</td>
+<td>By OPEN and FETCH</td>
+</tr>
+</tbody>
+</table></div>
+<p>ACP 2024 asked exactly this matching.</p>
+<h2 id="views">Views</h2>
+<pre class="sql"><code>CREATE VIEW rich AS
+SELECT id, name, bal FROM acc WHERE bal &gt; 70;</code></pre>
+<ul>
+<li>Only the <strong>definition</strong> is stored. The rows are worked
+out at each use, so a view is never out of date.</li>
+<li>Uses: hide columns, simplify queries, give everyone the same
+calculation (ACP 2011), and logical data independence.</li>
+<li><code>DROP VIEW</code> removes the definition, not the data.</li>
+<li>An ordinary view does <strong>not</strong> make a query faster.</li>
+</ul>
+<h3 id="can-the-view-be-updated">Can the view be updated?</h3>
+<figure><img src="diagrams/view-update.svg" alt="When a change can pass through a view to the base table"><figcaption>When a change can pass through a view to the base table</figcaption></figure>
+<p>ACP 2024: a view is updatable when <strong>B, C and D</strong>
+hold:</p>
+<ul>
+<li>A. FROM has more than one relation: <strong>wrong</strong>, there
+must be only one.</li>
+<li>B. SELECT has only attribute names (no expressions, aggregates or
+DISTINCT).</li>
+<li>C. Attributes left out can be NULL and are not part of the primary
+key.</li>
+<li>D. No GROUP BY or HAVING.</li>
+</ul>
+<blockquote class="warn">
+<p><strong>⚠️ Rows that disappear</strong> You can insert a row with bal
+= 20 through the view <em>rich</em>. It is stored in <em>acc</em>, but
+the view does not show it. <strong>WITH CHECK OPTION</strong> refuses
+such changes.</p>
+</blockquote>
+<p>An <strong>INSTEAD OF</strong> trigger can make a complex view
+updatable.</p>
+<h3 id="materialised-view">Materialised view</h3>
+<p>It <strong>stores</strong> the result. It is fast to read but can be
+<strong>old</strong> until <code>REFRESH MATERIALIZED VIEW</code>.
+Keeping it in step with the tables is called <strong>view
+maintenance</strong>.</p>
+<h2 id="triggers">Triggers</h2>
+<p>A trigger has three parts: <strong>event, condition, action</strong>
+(ECA, ACP 2011).</p>
+<figure><img src="diagrams/trigger.svg" alt="A trigger waits for an event, tests a condition and runs an action"><figcaption>A trigger waits for an event, tests a condition and runs an action</figcaption></figure>
+<pre class="sql"><code>CREATE TRIGGER low_stock
+AFTER UPDATE ON item          -- event
+FOR EACH ROW
+WHEN (NEW.qty &lt; 10)           -- condition
+EXECUTE FUNCTION reorder();   -- action</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>BEFORE</strong></td>
+<td>Check or correct the new values</td>
+</tr>
+<tr>
+<td><strong>AFTER</strong></td>
+<td>Write logs, change other tables</td>
+</tr>
+<tr>
+<td><strong>FOR EACH ROW</strong></td>
+<td>Once for every changed row</td>
+</tr>
+<tr>
+<td><strong>FOR EACH STATEMENT</strong></td>
+<td>Once, even if <strong>no</strong> row changes</td>
+</tr>
+<tr>
+<td><strong>OLD, NEW</strong></td>
+<td>Row before and after. INSERT has only NEW, DELETE only OLD</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Events: INSERT, UPDATE, DELETE. <strong>Not SELECT.</strong></li>
+<li>A trigger belongs to <strong>one</strong> table (ACP 2011), but its
+action may change others.</li>
+<li>One trigger can fire another (<strong>cascading</strong>).</li>
+<li>It works for changes from <strong>every</strong> application.</li>
+<li>It is part of the same transaction: a rollback undoes its action
+too.</li>
+<li>The TRIGGER privilege is given on <strong>tables</strong>.</li>
+</ul>
+<p><em>Example:</em> 3 rows are updated. A row trigger writes 3 log
+rows, a statement trigger writes 1.</p>
+<h2 id="assertions-and-constraints">Assertions and constraints</h2>
+<p>An <strong>assertion</strong> is a condition that the whole database
+must always satisfy: <code>CREATE ASSERTION</code>. <strong>Domain
+constraints</strong> and referential integrity are special forms of
+assertions (Programmer 2013). Most systems do not support CREATE
+ASSERTION, because checking it is costly.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Constraint</th>
+<th>Trigger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Says</td>
+<td>what must be true</td>
+<td>what to do</td>
+</tr>
+<tr>
+<td>Old rows</td>
+<td>also checked</td>
+<td>not touched</td>
+</tr>
+<tr>
+<td>Use</td>
+<td>simple rules</td>
+<td>rules over time or over tables</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="stored-procedures-and-functions">Stored procedures and
+functions</h2>
+<ul>
+<li>Advantages: <strong>less</strong> network traffic, shared code,
+better security, SQL parsed once. "Increases network traffic" is the
+wrong statement (ACP 2011).</li>
+<li>Run with <strong>CALL</strong> (ACP 2011).</li>
+<li>Parameters: <strong>IN, OUT, INOUT</strong>.</li>
+<li>A <strong>function</strong> returns a value and can be used inside a
+query.</li>
+<li>PL/SQL block: DECLARE, <strong>BEGIN</strong>, EXCEPTION,
+<strong>END</strong>.</li>
+<li><code>v emp.sal%TYPE</code> takes the type of a column,
+<code>%ROWTYPE</code> of a whole row.</li>
+<li>Text parameters in Oracle use <strong>VARCHAR2</strong> (ACP
+2014).</li>
+<li><code>SELECT INTO</code> with no row raises
+<strong>NO_DATA_FOUND</strong>, with many rows TOO_MANY_ROWS.</li>
+</ul>
+<h2 id="embedded-sql">Embedded SQL</h2>
+<p>Its purpose is to <strong>use SQL commands inside a programming
+language</strong> (ACP 2024). The language around it is the <strong>host
+language</strong>.</p>
+<figure><img src="diagrams/embedded-sql.svg" alt="From a program with embedded SQL to a running program, and the life of a cursor"><figcaption>From a program with embedded SQL to a running program, and the life of a cursor</figcaption></figure>
+<pre class="c"><code>EXEC SQL BEGIN DECLARE SECTION;
+int id; char n[20];
+EXEC SQL END DECLARE SECTION;
+
+EXEC SQL SELECT name INTO :n
+         FROM emp WHERE eid = :id;</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prefix of a host (shared) variable</td>
+<td><strong>colon :</strong> (ACP 2024)</td>
+</tr>
+<tr>
+<td>Bring one row into variables</td>
+<td><strong>SELECT INTO</strong> (Programmer 2024)</td>
+</tr>
+<tr>
+<td>React to errors and warnings</td>
+<td><strong>WHENEVER</strong> (ACP 2011)</td>
+</tr>
+<tr>
+<td>Status area</td>
+<td>SQLCA</td>
+</tr>
+<tr>
+<td>SQLCODE 0, 100, negative</td>
+<td>success, no data, error</td>
+</tr>
+<tr>
+<td>SQLSTATE 02000</td>
+<td>no more rows</td>
+</tr>
+<tr>
+<td>NULL reaches the program</td>
+<td>indicator variable</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Static SQL</strong> is fixed when the program is compiled.
+<strong>Dynamic SQL</strong> is built while it runs: PREPARE and
+EXECUTE.</p>
+<h3 id="cursors">Cursors</h3>
+<p>SQL works on sets, a program on single records. This gap is the
+<strong>impedance mismatch</strong>, and the cursor is the bridge.</p>
+<p><strong>DECLARE → OPEN → FETCH (in a loop) → CLOSE.</strong> The
+<strong>first</strong> step is DECLARE (ACP 2011). The query runs at
+<strong>OPEN</strong>, not at DECLARE.</p>
+<p><code>UPDATE ... WHERE CURRENT OF c</code> changes the row on which
+the cursor stands.</p>
+<h2 id="jdbc-in-short">JDBC in short</h2>
+<p>Connect → create a statement → execute → read the ResultSet →
+close.</p>
+<ul>
+<li><code>executeQuery</code> for SELECT, <code>executeUpdate</code> for
+changes.</li>
+<li><strong>PreparedStatement</strong> for SQL with ? parameters,
+<strong>CallableStatement</strong> for procedures.</li>
+<li>By default each statement commits by itself (auto-commit).</li>
+</ul>
+<blockquote class="warn">
+<p><strong>⚠️ SQL injection</strong> If a program joins user input to
+the SQL text, the input <code>X' OR '1' = '1</code> makes the condition
+always true and returns <strong>all rows</strong>. Prepared statements
+prevent this, because input is treated only as a value.</p>
+</blockquote>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Virtual relation shown to a user</td>
+<td>View</td>
+</tr>
+<tr>
+<td>Automatic action on an event</td>
+<td>Trigger, CREATE TRIGGER</td>
+</tr>
+<tr>
+<td>Parts of a trigger</td>
+<td>Event, condition, action</td>
+</tr>
+<tr>
+<td>Runs without being called</td>
+<td>Trigger</td>
+</tr>
+<tr>
+<td>Tables per trigger</td>
+<td>One</td>
+</tr>
+<tr>
+<td>Condition for the whole database</td>
+<td>Assertion</td>
+</tr>
+<tr>
+<td>Precompiled SQL called by name</td>
+<td>Stored procedure</td>
+</tr>
+<tr>
+<td>One row at a time</td>
+<td>Cursor</td>
+</tr>
+<tr>
+<td>First cursor step</td>
+<td>DECLARE</td>
+</tr>
+<tr>
+<td>Host variable prefix</td>
+<td>:</td>
+</tr>
+<tr>
+<td>Not an advantage of procedures</td>
+<td>More network traffic</td>
+</tr>
+<tr>
+<td>Audit trail</td>
+<td>Log of changes, for security</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>View: definition only. Materialised view: rows stored, needs a
+refresh.</li>
+<li>Updatable view: one table, plain columns, key included, no
+grouping.</li>
+<li>Row trigger: once for each row. Statement trigger: once, even for
+zero rows.</li>
+<li>Host variables have a colon, and the cursor's query runs at
+OPEN.</li>
+</ul>
+</div>

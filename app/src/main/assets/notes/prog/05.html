@@ -1,0 +1,230 @@
+<div class="chap-head"><div class="chap-num">05</div><div><div class="chap-kicker">Chapter 5</div><h1>Exceptions and threads</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> When something goes wrong at
+run time, Java throws an <strong>object</strong>. It moves up from
+method to method until a fitting <strong>catch</strong> takes it.
+<strong>finally</strong> always runs.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 10 questions on exceptions,
+<strong>3 in Programmer 2024</strong>, and 4 on threads in Programmer
+2011.</p>
+<h2 id="what-it-is">What it is</h2>
+<ul>
+<li><strong>A condition caused by a run-time error is known as an
+exception</strong> (Programmer 2013).</li>
+<li><strong>An exception is caused by a run-time error</strong>, not by
+a syntax error (Programmer 2013).</li>
+<li><strong>Logical errors:</strong> the code runs, but the output is
+not what was intended (Programmer 2024). No exception appears.</li>
+</ul>
+<h2 id="the-family">The family</h2>
+<figure><img src="diagrams/throwable.svg" alt="The family of Throwable"><figcaption>The family of Throwable</figcaption></figure>
+<ul>
+<li><strong>All exception types are subclasses of Throwable</strong>
+(Programmer 2013).</li>
+<li><strong>Direct subclasses of Throwable: Error and Exception</strong>
+(Programmer 2024).</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Checked</th>
+<th>Unchecked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classes</td>
+<td>Exception without RuntimeException</td>
+<td>RuntimeException, Error</td>
+</tr>
+<tr>
+<td>Rule</td>
+<td><strong>catch it or declare it with throws</strong></td>
+<td>no rule</td>
+</tr>
+<tr>
+<td>Cause</td>
+<td>outside: file, network</td>
+<td>mistake in the program</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="warn">
+<p><strong>⚠️ Trap</strong> IOException and RuntimeException are
+<strong>not</strong> direct subclasses of Throwable. They stand below
+Exception.</p>
+</blockquote>
+<h3 id="know-the-names">Know the names</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Exception</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ArithmeticException</strong></td>
+<td><code>5 / 0</code></td>
+</tr>
+<tr>
+<td><strong>NullPointerException</strong></td>
+<td>method call through null</td>
+</tr>
+<tr>
+<td><strong>ArrayIndexOutOfBoundsException</strong></td>
+<td>index 3 in an array of 3 elements</td>
+</tr>
+<tr>
+<td><strong>NumberFormatException</strong></td>
+<td><code>Integer.parseInt("12.5")</code></td>
+</tr>
+<tr>
+<td><strong>ClassCastException</strong></td>
+<td>String cast to Integer</td>
+</tr>
+<tr>
+<td><strong>FileNotFoundException</strong></td>
+<td><strong>file for writing not found</strong> (Programmer 2024)</td>
+</tr>
+<tr>
+<td>ClassNotFoundException</td>
+<td>class loaded by name is missing</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="try-catch-finally">try, catch, finally</h2>
+<figure><img src="diagrams/try-catch.svg" alt="Two ways through the blocks"><figcaption>Two ways through the blocks</figcaption></figure>
+<pre><code>try {
+  print(&quot;A&quot;); int x = 1 / 0; print(&quot;B&quot;);
+} catch (ArithmeticException e) {
+  print(&quot;C&quot;);
+} finally {
+  print(&quot;D&quot;);
+}                       // prints A C D</code></pre>
+<ul>
+<li>The rest of the try block is <strong>skipped</strong>.</li>
+<li><strong>At most one</strong> catch block runs: the first that
+fits.</li>
+<li><strong>Subclass before superclass</strong>, or it does not
+compile.</li>
+<li>try needs a catch <strong>or</strong> a finally.</li>
+</ul>
+<blockquote class="warn">
+<p><strong>⚠️ Trap (Programmer 2011): what about finally?</strong>
+<strong>If a try block starts, its finally block always runs, except
+when the JVM stops</strong> (<code>System.exit</code>). It even runs
+after <code>return</code>.</p>
+</blockquote>
+<p><em>Programmer 2011:</em> <code>throw new Exc1()</code>, where Exc1
+extends Exc0, is caught by <code>catch (Exc0 e0)</code>: <strong>"Ex0
+caught"</strong>.</p>
+<p><strong>try-with-resources (Java 7):</strong>
+<code>try (FileReader r = …) { }</code> closes the resource by itself,
+before catch and finally.</p>
+<h2 id="throw-and-throws">throw and throws</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Where</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>throw</strong></td>
+<td>in the body, with an <strong>object</strong></td>
+<td>raises it</td>
+</tr>
+<tr>
+<td><strong>throws</strong></td>
+<td>in the head, with <strong>class names</strong></td>
+<td>announces it</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Programmer 2011:</em> <code>runTest()</code> is declared with
+<code>throws TestException</code>. The caller compiles with
+<strong><code>throws Exception</code></strong>, the superclass.
+<code>throws RuntimeException</code> is not enough.</p>
+<pre><code>class Low extends Exception {
+  Low(String m) { super(m); }
+}</code></pre>
+<p><strong>Own exception:</strong> extend Exception (checked) or
+RuntimeException (unchecked). An overriding method must not add new
+checked exceptions.</p>
+<p><em>Programmer 2013</em> also asked about C++: an exception thrown
+outside a try block calls the function <strong>terminate</strong>.</p>
+<h2 id="threads">Threads</h2>
+<p>Not in the syllabus, but asked four times in Programmer 2011.</p>
+<figure><img src="diagrams/thread-life.svg" alt="Life of a thread"><figcaption>Life of a thread</figcaption></figure>
+<ul>
+<li><strong>The body of the thread stands in
+<code>run()</code></strong>. It is started with
+<code>start()</code>.</li>
+<li>Class with Runnable: must define
+<strong><code>public void run()</code></strong>.</li>
+<li><strong><code>wait()</code>, <code>notify()</code>,
+<code>notifyAll()</code> stand in the class Object</strong>.</li>
+<li><strong>Surely leave the running state: <code>wait()</code>,
+<code>sleep(1000)</code>, <code>aLiveThread.join()</code></strong>.
+<code>yield()</code> is only a hint.</li>
+<li><strong>synchronized:</strong> one thread at a time.
+<strong>Deadlock:</strong> two threads wait for each other.</li>
+</ul>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Run-time error condition</td>
+<td>Exception</td>
+</tr>
+<tr>
+<td>Superclass of all exceptions</td>
+<td>Throwable</td>
+</tr>
+<tr>
+<td>Direct subclasses of Throwable</td>
+<td>Error, Exception</td>
+</tr>
+<tr>
+<td>File for writing not found</td>
+<td>FileNotFoundException</td>
+</tr>
+<tr>
+<td>Runs, wrong output</td>
+<td>Logical error</td>
+</tr>
+<tr>
+<td>Always runs</td>
+<td>finally</td>
+</tr>
+<tr>
+<td>Raises, announces</td>
+<td>throw, throws</td>
+</tr>
+<tr>
+<td>Body of a thread</td>
+<td>run()</td>
+</tr>
+<tr>
+<td>wait and notify</td>
+<td>Object</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Checked: catch or declare.</li>
+<li>One catch block at most, special before general.</li>
+<li>finally runs even after return.</li>
+<li>start() makes a thread, run() alone does not.</li>
+</ul>
+</div>

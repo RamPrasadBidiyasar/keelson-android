@@ -1,0 +1,256 @@
+<div class="chap-head"><div class="chap-num">03</div><div><div class="chap-kicker">Chapter 3</div><h1>Calendar, clock, cubes and figures</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> Calendars and clocks are
+<strong>counting with remainders</strong>. Cubes and figures are
+<strong>counting without missing any</strong>: go in a fixed order.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 6 questions: 2 in ACP 2011, 2 in ACP
+2024, 1 in Programmer 2013 and 1 in Programmer 2024. One of them was
+cancelled.</p>
+<h2 id="calendar">Calendar</h2>
+<p><strong>Odd days</strong> are the days left over after full weeks.
+Only they move the day of the week.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Period</th>
+<th>Odd days</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ordinary year (365 days)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Leap year (366 days)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>100 years</td>
+<td>5</td>
+</tr>
+<tr>
+<td>200 years</td>
+<td>3</td>
+</tr>
+<tr>
+<td>300 years</td>
+<td>1</td>
+</tr>
+<tr>
+<td>400 years</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Month of 31 / 30 days</td>
+<td>3 / 2</td>
+</tr>
+<tr>
+<td>February (28 / 29 days)</td>
+<td>0 / 1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Leap year:</strong> divisible by 4. A century year must be
+divisible by <strong>400</strong>: 2000 was a leap year, 1900 was
+not.</p>
+<p><strong>From the papers:</strong> <strong>1 January 2007 is a Monday.
+What day was 1 January 1995?</strong> (Programmer 2024)</p>
+<p>From 1995 to 2007 there are 12 years with 3 leap years (1996, 2000,
+2004): 12 + 3 = 15 odd days, and 15 = 2 weeks + <strong>1</strong>.
+Going back 1 day from Monday gives <strong>Sunday</strong>.</p>
+<ul>
+<li><strong>The same date one year later</strong> moves 1 day, or 2 days
+if a 29 February lies between. If 1 March 2020 was a Sunday, 1 March
+2021 was a <strong>Monday</strong>: the 29 February of 2020 came before
+1 March 2020.</li>
+<li><strong>Counting days:</strong> 5 March to 20 April, both days
+counted, is 27 + 20 = <strong>47</strong> days.</li>
+<li><strong>A calendar repeats</strong> when the odd days in between
+make full weeks: 2021 and 2027 have the same calendar (1 + 1 + 1 + 2 + 1
++ 1 = 7).</li>
+<li><strong>A date to remember:</strong> 15 August 1947 was a
+<strong>Friday</strong>.</li>
+</ul>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: the century rule</strong> 1800, 1900 and 2100 are
+<strong>not</strong> leap years. Count their February as 28 days.</p>
+</blockquote>
+<h2 id="clock">Clock</h2>
+<figure><img src="diagrams/clock.svg" alt="Angle between the hands"><figcaption>Angle between the hands</figcaption></figure>
+<ul>
+<li>In one minute the minute hand turns <strong>6°</strong> and the hour
+hand <strong>½°</strong>. So the minute hand gains 5½° each minute.</li>
+<li><strong>Angle at H:M = | 30H − 5.5M |.</strong> At 6:40 it is | 180
+− 220 | = <strong>40°</strong>. In 25 minutes the minute hand turns 25 ×
+6 = <strong>150°</strong>.</li>
+<li><strong>The hands meet</strong> every 65 5⁄11 minutes: <strong>11
+times</strong> in 12 hours, 22 times in a day.</li>
+<li><strong>Right angle:</strong> 22 times in 12 hours, 44 times in a
+day. <strong>Straight line (opposite):</strong> 11 times in 12 hours, 22
+in a day.</li>
+<li><strong>A clock that gains:</strong> set right at 6 a.m., gaining 5
+minutes an hour. At 6 p.m. it has gained 12 × 5 = 60 minutes and shows
+<strong>7:00 p.m.</strong></li>
+<li><strong>Mirror image</strong> (mirror on the side): subtract from
+<strong>11:60</strong>. The mirror image of 3:40 is 11:60 − 3:40 =
+<strong>8:20</strong>.</li>
+</ul>
+<h2 id="cubes-and-dice">Cubes and dice</h2>
+<p><strong>Opposite faces from views:</strong> two faces seen together
+in one view are <strong>neighbours</strong>. The face that is
+<strong>never</strong> seen with a given face is the one opposite
+it.</p>
+<p><strong>From the papers (Programmer 2013):</strong> view 1 shows R on
+top, P in front, Q on the right. View 2 shows S, T, R. View 3 shows Q,
+U, S.</p>
+<ul>
+<li>R is seen with P, Q, S and T, so <strong>U</strong> is opposite
+R.</li>
+<li>Q is seen with R, P, U and S, so <strong>T</strong> is opposite
+Q.</li>
+<li>The pair that is left is <strong>P and S</strong>: the letter
+opposite P is <strong>S</strong>.</li>
+</ul>
+<p><strong>A normal die:</strong> opposite faces add up to
+<strong>7</strong> (1–6, 2–5, 3–4).</p>
+<figure><img src="diagrams/painted-cube.svg" alt="A painted cube cut into small cubes"><figcaption>A painted cube cut into small cubes</figcaption></figure>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: corners always 8</strong> However large the cube,
+exactly <strong>8</strong> small cubes (the corners) have three painted
+faces.</p>
+</blockquote>
+<h2 id="counting-figures">Counting figures</h2>
+<p>Count in a <strong>fixed order</strong>: first the smallest pieces,
+then the figures made of two pieces, then three, and so on.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Figure</th>
+<th>Triangles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lines from the top corner cut the base into k parts</td>
+<td>k(k + 1) ÷ 2</td>
+</tr>
+<tr>
+<td>Three lines from the top corner (4 parts)</td>
+<td>10</td>
+</tr>
+<tr>
+<td>The same with one line across, parallel to the base</td>
+<td>twice as many</td>
+</tr>
+<tr>
+<td>A square with both diagonals</td>
+<td>8</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>From the papers:</strong> ACP 2011 and ACP 2024 used
+<strong>the same figure</strong>, a rectangle with lines to a point
+outside it. Both keys give <strong>15</strong> triangles. We checked the
+count with a small program (<code>Tools/figcount.py</code>) that tries
+every set of three lines.</p>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: the large triangles</strong> The triangles that
+<strong>cross</strong> an inside line are the easiest to miss. Count
+them last, on purpose.</p>
+</blockquote>
+<p><strong>Odd figure out:</strong> ACP 2011 showed four figures, each a
+closed shape cut in two by one line. RPSC <strong>cancelled</strong> it:
+more than one figure can be called the odd one.</p>
+<h2 id="venn-diagrams-of-classes">Venn diagrams of classes</h2>
+<figure><img src="diagrams/venn-types.svg" alt="Four common pictures of three classes"><figcaption>Four common pictures of three classes</figcaption></figure>
+<p>Ask for each pair: is one <strong>inside</strong> the other, do they
+<strong>overlap</strong>, or are they <strong>apart</strong>?</p>
+<ul>
+<li><strong>India, Rajasthan, Jaipur:</strong> one inside the other,
+three times.</li>
+<li><strong>Metals, iron, copper:</strong> iron and copper lie apart,
+both inside metals.</li>
+<li><strong>TV singers, stage singers, radio singers:</strong> one
+singer can do all three or only some, so <strong>each overlaps the other
+two</strong> (ACP 2024).</li>
+<li><strong>Fruits, vegetables, mangoes:</strong> fruits and vegetables
+apart, mangoes inside fruits.</li>
+<li><strong>Doctors, women, mothers:</strong> mothers inside women, and
+doctors overlap both.</li>
+</ul>
+<p><strong>Numbers in a Venn diagram:</strong> <em>at least one</em> =
+total − <em>none</em>. Of 350 workers, 42 failed all three tests, so
+<strong>308</strong> passed at least one.</p>
+<h2 id="mirror-images-of-letters">Mirror images of letters</h2>
+<p>These capital letters look the same in a <strong>vertical
+mirror</strong> (mirror on the side): <strong>A H I M O T U V W X
+Y</strong>.</p>
+<p>A <strong>word</strong> reads the same only if all its letters are of
+this kind <strong>and</strong> it reads the same backwards:
+<strong>MOM</strong> does, while DAD and NOON do not, since D and N
+change.</p>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 January 2007 Monday, so 1 January 1995</td>
+<td>Sunday</td>
+</tr>
+<tr>
+<td>Odd days in 100 / 400 years</td>
+<td>5 / 0</td>
+</tr>
+<tr>
+<td>Is 1900 a leap year?</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Angle at H:M</td>
+<td>30H − 5.5M, without the sign</td>
+</tr>
+<tr>
+<td>Hands meet in 12 hours</td>
+<td>11 times</td>
+</tr>
+<tr>
+<td>Mirror image of a time</td>
+<td>11:60 minus it</td>
+</tr>
+<tr>
+<td>Letter opposite P (Programmer 2013)</td>
+<td>S</td>
+</tr>
+<tr>
+<td>Painted cube: three faces</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Triangles in the figure of 2011 and 2024</td>
+<td>15</td>
+</tr>
+<tr>
+<td>TV, stage, radio singers</td>
+<td>three overlapping circles</td>
+</tr>
+<tr>
+<td>At least one of the sets</td>
+<td>total − none</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Only odd days move the day of the week.</li>
+<li>A century is a leap year only if it divides by 400.</li>
+<li>At H:M the angle is | 30H − 5.5M |.</li>
+<li>The face never seen beside a face is the opposite one.</li>
+<li>Count figures from the smallest piece up, and the large crossing
+ones last.</li>
+</ul>
+</div>

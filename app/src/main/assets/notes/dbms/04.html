@@ -1,0 +1,434 @@
+<div class="chap-head"><div class="chap-num">04</div><div><div class="chap-kicker">Chapter 4</div><h1>Relational algebra and calculus</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> Algebra builds the answer
+<strong>step by step</strong> with operations on tables. Calculus only
+<strong>describes</strong> the answer. Both can ask for the same
+things.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 29 questions, with 6 in Programmer
+2024 and 4 in ACP 2024. Learn three things well: which operation does
+what, the <strong>smallest and largest sizes</strong> of results, and
+reading an expression on a small table.</p>
+<h2 id="the-operations">The operations</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Operation</th>
+<th>Input</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>σ</strong></td>
+<td>Selection</td>
+<td>1 table</td>
+<td>Picks <strong>rows</strong> by a condition</td>
+</tr>
+<tr>
+<td><strong>π</strong></td>
+<td>Projection</td>
+<td>1 table</td>
+<td>Picks <strong>columns</strong>, removes repeats</td>
+</tr>
+<tr>
+<td><strong>ρ</strong></td>
+<td>Rename</td>
+<td>1 table</td>
+<td>Gives new names</td>
+</tr>
+<tr>
+<td><strong>∪</strong></td>
+<td>Union</td>
+<td>2 tables</td>
+<td>Rows in either</td>
+</tr>
+<tr>
+<td><strong>−</strong></td>
+<td>Set difference</td>
+<td>2 tables</td>
+<td>Rows in the first and <strong>not</strong> in the second</td>
+</tr>
+<tr>
+<td><strong>×</strong></td>
+<td>Cartesian product</td>
+<td>2 tables</td>
+<td>Every row beside every row</td>
+</tr>
+</tbody>
+</table></div>
+<p>These six are the <strong>fundamental</strong> operations. <strong>∩,
+⋈ and ÷ are not</strong>: they can be built from the six.</p>
+<ul>
+<li><strong>Unary:</strong> σ, π, ρ. <strong>Binary:</strong> all the
+others.</li>
+<li>Algebra is <strong>procedural</strong>. Every result is again a
+relation (<strong>closure</strong>), so operations can be nested.</li>
+<li>A result is a <strong>set</strong>, so projection removes repeats.
+SQL keeps them unless you write <code>DISTINCT</code>.</li>
+</ul>
+<figure><img src="diagrams/algebra-ops.svg" alt="Selection, projection and natural join on small tables"><figcaption>Selection, projection and natural join on small tables</figcaption></figure>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: rows or columns?</strong> "Only certain
+<strong>columns</strong>" is <strong>projection</strong> (asked in 2011,
+2014 and 2024). The everyday word "select" misleads: σ is about
+<strong>rows</strong>.</p>
+</blockquote>
+<h2 id="set-operations">Set operations</h2>
+<p>∪, ∩ and − need <strong>union compatible</strong> tables: the same
+number of attributes, with matching domains in order. × does not.</p>
+<ul>
+<li>R ∩ S = R − (R − S)</li>
+<li>(R − S) ∪ (S − R) = (R ∪ S) − (R ∩ S): in exactly one of the
+two</li>
+<li>∪ and ∩ are commutative and associative. <strong>− is
+neither.</strong></li>
+</ul>
+<p><strong>Programmer 2024</strong> listed four expressions and asked
+which give the same output. (Student ∩ Faculty) ∪ (Faculty ∩ Student) is
+just Student ∩ Faculty. (Student ∪ Faculty) − (Student ∩ Faculty) is
+everything <strong>except</strong> that.</p>
+<h3 id="sizes-with-r--m-and-s--n">Sizes, with |R| = m and |S| = n</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Smallest</th>
+<th>Largest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R ∪ S</td>
+<td>larger of m, n</td>
+<td>m + n</td>
+</tr>
+<tr>
+<td>R ∩ S</td>
+<td>0</td>
+<td>smaller of m, n</td>
+</tr>
+<tr>
+<td>R − S</td>
+<td>m − n, or 0</td>
+<td>m</td>
+</tr>
+<tr>
+<td><strong>R × S</strong></td>
+<td><strong>m × n</strong></td>
+<td><strong>m × n</strong></td>
+</tr>
+<tr>
+<td><strong>R ⋈ S</strong></td>
+<td><strong>0</strong></td>
+<td><strong>m × n</strong></td>
+</tr>
+<tr>
+<td>σ(R)</td>
+<td>0</td>
+<td>m</td>
+</tr>
+<tr>
+<td>π(R)</td>
+<td>1, if R is not empty</td>
+<td>m</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Example:</em> X(code, item) has 4 rows and Y(item, qty) has 3.
+Their product has 4 × 3 = <strong>12</strong> rows (Programmer 2024).
+The columns <strong>add</strong>.</p>
+<h2 id="joins">Joins</h2>
+<figure><img src="diagrams/joins.svg" alt="The family of joins and the rows each one keeps"><figcaption>The family of joins and the rows each one keeps</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Join</th>
+<th>Condition</th>
+<th>Common columns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Theta join</strong></td>
+<td>any of =, &lt;, &gt; ...</td>
+<td>both kept</td>
+</tr>
+<tr>
+<td><strong>Equijoin</strong></td>
+<td>only =</td>
+<td>both kept</td>
+</tr>
+<tr>
+<td><strong>Natural join</strong></td>
+<td>equal on <strong>all</strong> common attributes</td>
+<td>kept <strong>once</strong></td>
+</tr>
+<tr>
+<td><strong>Left outer</strong> ⟕</td>
+<td>plus unmatched rows of the left table</td>
+<td>nulls on the right</td>
+</tr>
+<tr>
+<td><strong>Right outer</strong> ⟖</td>
+<td>plus unmatched rows of the right table</td>
+<td>nulls on the left</td>
+</tr>
+<tr>
+<td><strong>Full outer</strong> ⟗</td>
+<td>plus both</td>
+<td>nulls</td>
+</tr>
+<tr>
+<td><strong>Semijoin</strong> ⋉</td>
+<td>rows of R that have a partner</td>
+<td>only R's columns</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Theta join = <strong>selection on a Cartesian product</strong>: R
+⋈<sub>θ</sub> S = σ<sub>θ</sub>(R × S).</li>
+<li>Natural join = product + selection + projection. RPSC 2011 gave the
+option "selection and Cartesian product".</li>
+<li>R(A, B, C) ⋈ S(B, C, D) has the columns <strong>(A, B, C,
+D)</strong>.</li>
+<li><strong>No common attribute:</strong> natural join = Cartesian
+product.</li>
+<li><strong>Same attributes:</strong> natural join = intersection.</li>
+<li>The join that does <strong>not</strong> keep unmatched rows is the
+<strong>inner</strong> join.</li>
+</ul>
+<h3 id="sizes-with-keys">Sizes with keys</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Rows in R ⋈ S on B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B is the key of S</td>
+<td>at most |R|</td>
+</tr>
+<tr>
+<td>B is also a foreign key in R, never null</td>
+<td><strong>exactly |R|</strong></td>
+</tr>
+<tr>
+<td>B is the key of both</td>
+<td>at most the smaller</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="worked-example-outer-joins">Worked example: outer joins</h3>
+<p>R(A, B) = {(1, 5), (2, 5), (3, 6)} and S(B, C) = {(5, 8), (5, 9), (7,
+8)}.</p>
+<ol type="1">
+<li>Rows with B = 5: 2 × 2 = 4 matches. Inner join:
+<strong>4</strong>.</li>
+<li>(3, 6) has no partner. Left outer: 4 + 1 = <strong>5</strong>.</li>
+<li>(7, 8) has no partner. Full outer: 5 + 1 = <strong>6</strong>.</li>
+</ol>
+<h2 id="division-for-all">Division: "for all"</h2>
+<p>R(A, B) ÷ S(B) gives every A that is paired with <strong>all</strong>
+the B values in S.</p>
+<figure><img src="diagrams/division.svg" alt="Division keeps the students who took every core course"><figcaption>Division keeps the students who took every core course</figcaption></figure>
+<ul>
+<li>The result has only the attributes that are not in S.</li>
+<li>Formula: π<sub>A</sub>(R) − π<sub>A</sub>((π<sub>A</sub>(R) × S) −
+R). In words: all A, minus those with a missing pair.</li>
+<li>60 rows divided by 4 rows can give at most 60 / 4 = 15 rows.</li>
+</ul>
+<h2 id="rules-that-help">Rules that help</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>True?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>σ<sub>p</sub>(σ<sub>q</sub>(R)) = σ<sub>p ∧ q</sub>(R)</td>
+<td>Yes, and the order does not matter</td>
+</tr>
+<tr>
+<td>σ<sub>p ∨ q</sub>(R) = σ<sub>p</sub>(R) ∪ σ<sub>q</sub>(R)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>σ<sub>p</sub>(R ⋈ S) = σ<sub>p</sub>(R) ⋈ S, if p uses only R</td>
+<td>Yes: "push selection down"</td>
+</tr>
+<tr>
+<td>π<sub>A</sub>(R ∪ S) = π<sub>A</sub>(R) ∪ π<sub>A</sub>(S)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>π<sub>A</sub>(R − S) = π<sub>A</sub>(R) − π<sub>A</sub>(S)</td>
+<td><strong>No</strong></td>
+</tr>
+<tr>
+<td>π<sub>A</sub>(R ∩ S) = π<sub>A</sub>(R) ∩ π<sub>A</sub>(S)</td>
+<td><strong>No</strong></td>
+</tr>
+<tr>
+<td>R ⟕ S = S ⟕ R</td>
+<td><strong>No</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>We tested these on 4,000 random pairs of small tables.</p>
+<h2 id="writing-queries">Writing queries</h2>
+<p><strong>1. Condition and columns.</strong> Names of customers with a
+balance over 3000 (Programmer 2013): π<sub>cname</sub>(σ<sub>balance
+&gt; 3000</sub>(DEPOSIT))</p>
+<p><strong>2. Two conditions.</strong> Salary over 40000
+<strong>and</strong> in Delhi (ACP 2024): σ<sub>salary &gt; 40000 ∧ city
+= 'Delhi'</sub>(EMP)</p>
+<p><strong>3. "Not", "none".</strong> Departments with no employee:
+π<sub>dno</sub>(DEPT) − π<sub>dno</sub>(EMP)</p>
+<p><strong>4. "Both".</strong> Students who took C1 and C2: intersect
+two results. Writing cid = 'C1' ∧ cid = 'C2' in one σ is <strong>always
+empty</strong>, because one row has one cid.</p>
+<p><strong>5. "All".</strong> Use ÷.</p>
+<p><strong>6. Highest value.</strong> Take all salaries, minus those
+that are below some other salary: π<sub>sal</sub>(E) −
+π<sub>E1.sal</sub>(σ<sub>E1.sal &lt; E2.sal</sub>(ρ<sub>E1</sub>(E) ×
+ρ<sub>E2</sub>(E)))</p>
+<p><strong>7. Clients of a banker with their cities:</strong> join on
+the name. A plain product without the join condition pairs each client
+with every city.</p>
+<h3 id="reading-an-expression-on-a-table">Reading an expression on a
+table</h3>
+<p>District(name, population) = {(JA, 10), (AJ, 50), (MM, 5)}</p>
+<p>σ<sub>name = 'AJ' ∨ population &gt; 5</sub>(District) works row by
+row: JA passes (10 &gt; 5), AJ passes, MM fails. Then a set difference
+removes rows found by the second part. <strong>Always write the small
+result of each bracket first</strong>, from the inside out.</p>
+<h2 id="what-basic-algebra-cannot-do">What basic algebra cannot do</h2>
+<ul>
+<li><strong>Transitive closure:</strong> "all vertices reachable from a
+vertex" needs an unknown number of joins (Programmer 2013). One, two or
+three steps are possible.</li>
+<li><strong>Aggregates</strong> such as average and sum. Extended
+algebra adds γ: γ<sub>dept, AVG(sal)</sub>(EMP) gives one row for each
+department.</li>
+</ul>
+<h2 id="relational-calculus">Relational calculus</h2>
+<p>Calculus is <strong>non-procedural</strong> (2011).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Tuple calculus</th>
+<th>Domain calculus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Variable stands for</td>
+<td>a tuple</td>
+<td>an attribute value</td>
+</tr>
+<tr>
+<td>Form</td>
+<td>{ t | P(t) }</td>
+<td>{ &lt;x, y&gt; | P(x, y) }</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>QUEL</td>
+<td><strong>QBE</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>{ t | t ∈ r ∧ t[A] = 10 ∧ t[B] = 20 } = σ<sub>A = 10 ∧ B =
+20</sub>(r) = σ<sub>A = 10</sub>(r) ∩ σ<sub>B = 20</sub>(r) (ACP
+2014)</li>
+<li>∃ "there exists", ∀ "for all". ∀x P(x) is the same as ¬∃x
+¬P(x).</li>
+<li><strong>Unsafe</strong> expression: { t | ¬(t ∈ R) } has no end.
+<strong>Safe</strong> ones give finite results.</li>
+</ul>
+<blockquote class="warn">
+<p><strong>⚠️ Expressive power</strong> Relational algebra has the
+<strong>same</strong> power as <strong>safe</strong> relational calculus
+(Programmer 2013). "Algebra is more expressive than calculus" is the
+<strong>wrong</strong> statement in ACP 2014. A language with at least
+the power of algebra is <strong>relationally complete</strong>.</p>
+</blockquote>
+<h2 id="questions-that-rpsc-cancelled">Questions that RPSC
+cancelled</h2>
+<p>Programmer 2013 cancelled a question on R(A, B) joined to S(C, D) on
+A = C and B = D. The rows are those of the intersection, but the join
+also has the extra columns C and D, so no option was exact. If you
+project on A and B, it <strong>is</strong> the intersection.</p>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rows by condition, chosen columns</td>
+<td>σ, π</td>
+</tr>
+<tr>
+<td>In one table and not in the other</td>
+<td>Set difference</td>
+</tr>
+<tr>
+<td>Cartesian product is</td>
+<td>Binary; m × n rows</td>
+</tr>
+<tr>
+<td>Join size</td>
+<td>0 to m × n</td>
+</tr>
+<tr>
+<td>Common attribute needed, kept once</td>
+<td>Natural join</td>
+</tr>
+<tr>
+<td>Join that loses unmatched rows</td>
+<td>Inner join</td>
+</tr>
+<tr>
+<td>"All"</td>
+<td>Division</td>
+</tr>
+<tr>
+<td>Projection of A, different from A</td>
+<td>Smaller arity for certain</td>
+</tr>
+<tr>
+<td>Reachability</td>
+<td>Not possible</td>
+</tr>
+<tr>
+<td>Algebra, calculus</td>
+<td>Procedural, non-procedural</td>
+</tr>
+<tr>
+<td>Same power as algebra</td>
+<td>Safe calculus</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>σ rows, π columns, × multiplies rows and adds columns.</li>
+<li>Natural join: no common attribute gives the product, all common
+gives the intersection.</li>
+<li>Join sizes run from 0 to m × n. Keys and foreign keys narrow
+this.</li>
+<li>"Both" is an intersection, "none" is a difference, "all" is a
+division.</li>
+</ul>
+</div>

@@ -1,0 +1,438 @@
+<div class="chap-head"><div class="chap-num">02</div><div><div class="chap-kicker">Chapter 2</div><h1>The physical layer: signals, media, coding, multiplexing</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> The physical layer moves
+<strong>single bits</strong> from one node to the next, as voltage,
+light or radio waves.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 31 questions, 2 in Programmer 2024
+and <strong>5 in ACP 2024</strong>. Favourites: modes, fibre, delay
+sums, characters per second, multiplexers, bandwidth against
+throughput.</p>
+<p><strong>Its job:</strong> <strong>bit-by-bit delivery</strong>
+(Programmer 2024). It fixes voltage, bit length, connectors, direction
+and synchronisation of bits.</p>
+<h2 id="signals">Signals</h2>
+<p><strong>Analog:</strong> any value in a range.
+<strong>Digital:</strong> a few fixed levels. <strong>Frequency</strong>
+= cycles per second (Hz) = 1 / period.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bandwidth</strong> (Hz)</td>
+<td>highest − lowest frequency</td>
+</tr>
+<tr>
+<td><strong>Bandwidth</strong> (bps)</td>
+<td><strong>theoretical maximum</strong> of a link</td>
+</tr>
+<tr>
+<td><strong>Throughput</strong></td>
+<td><strong>data rate really achieved</strong> (ACP 2024)</td>
+</tr>
+<tr>
+<td><strong>Bit rate</strong></td>
+<td>bits per second</td>
+</tr>
+<tr>
+<td><strong>Baud rate</strong></td>
+<td><strong>signal elements</strong> per second</td>
+</tr>
+<tr>
+<td><strong>Jitter</strong></td>
+<td>changing delay</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bit rate = baud rate × bits per element.</strong> L different
+elements carry log₂L bits.</p>
+<h3 id="what-harms-a-signal">What harms a signal</h3>
+<ul>
+<li><strong>Attenuation:</strong> <strong>loss of energy</strong> on the
+way (ACP 2024, 2011). Remedy: amplifier or repeater.</li>
+<li><strong>Distortion:</strong> the shape changes, because frequencies
+travel at different speeds.</li>
+<li><strong>Noise:</strong> <strong>thermal</strong> (always there),
+<strong>crosstalk</strong> (from the next wire),
+<strong>impulse</strong> (spikes, burst errors).</li>
+</ul>
+<p><strong>Decibel:</strong> dB = 10 log₁₀(P₂/P₁). <strong>−3 dB =
+half</strong> the power, +10 dB = 10 times. Along a path, decibels are
+<strong>added</strong>.</p>
+<h3 id="limits-of-a-channel">Limits of a channel</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Formula</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nyquist</strong></td>
+<td>C = 2B log₂L</td>
+<td><strong>no noise</strong>, L levels</td>
+</tr>
+<tr>
+<td><strong>Shannon</strong></td>
+<td>C = B log₂(1 + S/N)</td>
+<td><strong>with noise</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Nyquist:</em> 3,000 Hz, 2 levels: 2 × 3,000 × 1 = <strong>6,000
+bps</strong>.</p>
+<p><em>Shannon:</em> telephone line, 3,000 Hz, 30 dB.</p>
+<ol type="1">
+<li>30 dB means S/N = 10³ = 1,000</li>
+<li>3,000 × log₂(1,001) ≈ 3,000 × 9.97 ≈ <strong>30 kbps</strong></li>
+</ol>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: dB in the Shannon formula</strong> Change dB to a
+plain ratio first. S/N = 10^(dB/10).</p>
+</blockquote>
+<h3 id="delay">Delay</h3>
+<figure><img src="diagrams/delays.svg" alt="Transmission and propagation"><figcaption>Transmission and propagation</figcaption></figure>
+<ul>
+<li><strong>Transmission time = size / bandwidth</strong></li>
+<li><strong>Propagation time = distance / speed of the signal</strong>
+(about 2 × 10⁸ m/s in cable and fibre)</li>
+<li><strong>Latency</strong> = transmission + propagation + queueing +
+processing</li>
+<li><strong>Bandwidth-delay product</strong> = bits on the link at one
+moment</li>
+</ul>
+<p><em>Example (ACP 2024):</em> 2.5 kB, 1 Gbps, 12,000 km, 2.4 × 10⁸
+m/s.</p>
+<ol type="1">
+<li>Propagation: 12 × 10⁶ / 2.4 × 10⁸ = <strong>50 ms</strong></li>
+<li>Transmission: 20,000 / 10⁹ = <strong>0.02 ms</strong></li>
+</ol>
+<p><em>Programmer 2011:</em> 6,254 km of fibre: 6,254,000 / 2 × 10⁸ =
+<strong>31.27 ms</strong>. <strong>Bit error rate</strong> = wrong bits
+/ all bits: 295 errors in 8 hours at 2.048 Mbps give <strong>5 ×
+10⁻⁹</strong>.</p>
+<h2 id="transmission-modes">Transmission modes</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Direction</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Simplex</strong></td>
+<td>one only</td>
+<td><strong>television</strong>, keyboard</td>
+</tr>
+<tr>
+<td><strong>Half-duplex</strong></td>
+<td>both, <strong>not at the same time</strong></td>
+<td>walkie-talkie</td>
+</tr>
+<tr>
+<td><strong>Full-duplex</strong></td>
+<td>both at once</td>
+<td>telephone; best for <strong>interactive</strong> work</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Parallel:</strong> many wires, short distance.
+<strong>Serial:</strong> one channel, long distance.</li>
+<li><strong>Asynchronous:</strong> <strong>start and stop bit</strong>
+around each byte, gaps allowed; keyboard.</li>
+<li><strong>Synchronous:</strong> steady stream <strong>without</strong>
+start and stop bits, faster.</li>
+<li><strong>Isochronous:</strong> constant rate for sound and
+video.</li>
+</ul>
+<p><em>Characters per second at 2,400 bps:</em> asynchronous with 8 + 1
++ 1 bits: 2,400 / 10 = 240. <strong>Synchronous</strong> with 7 + 1
+bits: 2,400 / 8 = <strong>300</strong> (Programmer 2013; the start and
+stop bits in its text are a trap).</p>
+<p><em>Programmer 2011:</em> 9,600 baud with start bit, 8 data bits and
+parity bit. There is no official key. The best choice is
+<strong>800</strong>: 12 bits per character, with two stop bits that the
+question forgot to mention.</p>
+<p><strong>RS-232</strong> is the standard for <strong>serial
+ports</strong> (Programmer 2013). <strong>DTE</strong> = computer,
+<strong>DCE</strong> = modem. RTS asks, CTS answers. On data lines 1 is
+<strong>negative</strong> (−3 to −15 V).</p>
+<p><strong>Modem</strong> = modulator + demodulator: digital to analog
+<strong>and</strong> back. Two modems begin with a
+<strong>handshake</strong>.</p>
+<h2 id="media">Media</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Guided</th>
+<th>Facts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>UTP</strong></td>
+<td><strong>unshielded twisted pair</strong>, RJ-45, segment of
+<strong>100 m</strong>; twisting cancels noise</td>
+</tr>
+<tr>
+<td><strong>STP</strong></td>
+<td>metal shield, less noise, dearer</td>
+</tr>
+<tr>
+<td><strong>Coaxial</strong></td>
+<td>core and braid, BNC; thin 185 m, thick 500 m</td>
+</tr>
+<tr>
+<td><strong>Optical fibre</strong></td>
+<td><strong>light</strong>; SC and ST connectors</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fibre:</strong> the core has a <strong>higher refractive
+index</strong> than the cladding, so light stays inside by <strong>total
+internal reflection</strong>.</p>
+<figure><img src="diagrams/fibre.svg" alt="Three kinds of fibre"><figcaption>Three kinds of fibre</figcaption></figure>
+<ul>
+<li>Good: <strong>fast, low noise, hard to tap</strong> (ACP 2011),
+little loss, long distance. Bad: costly, joining needs skill.</li>
+<li><strong>LED:</strong> cheap, short links, couples about <strong>100
+μW</strong> (Programmer 2011). <strong>Laser:</strong> long
+distance.</li>
+</ul>
+<p><strong>Unguided:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Range</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Radio</strong></td>
+<td>up to 1 GHz</td>
+<td>all directions, through walls</td>
+</tr>
+<tr>
+<td><strong>Microwave</strong></td>
+<td>1 to 300 GHz</td>
+<td>narrow beam, <strong>line of sight</strong></td>
+</tr>
+<tr>
+<td><strong>Infrared</strong></td>
+<td>above 300 GHz</td>
+<td><strong>not through walls</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Ground waves below 2 MHz, <strong>sky waves</strong> (ionosphere) 2
+to 30 MHz, line of sight above 30 MHz.</li>
+<li><strong>Geostationary satellite:</strong> about 36,000 km high,
+<strong>three</strong> cover almost the earth, delay about <strong>0.25
+s</strong> for one hop.</li>
+</ul>
+<p><strong>Channels by speed:</strong> <strong>narrowband
+(slowest)</strong>, voice band (4 kHz), wideband.</p>
+<p><strong>Baseband:</strong> whole bandwidth is <strong>one
+channel</strong>, digital: <strong>LAN</strong> (ACP 2024).
+<strong>Broadband:</strong> many channels, on coaxial cable, fibre or
+microwave (ACP 2011).</p>
+<h2 id="line-coding-digital-data-digital-signal">Line coding: digital
+data, digital signal</h2>
+<figure><img src="diagrams/line-codes.svg" alt="The bits 01001100 in five codes"><figcaption>The bits 01001100 in five codes</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NRZ-L</strong></td>
+<td>level shows the bit</td>
+</tr>
+<tr>
+<td><strong>NRZ-I</strong></td>
+<td><strong>1 inverts</strong>, 0 stays</td>
+</tr>
+<tr>
+<td><strong>Manchester</strong></td>
+<td><strong>transition in the middle</strong> of each bit; 802.3: 1 =
+low to high</td>
+</tr>
+<tr>
+<td><strong>Differential Manchester</strong></td>
+<td>transition in the middle always; <strong>0 = also one at the
+start</strong></td>
+</tr>
+<tr>
+<td><strong>AMI</strong></td>
+<td>0 = no voltage, 1 = + and − <strong>in turn</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Manchester:</strong> the clock is in the signal, but two
+elements per bit. <strong>Bit rate = half the baud rate</strong>
+(Programmer 2011). 10 Mbps needs 20 Mbaud.</li>
+<li><strong>4B/5B:</strong> 4 bits become 5, no long runs of zeros. 100
+Mbps becomes 125 Mbaud.</li>
+<li><strong>Scrambling:</strong> replaces long runs of zeros, so that
+the data <strong>look random</strong> (Programmer 2024). It sits in the
+<strong>transmitter</strong> of a synchronous modem.
+<strong>B8ZS</strong> replaces 8 zeros, <strong>HDB3</strong> 4
+zeros.</li>
+</ul>
+<h2 id="modulation-digital-data-analog-signal">Modulation: digital data,
+analog signal</h2>
+<p><strong>ASK</strong> changes the amplitude (weak against noise),
+<strong>FSK</strong> the frequency, <strong>PSK</strong> the phase,
+<strong>QAM</strong> amplitude <strong>and</strong> phase.</p>
+<figure><img src="diagrams/constellations.svg" alt="Points show amplitude and phase"><figcaption>Points show amplitude and phase</figcaption></figure>
+<p><em>Example:</em> 1,200 baud with 16 elements: 1,200 × 4 = 4,800 bps.
+9,600 bps with 4 bits per element: 2,400 baud.</p>
+<p><strong>Analog data on an analog carrier:</strong> AM, FM, PM.</p>
+<h2 id="pcm-analog-data-digital-signal">PCM: analog data, digital
+signal</h2>
+<p><strong>Sampling → quantising → encoding.</strong> Sampling rate ≥
+<strong>2 × highest frequency</strong>.</p>
+<p><em>Voice:</em> 4 kHz: 8,000 samples × 8 bits = <strong>64
+kbps</strong>.</p>
+<p><strong>Delta modulation:</strong> one bit per sample, up or
+down.</p>
+<h2 id="multiplexing">Multiplexing</h2>
+<figure><img src="diagrams/multiplexing.svg" alt="FDM divides frequency, TDM divides time"><figcaption>FDM divides frequency, TDM divides time</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Shares</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FDM</strong></td>
+<td>frequency</td>
+<td>analog, <strong>guard bands</strong></td>
+</tr>
+<tr>
+<td><strong>WDM</strong></td>
+<td>wavelength</td>
+<td>fibre</td>
+</tr>
+<tr>
+<td><strong>Synchronous TDM</strong></td>
+<td>time, <strong>fixed slots</strong></td>
+<td>empty slots are wasted</td>
+</tr>
+<tr>
+<td><strong>Statistical TDM</strong></td>
+<td>time, slots on demand</td>
+<td>slots carry an <strong>address</strong></td>
+</tr>
+<tr>
+<td><strong>CDMA</strong></td>
+<td>code</td>
+<td>all send at once, orthogonal codes</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>T1:</strong> 24 channels, (24 × 8 + 1) × 8,000 =
+<strong>1.544 Mbps</strong>. <strong>E1:</strong> 32 slots,
+<strong>2.048 Mbps</strong>. STM-1 = OC-3 = 155.52 Mbps.</li>
+<li>FDM of n channels has <strong>n − 1</strong> guard bands.</li>
+</ul>
+<p><em>Example (Programmer 2013):</em> six 1,200 bps terminals and n of
+300 bps on a 9,600 bps line: 9,600 − 7,200 = 2,400, so n =
+<strong>8</strong>.</p>
+<p><em>Time-division switch:</em> lines = frame period / (2 × access
+time). 125 μs / (2 × 100 ns) = <strong>625</strong>.</p>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Physical layer delivers</td>
+<td>Bit by bit</td>
+</tr>
+<tr>
+<td>Loss of signal energy</td>
+<td>Attenuation</td>
+</tr>
+<tr>
+<td>Both directions, not together</td>
+<td>Half-duplex</td>
+</tr>
+<tr>
+<td>Television</td>
+<td>Simplex</td>
+</tr>
+<tr>
+<td>Whole bandwidth, one channel</td>
+<td>Baseband, LAN</td>
+</tr>
+<tr>
+<td>Theoretical against real rate</td>
+<td>Bandwidth, throughput</td>
+</tr>
+<tr>
+<td>UTP segment</td>
+<td>100 m</td>
+</tr>
+<tr>
+<td>Fibre carries</td>
+<td>Light</td>
+</tr>
+<tr>
+<td>RS-232</td>
+<td>Serial ports</td>
+</tr>
+<tr>
+<td>Use of scramblers</td>
+<td>Data look random</td>
+</tr>
+<tr>
+<td>Manchester: bit rate</td>
+<td>Half the baud rate</td>
+</tr>
+<tr>
+<td>No noise</td>
+<td>Nyquist, 2B log₂L</td>
+</tr>
+<tr>
+<td>Noise</td>
+<td>Shannon, B log₂(1 + S/N)</td>
+</tr>
+<tr>
+<td>Voice channel</td>
+<td>64 kbps</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Transmission time depends on size and bandwidth, propagation time
+only on distance and speed.</li>
+<li>Convert decibels before using Shannon.</li>
+<li>Manchester always has a transition in the middle of the bit.</li>
+<li>Synchronous characters have no start and stop bits.</li>
+</ul>
+</div>

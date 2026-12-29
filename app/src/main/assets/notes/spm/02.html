@@ -1,0 +1,435 @@
+<div class="chap-head"><div class="chap-num">02</div><div><div class="chap-kicker">Chapter 2</div><h1>Metrics for process, project and product</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> What is measured can be
+judged, compared and improved. A number alone says little: it needs a
+<strong>relation</strong> to size or to earlier projects.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 30 questions: 9 in ACP 2024, 4 in
+2014, 16 in 2011 and 1 in Programmer 2013.</p>
+<h2 id="measure-metric-indicator">Measure, metric, indicator</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Measure</strong></td>
+<td>a single value</td>
+<td>12 errors in one review</td>
+</tr>
+<tr>
+<td><strong>Metric</strong></td>
+<td>degree to which a system has an attribute</td>
+<td>errors per review hour</td>
+</tr>
+<tr>
+<td><strong>Indicator</strong></td>
+<td>metrics that give insight</td>
+<td>the rate rises, change something</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Purpose: to quantify an attribute, in order to assess the
+quality</strong> (ACP 2024).</li>
+<li><strong>Why measure? To characterise, evaluate, predict and
+improve</strong> (ACP 2011: all of the above).</li>
+<li><strong>Only measuring shows whether a group is improving or
+not</strong> (ACP 2011).</li>
+<li><strong>Ambiguity is a danger: data without context are
+misinterpreted</strong> (ACP 2024).</li>
+<li><strong>A product metric should be easy to compute</strong> (ACP
+2011).</li>
+<li><strong>Descriptive statistics alone do not show whether a trend is
+significant</strong> (ACP 2024). For this a <strong>control
+chart</strong> is used.</li>
+</ul>
+<h2 id="three-kinds">Three kinds</h2>
+<figure><img src="diagrams/metric-kinds.svg" alt="Process, project and product metrics"><figcaption>Process, project and product metrics</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Process</strong></td>
+<td>measures methods, techniques and tools (ACP 2011), over all
+projects</td>
+</tr>
+<tr>
+<td><strong>Project</strong></td>
+<td>assess the status, track risks, find problem areas, adjust the work
+flow</td>
+</tr>
+<tr>
+<td><strong>Product</strong></td>
+<td>size, complexity, quality of the software</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Project indicators: status, risks, problem areas: all the
+above</strong> (Programmer 2013).</li>
+<li><strong>Reviewing the statement of scope is not supported by project
+metrics</strong> (ACP 2024).</li>
+<li><strong>Project metrics measure inputs, outputs and results, but not
+markets</strong> (ACP 2011).</li>
+</ul>
+<p><strong>Etiquette:</strong> never use metrics to rank or threaten
+people.</p>
+<h2 id="size-lines-of-code">Size: lines of code</h2>
+<p><strong>LOC measures size by the number of lines in the source
+code</strong> (ACP 2024).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>For LOC</th>
+<th>Against LOC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>easily counted</td>
+<td>depends on the language</td>
+</tr>
+<tr>
+<td>many models use it</td>
+<td>punishes short programs</td>
+</tr>
+<tr>
+<td></td>
+<td>hard to know before the design</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Worked example</strong> (ACP 2024): nine projects with
+153,868 lines and 249.3 work-months in all.</p>
+<p>Productivity = 153,868 / 249.3 = <strong>617.2</strong> lines per
+work-month.</p>
+<blockquote class="warn">
+<p><strong>⚠️ Trap</strong> Add up first, then divide. The mean of the
+nine single values gives another, wrong number.</p>
+</blockquote>
+<h2 id="function-points">Function points</h2>
+<p><strong>A metric that quantifies the functionality delivered to the
+user</strong> (ACP 2024). Introduced by <strong>Albrecht</strong>.</p>
+<figure><img src="diagrams/function-points.svg" alt="The five values of the information domain"><figcaption>The five values of the information domain</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th style="text-align: right;">Simple</th>
+<th style="text-align: right;">Average</th>
+<th style="text-align: right;">Complex</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>External inputs</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"><strong>4</strong></td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>External outputs</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;"><strong>5</strong></td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>External inquiries</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"><strong>4</strong></td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Internal logical files</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;"><strong>10</strong></td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>External interface files</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;"><strong>7</strong></td>
+<td style="text-align: right;">10</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="warn">
+<p><strong>⚠️ Trap</strong> (ACP 2024) <strong>"External logics" does
+not exist.</strong> The files are <strong>internal logical</strong> and
+<strong>external interface</strong> files.</p>
+</blockquote>
+<p><strong>Worked example:</strong> 32 inputs, 60 outputs, 24 inquiries,
+8 internal and 2 external files, all average.</p>
+<ol type="1">
+<li>32×4 + 60×5 + 24×4 + 8×10 + 2×7 = 128 + 300 + 96 + 80 + 14 =
+<strong>618</strong></li>
+<li>All 14 factors are 3: ΣFi = 42, multiplier 0.65 + 0.42 =
+<strong>1.07</strong></li>
+<li>FP = 618 × 1.07 = <strong>661.26</strong></li>
+</ol>
+<ul>
+<li>The multiplier lies between <strong>0.65 and 1.35</strong>: 35% up
+or down.</li>
+<li>FP is <strong>independent of the language</strong> and can be
+estimated early. But it needs judgement and has no physical
+meaning.</li>
+</ul>
+<h2 id="quality-metrics">Quality metrics</h2>
+<p><strong>Correctness, maintainability, integrity, usability</strong>
+(ACP 2011). <strong>Controllability is not a quality metric</strong>
+(ACP 2014).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Correctness</td>
+<td>defects per KLOC</td>
+</tr>
+<tr>
+<td>Maintainability</td>
+<td>mean time to change (MTTC)</td>
+</tr>
+<tr>
+<td>Integrity</td>
+<td>1 − threat × (1 − security)</td>
+</tr>
+<tr>
+<td>Usability</td>
+<td>time to learn, productivity, opinion</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Example:</strong> threat 0.25, security 0.95: 1 − 0.25 × 0.05
+= <strong>0.99</strong>.</p>
+<h3 id="defect-removal-efficiency">Defect removal efficiency</h3>
+<blockquote>
+<p><strong>DRE = E / (E + D)</strong> E: errors found
+<strong>before</strong> delivery. D: defects found
+<strong>after</strong> it. Ideal: 1.</p>
+</blockquote>
+<p>90 errors before and 10 defects after: 90 / 100 =
+<strong>0.9</strong>.</p>
+<p><em>Note:</em> ACP 2014 asks for this formula. The question says that
+E means "effort", which is a slip. E means errors.</p>
+<h3 id="mccalls-factors">McCall's factors</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Factors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Operation</strong></td>
+<td>correctness, reliability, efficiency, integrity, usability</td>
+</tr>
+<tr>
+<td><strong>Revision</strong></td>
+<td>maintainability, flexibility, testability</td>
+</tr>
+<tr>
+<td><strong>Transition</strong></td>
+<td>portability, reusability, interoperability</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="warn">
+<p><strong>⚠️ Doubtful official key</strong> (ACP 2011) "Which factor is
+affected by radical changes of computing architectures?" The key says
+<strong>none</strong>. By McCall's model it is
+<strong>transition</strong>, and this is our answer.</p>
+</blockquote>
+<h2 id="technical-metrics">Technical metrics</h2>
+<p><strong>Why product measures? They give an objective mechanism for
+assessing quality</strong> (ACP 2011). There is no single number for
+quality.</p>
+<p><strong>Requirements (Davis): specificity and completeness</strong>
+(ACP 2011). Specificity = requirements that all reviewers understand
+alike / all requirements.</p>
+<p><strong>Halstead: counts operators and operands</strong> (ACP
+2014).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Length</td>
+<td>N = N1 + N2 (all)</td>
+</tr>
+<tr>
+<td>Vocabulary</td>
+<td>n = n1 + n2 (different)</td>
+</tr>
+<tr>
+<td>Volume</td>
+<td>V = N × log2(n)</td>
+</tr>
+<tr>
+<td>Difficulty</td>
+<td>D = (n1 / 2) × (N2 / n2)</td>
+</tr>
+<tr>
+<td>Effort</td>
+<td>E = D × V</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Example:</strong> n1 = 16, n2 = 16, N1 = 50, N2 = 46: N = 96,
+n = 32, V = 96 × 5 = <strong>480</strong>, D = 8 × 46 / 16 =
+<strong>23</strong>, E = <strong>11,040</strong>.</p>
+<p><strong>Cyclomatic complexity = decision points + 1</strong> (ACP
+2014) = E − N + 2. It gives the number of <strong>independent logic
+paths</strong> (ACP 2011).</p>
+<p><strong>Test metrics: some predict the number of tests, others the
+length and effort of testing</strong> (ACP 2011).</p>
+<p><strong>Software maturity index: stability of a product as it is
+modified</strong> (ACP 2011).</p>
+<p>SMI = (M − (added + changed + deleted)) / M. With 940 modules, 90
+added, 40 changed, 12 deleted: (940 − 142) / 940 =
+<strong>0.849</strong>.</p>
+<h2 id="object-oriented-metrics">Object-oriented metrics</h2>
+<p><strong>The Chidamber and Kemerer suite is for object-oriented
+software</strong> (ACP 2024).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Counts</th>
+<th>High value means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WMC</strong></td>
+<td>sum of the method complexities</td>
+<td>does too much</td>
+</tr>
+<tr>
+<td><strong>DIT</strong></td>
+<td>depth in the inheritance tree</td>
+<td>complex hierarchy</td>
+</tr>
+<tr>
+<td><strong>NOC</strong></td>
+<td><strong>direct</strong> subclasses</td>
+<td>more reuse, more tests</td>
+</tr>
+<tr>
+<td><strong>CBO</strong></td>
+<td>coupled classes</td>
+<td>hard to reuse</td>
+</tr>
+<tr>
+<td><strong>RFC</strong></td>
+<td>methods that can answer a message</td>
+<td>hard to test</td>
+</tr>
+<tr>
+<td><strong>LCOM</strong></td>
+<td><strong>lack</strong> of cohesion</td>
+<td>divide the class</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>A class with a large responsibility: partition it</strong>
+(ACP 2011).</li>
+<li><strong>Whitmire's characteristics</strong> include size,
+completeness and volatility, but <strong>not efficiency</strong> (ACP
+2011).</li>
+</ul>
+<blockquote class="warn">
+<p><strong>⚠️ Doubtful official key</strong> (ACP 2011) "DIT gives a
+reading on …" The key says <strong>completion time</strong>. The depth
+of a tree says nothing about time. We answer <strong>complexity of the
+class hierarchy</strong>.</p>
+</blockquote>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overall productivity</td>
+<td>total LOC / total effort</td>
+</tr>
+<tr>
+<td>FP measures</td>
+<td>functionality for the user</td>
+</tr>
+<tr>
+<td>Average weights</td>
+<td>4, 5, 4, 10, 7</td>
+</tr>
+<tr>
+<td>Multiplier</td>
+<td>0.65 + 0.01 × ΣFi</td>
+</tr>
+<tr>
+<td>DRE</td>
+<td>E / (E + D)</td>
+</tr>
+<tr>
+<td>Quality measures</td>
+<td>correctness, maintainability, integrity, usability</td>
+</tr>
+<tr>
+<td>CK suite</td>
+<td>object-oriented</td>
+</tr>
+<tr>
+<td>Halstead</td>
+<td>operators and operands</td>
+</tr>
+<tr>
+<td>V(G)</td>
+<td>decisions + 1</td>
+</tr>
+<tr>
+<td>SMI</td>
+<td>stability</td>
+</tr>
+<tr>
+<td>Davis</td>
+<td>specificity, completeness</td>
+</tr>
+<tr>
+<td>Not measured by project metrics</td>
+<td>markets</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Process metrics serve all projects, project metrics this one,
+product metrics the software.</li>
+<li>LOC depends on the language, function points do not.</li>
+<li>Learn the average weights 4, 5, 4, 10, 7 by heart.</li>
+<li>DRE compares errors found before with defects found after
+delivery.</li>
+<li>LCOM measures the <strong>lack</strong> of cohesion: high is
+bad.</li>
+</ul>
+</div>

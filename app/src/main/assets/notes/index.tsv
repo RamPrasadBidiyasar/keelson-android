@@ -1,0 +1,69 @@
+dbms	dbms/01	1	DBMS basics, three levels and data independence	notes	DBMS basics and three levels	File systems, three-schema architecture, data independence, models, dictionary, DBA
+dbms	dbms/02	2	The entity-relationship model	notes	ER model	Symbols, attributes, degree and cardinality, weak entities, extended E-R, tables from diagrams
+dbms	dbms/03	3	The relational model, keys and constraints	notes	Relational model and keys	Relations, keys, counting super keys, integrity constraints, foreign key actions, nulls
+dbms	dbms/04	4	Relational algebra and calculus	notes	Relational algebra and calculus	Operations, joins, division, sizes of results, writing and reading expressions, calculus
+dbms	dbms/05	5	Functional dependencies and normalisation	notes	Functional dependencies and normalisation	Closure, candidate keys, 1NF to 5NF, lossless and dependency-preserving splits, covers
+dbms	dbms/06	6	SQL	notes	SQL	Query order, NULL, groups, joins, set operations, subqueries, changing data, rights
+dbms	dbms/07	7	Views, triggers, procedures and embedded SQL	notes	Views, triggers and embedded SQL	Views, triggers, assertions, procedures, embedded SQL, cursors, JDBC
+dbms	dbms/08	8	Files, indexes and hashing	notes	Files, indexing and hashing	Disks, RAID, file organisations, dense and sparse indexes, B and B+ trees, hashing
+dbms	dbms/09	9	Query processing and optimisation	notes	Query processing and optimisation	Steps of a query, rules and costs, size estimates, join algorithms, external sorting
+dbms	dbms/10	10	Transactions and concurrency control	notes	Transactions and concurrency	ACID, schedules, serialisability, recoverability, locking, deadlock, timestamps, isolation
+dbms	dbms/11	11	Recovery	notes	Recovery	Failures, log, undo and redo, checkpoints, shadow paging, ARIES, backups
+dbms	dbms/12	12	Object, client/server and distributed databases	notes	Object, client/server and distributed databases	Object databases, client/server and tiers, server processes, distributed databases, 2PC
+net	net/01	1	Network architecture, layers, topology and switching	notes	Layers, topologies and switching	Network types, topologies, OSI and TCP/IP layers, encapsulation, services, switching
+net	net/02	2	The physical layer: signals, media, coding, multiplexing	notes	Physical layer	Signals, Nyquist and Shannon, delay, modes, cables and fibre, line codes, modulation, multiplexing
+net	net/03	3	The data link layer: framing, errors, ARQ	notes	Data link: errors and ARQ	Framing, stuffing, parity, checksum, CRC, Hamming code, ARQ, sliding windows, HDLC, PPP
+net	net/04	4	Sharing the medium: ALOHA, CSMA, Ethernet, Wi-Fi	notes	ALOHA, Ethernet and Wi-Fi	ALOHA, CSMA, collisions and backoff, Ethernet, token networks, Wi-Fi, Bluetooth
+net	net/05	5	Bridges, spanning tree and routing	notes	Bridges, spanning tree and routing	Hubs, bridges, switches, spanning tree, broadcast, distance vector, link state, OSPF, BGP
+net	net/06	6	IP: addresses, subnets, headers and helpers	notes	IP addressing and subnetting	Classes, private addresses, subnetting, CIDR, IPv4 header, fragments, ARP, ICMP, DHCP, NAT, IPv6
+net	net/07	7	The transport layer: UDP, TCP and congestion	notes	TCP, UDP and congestion	Ports, UDP, TCP segments, handshake, windows, timers, congestion control, buckets, QoS
+net	net/08	8	DNS and the application protocols	notes	DNS and application protocols	DNS, DHCP, HTTP and the Web, mail, FTP, TELNET, SSH, port numbers
+net	net/09	9	Firewalls, intrusion detection and security	notes	Firewalls and security	Firewalls, DMZ, IDS and IPS, honeypots, attacks, encryption, signatures, VPN, Wi-Fi security
+net	net/10	10	Network management, interoperability and WAN technologies	notes	Network management and WAN	SNMP, FCAPS, RPC, X.25, Frame Relay, ATM, ISDN, DSL, MPLS
+sad	sad/01	1	Systems, information systems and the analyst	notes	Systems and the analyst	Characteristics, elements, open and closed systems, entropy, TPS to ESS, role of the analyst
+sad	sad/02	2	The life cycle and the process models	notes	SDLC and process models	Phases and results, framework activities, waterfall, prototyping, spiral, RAD, agile, Scrum
+sad	sad/03	3	Feasibility, costs and requirements	notes	Feasibility and requirements	Five kinds of feasibility, costs and benefits, payback and NPV, fact finding, requirements, SRS
+sad	sad/04	4	DFD, decision tables and other tools	notes	DFD, decision tables and tools	DFD, data dictionary, decision table and tree, structure chart, HIPO, CASE, walkthrough
+sad	sad/05	5	Input, output, codes and forms	notes	Input, output, codes and forms	Input and output design, devices, codes, check digits, data checks, form classes, screens
+sad	sad/06	6	Design, cohesion and coupling	notes	Design, cohesion and coupling	Abstraction, modularity, cohesion and coupling ladders, top-down, architecture, procedural design
+sad	sad/07	7	Object-oriented design and UML	notes	Object-oriented design and UML	Classes, inheritance, polymorphism, relationships, use case, sequence, state and other UML diagrams
+sad	sad/08	8	Coding, documentation and conversion	notes	Coding, documentation and conversion	Paradigms, readable code, efficiency, documentation, conversion methods, evaluation
+sad	sad/09	9	Testing, verification and validation	notes	Testing and verification	Verification and validation, test levels, alpha and beta, black and white box, cyclomatic complexity, proofs
+sad	sad/10	10	Software maintenance	notes	Software maintenance	Kinds of maintenance, effort, maturity index, side effects, re-engineering
+prog	prog/01	1	The Java platform and bytecode	notes	Java platform and bytecode	javac, bytecode, JVM, JRE, JDK, features of Java, main, memory, kinds of errors
+prog	prog/02	2	Ideas of object-oriented programming	notes	Object-oriented ideas	Class and object, encapsulation, inheritance, polymorphism, parameters, coupling and cohesion
+prog	prog/03	3	Types, operators and control flow	notes	Types, operators and control flow	Eight types, literals, names, operators, switch, loops, wrapper classes
+prog	prog/04	4	Classes, inheritance and interfaces	notes	Classes, inheritance and interfaces	Constructors, this, static, overloading, access, abstract, final, interfaces, packages, casting
+prog	prog/05	5	Exceptions and threads	notes	Exceptions and threads	Hierarchy, checked and unchecked, try, catch, finally, throw and throws, threads
+prog	prog/06	6	Files, streams and console	notes	Files, streams and console	Byte and character streams, File, reading and writing, serialisation, Scanner, printf
+prog	prog/07	7	Arrays, strings and collections	notes	Arrays, strings and collections	One and two dimensions, arguments, String, StringBuffer, Vector, List, Set, Map, generics
+prog	prog/08	8	JSP and servlets	notes	JSP and servlets	Servlet life cycle, request and response, cookies, sessions, JSP elements, directives, implicit objects, scopes
+prog	prog/09	9	Applets, RMI and JDBC	notes	Applets, RMI and JDBC	Applet life cycle and security, remote objects, stub and registry, JDBC drivers and steps
+prog	prog/10	10	.NET and visual programming	notes	.NET, C# and visual programming	CLR, MSIL, assemblies, C# and VB.NET basics, collections, forms and events, ADO.NET, ASP.NET
+spm	spm/01	1	The management spectrum: people, product, process, project	notes	People, teams and W5HH	The four Ps, stakeholders, leaders, team structures, motivation, W5HH, critical practices
+spm	spm/02	2	Metrics for process, project and product	notes	Metrics and function points	Measure and metric, LOC, function points, defect removal, Halstead, object-oriented metrics
+spm	spm/03	3	Project planning and estimation	notes	Planning, estimation and COCOMO	Scope, feasibility, resources, decomposition, three-point values, COCOMO, software equation, agile
+spm	spm/04	4	Risk management	notes	Risk management	Reactive and proactive, kinds of risk, risk table, exposure, refinement, RMMM
+spm	spm/05	5	Scheduling and tracking	notes	Scheduling and earned value	Principles, task network, Gantt chart, critical path, PERT, progress, earned value
+spm	spm/06	6	Software quality assurance	notes	Quality assurance, ISO and CMM	Quality and grade, cost of quality, SQA, reviews, Six Sigma, reliability, ISO, CMM
+spm	spm/07	7	Software configuration management	notes	Configuration management	Change, items, baselines, repository, version and change control, audit, status report, releases
+reason	reason/01	1	Series, analogy and coding	notes	Logical and analytical reasoning	Number and letter series, wrong terms, analogy, odd one out, coding, signs, number puzzles
+reason	reason/02	2	Relations, directions and arrangements	notes	Logical and analytical reasoning	Blood relations, coded relations, directions, ranking, comparison, seating and floor puzzles
+reason	reason/03	3	Calendar, clock, cubes and figures	notes	Logical and analytical reasoning	Odd days, leap years, clock angles, mirror times, cubes and dice, counting figures, Venn diagrams
+reason	reason/04	4	Logic: syllogisms, statements and truth tables	notes	Logical and analytical reasoning	Syllogisms, assumptions, arguments, courses of action, conclusions, truth tables, liars
+reason	reason/05	5	Numbers, percentages, ratios and averages	notes	Numerical ability	Number system, divisibility, HCF and LCM, simplification, percentage, profit, ratio, mixtures, average
+reason	reason/06	6	Work, speed, interest, counting and chance	notes	Numerical ability	Time and work, pipes, speed, trains, boats, interest, permutations, probability, sets, areas
+reason	reason/07	7	Data interpretation	notes	Data interpretation	Tables, missing data, bar and line charts, pie charts, caselets, choosing a chart
+reason	reason/08	8	Data sufficiency	notes	Data sufficiency	The five answers, the order of testing, rules and traps, every past question
+gk	gk/01	1	भारत: इतिहास, कला और संस्कृति	notes	India: history, polity, economy, science	सिंधु सभ्यता से स्वतंत्रता तक, धर्म, कला, नृत्य, त्योहार, विश्व धरोहर
+gk	gk/02	2	भारत: भूगोल और पर्यावरण	notes	India: history, polity, economy, science	स्थिति, नदियाँ, झीलें, जलवायु, उद्यान, पर्यावरण संधियाँ, कृषि और परिवहन
+gk	gk/03	3	भारत: संविधान, शासन और नए कानून	notes	India: history, polity, economy, science	संविधान सभा, अनुच्छेद, संशोधन, संसद, न्यायपालिका, परिसीमन, नए आपराधिक कानून
+gk	gk/04	4	भारत: अर्थव्यवस्था, विज्ञान और विविध	notes	India: history, polity, economy, science	RBI और बैंकिंग, योजनाएँ, विज्ञान, अंतरिक्ष, रक्षा, संगठन, पुरस्कार, दिवस
+gk	gk/05	5	समसामयिकी: भारत (2024–2026)	notes	Current affairs: India and world	पद और व्यक्ति, कानून, योजनाएँ, अवसंरचना, राज्यों के चुनाव, घटनाएँ (2024–2026)
+gk	gk/06	6	समसामयिकी: खेल, पुरस्कार, विज्ञान, रक्षा और विश्व	notes	Current affairs: India and world	खेल, पुरस्कार, विज्ञान, रक्षा, विश्व के नेता और सम्मेलन
+gk	gk/07	7	राजस्थान: इतिहास	notes	Rajasthan: history, culture, geography	प्राचीन स्थल, राजवंश, 1857, किसान और प्रजामण्डल आंदोलन, एकीकरण
+gk	gk/08	8	राजस्थान: कला, संस्कृति और विरासत	notes	Rajasthan: history, culture, geography	नृत्य, लोक देवता, मेले, चित्रशैलियाँ, हस्तशिल्प, संगीत, दुर्ग, साहित्य
+gk	gk/09	9	राजस्थान: भूगोल, संसाधन और पर्यावरण	notes	Rajasthan: history, culture, geography	भौतिक प्रदेश, नदियाँ, झीलें, वन्यजीव, खनिज, ऊर्जा, बाँध, जनसंख्या
+gk	gk/10	10	राजस्थान: शासन, अर्थव्यवस्था और संस्थान	notes	Rajasthan: history, culture, geography	राज्य शासन, जिले और संभाग, उद्योग, पशुधन, योजनाएँ, संस्थान
+gk	gk/11	11	राजस्थान समसामयिकी: सरकार, बजट और कानून	notes	Rajasthan current affairs	सरकार, चुनाव, बजट, आर्थिक समीक्षा, नीतियाँ, नए कानून (2024–2026)
+gk	gk/12	12	राजस्थान समसामयिकी: योजनाएँ, पर्यावरण, व्यक्ति और घटनाएँ	notes	Rajasthan current affairs	जल परियोजनाएँ, पर्यावरण, योजनाएँ, व्यक्ति, खेल, आयोजन (2024–2026)

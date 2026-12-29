@@ -1,0 +1,292 @@
+<div class="chap-head"><div class="chap-num">04</div><div><div class="chap-kicker">Chapter 4</div><h1>Logic: syllogisms, statements and truth tables</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> A conclusion
+<strong>follows</strong> only if it is true in <strong>every</strong>
+picture that fits the statements. One picture where it fails is enough
+to reject it.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 9 questions: 2 each in Programmer
+2024, ACP 2024 and ACP 2014, and 1 each in ACP 2011, Programmer 2011 and
+Programmer 2013. Two of them were cancelled. Two of the nine were tagged
+"numerical" in the papers, but they are logic.</p>
+<h2 id="syllogisms">Syllogisms</h2>
+<p>Treat the statements as true, even when they sound odd. Use only what
+they say, never what you know.</p>
+<figure><img src="diagrams/syllogism-forms.svg" alt="The four kinds of statement as circles"><figcaption>The four kinds of statement as circles</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Two statements</th>
+<th>Sure conclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All A are B, all B are C</td>
+<td><strong>All</strong> A are C</td>
+</tr>
+<tr>
+<td>All A are B, no B is C</td>
+<td><strong>No</strong> A is C</td>
+</tr>
+<tr>
+<td>Some A are B, all B are C</td>
+<td><strong>Some</strong> A are C</td>
+</tr>
+<tr>
+<td>Some A are B, no B is C</td>
+<td><strong>Some A are not</strong> C</td>
+</tr>
+<tr>
+<td>All A are B, some B are C</td>
+<td>none about A and C</td>
+</tr>
+<tr>
+<td>No A is B, no B is C</td>
+<td>none about A and C</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Turning a statement round:</strong></p>
+<ul>
+<li><em>All A are B</em> gives <em>some B are A</em>, but not <em>all B
+are A</em>.</li>
+<li><em>No A is B</em> gives <em>no B is A</em>.</li>
+<li><em>Some A are B</em> gives <em>some B are A</em>.</li>
+<li><em>Some A are not B</em> cannot be turned round.</li>
+</ul>
+<p>In these notes, as in the exam, no class is empty.</p>
+<p><strong>From the papers (ACP 2024):</strong> all silver coins are
+gold coins, all aluminium coins are gold coins, and some silver coins
+are aluminium coins.</p>
+<ul>
+<li>Conclusion I: <em>some gold coins are both silver and
+aluminium.</em> The coins that are silver and aluminium are gold too, so
+it <strong>follows</strong>.</li>
+<li>Conclusion II: <em>all gold coins are aluminium.</em> Nothing says
+so: it does <strong>not</strong> follow.</li>
+</ul>
+<p><strong>Only conclusion I follows.</strong></p>
+<p><strong>Programmer 2024:</strong> all scientists are males, and Abdul
+Kalam is a scientist. (i) Abdul Kalam is a male: it follows. (ii)
+Females cannot be scientists: if every scientist is male, no female is a
+scientist, so it follows too. <strong>Both follow.</strong></p>
+<p><strong>ACP 2011:</strong> all dogs like to run, and some dogs like
+to swim. <em>Dogs who like to swim also like to run</em> must be true,
+since they are dogs. Nothing links swimming with looking like the owner.
+<strong>Only B</strong> must be a fact.</p>
+<p><strong>Programmer 2011</strong> (RPSC gave no key, so this answer is
+ours): all artists are whimsical, all drug addicts are whimsical, and
+some crazy people are drug addicts. Only <strong>"some crazy people are
+whimsical"</strong> follows. Artists and drug addicts share only the
+class "whimsical", which proves nothing about them.</p>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: "either … or"</strong> When neither of two
+conclusions follows alone, but they are <strong>opposites about the same
+two classes</strong> (<em>some A are B</em> and <em>no A is B</em>), one
+of them must be true. Then the answer is <strong>"either I or II
+follows"</strong>.</p>
+</blockquote>
+<h2 id="statements-and-what-follows-from-them">Statements and what
+follows from them</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Question type</th>
+<th>A good answer is …</th>
+<th>Reject it if …</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Assumption</strong></td>
+<td>taken for granted by the speaker</td>
+<td>it goes further than the statement</td>
+</tr>
+<tr>
+<td><strong>Argument</strong></td>
+<td>important and directly about the question</td>
+<td>it is only an opinion, a slogan, or "everyone does it"</td>
+</tr>
+<tr>
+<td><strong>Course of action</strong></td>
+<td>practical, and solves or reduces the problem</td>
+<td>it is extreme or impossible</td>
+</tr>
+<tr>
+<td><strong>Conclusion</strong></td>
+<td>sure from the statement alone</td>
+<td>it needs outside knowledge</td>
+</tr>
+<tr>
+<td><strong>Cause and effect</strong></td>
+<td>one is the reason for the other</td>
+<td>both only happen together</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Assumption test:</strong> imagine the assumption is false. If
+the statement then makes no sense, the assumption is implicit.</p>
+<p><strong>From the papers (ACP 2024):</strong> <em>Quality of life is
+not dependent only on wealth.</em></p>
+<ul>
+<li>II: <em>there are other factors besides wealth</em>. Without it,
+"not only" makes no sense, so it is implicit.</li>
+<li>III: <em>wealth does not count at all</em>. It goes against "not
+only", so it is not implicit.</li>
+<li>I: <em>most people aim only at wealth</em>. Nothing in the statement
+says this.</li>
+</ul>
+<p><strong>Only II is implicit.</strong></p>
+<p><strong>Programmer 2024:</strong> <em>should plastic bags be banned
+completely?</em> I: yes, they cause environmental problems. II: no, fix
+a thickness that does little harm. Both are serious and both are about
+the real problem: <strong>both are strong</strong>.</p>
+<p><strong>Inference from "if … then":</strong></p>
+<ul>
+<li><em>If the train is late, I will miss the meeting.</em> I did
+<strong>not</strong> miss it, so the train was <strong>not
+late</strong>.</li>
+<li>I missed it: then nothing sure follows. The meeting could have been
+missed for another reason.</li>
+</ul>
+<h2 id="logic-of-statements">Logic of statements</h2>
+<figure><img src="diagrams/truth-table.svg" alt="Truth table of the main connectives"><figcaption>Truth table of the main connectives</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Same as</th>
+<th>Law</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>p → q = ∼p ∨ q</td>
+<td>implication</td>
+</tr>
+<tr>
+<td>p → q = ∼q → ∼p</td>
+<td>contrapositive (always the same)</td>
+</tr>
+<tr>
+<td>∼(p ∧ q) = ∼p ∨ ∼q</td>
+<td>De Morgan</td>
+</tr>
+<tr>
+<td>∼(p ∨ q) = ∼p ∧ ∼q</td>
+<td>De Morgan</td>
+</tr>
+<tr>
+<td>∼(p → q) = p ∧ ∼q</td>
+<td>negation of an implication</td>
+</tr>
+<tr>
+<td>p ∧ (q ∨ r) = (p ∧ q) ∨ (p ∧ r)</td>
+<td>distribution</td>
+</tr>
+<tr>
+<td>p ∨ (p ∧ r) = p</td>
+<td>absorption</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: converse and inverse</strong> <strong>q → p</strong>
+(converse) and <strong>∼p → ∼q</strong> (inverse) are
+<strong>not</strong> the same as p → q. Only the contrapositive ∼q → ∼p
+is.</p>
+</blockquote>
+<ul>
+<li><strong>Tautology</strong> (true in every row): p ∨ ∼p, and ((p → q)
+∧ p) → q.</li>
+<li><strong>Contradiction</strong> (false in every row): p ∧ ∼p.</li>
+</ul>
+<p><strong>Negation of a statement about intervals (Programmer
+2013):</strong> <em>either −2 ≤ x &lt; −1 or 1 ≤ x ≤ 2.</em> The
+negation is every x outside both intervals: <strong>x &lt; −2, or 2 &lt;
+x, or −1 ≤ x &lt; 1</strong>. Note that −1 belongs to the negation,
+since the first interval left it out.</p>
+<p><strong>Cancelled in ACP 2014:</strong></p>
+<ul>
+<li>[∼(∼p ∧ q) ∧ ∼(∼p ∧ ∼q)] ∨ (p ∧ r). By De Morgan the bracket is (p ∨
+∼q) ∧ (p ∨ q) = p, and p ∨ (p ∧ r) = <strong>p</strong>.</li>
+<li><em>Juan is a computer science major and a math major, but his
+girlfriend is a literature major who hasn't read both books.</em> "But"
+is an <strong>and</strong>. "Hasn't read both" is ∼(h ∧ t) = ∼h ∨ ∼t,
+which gives <strong>c ∧ m ∧ g ∧ (∼h ∨ ∼t)</strong>. It was probably
+cancelled because the words can also mean "has read neither".</li>
+</ul>
+<h2 id="truth-tellers-and-liars">Truth-tellers and liars</h2>
+<p>Assume one person tells the truth. Follow what that means for the
+others. If you reach a contradiction, the assumption was wrong.</p>
+<p><em>A says "B is lying." B says "C is lying." C says "A and B are
+both lying."</em></p>
+<ul>
+<li>If B tells the truth, C lies. So "A and B both lie" is false, which
+fits, since B tells the truth. A says B lies, which is false, so A lies.
+Everything fits.</li>
+<li>If B lies, C tells the truth, so A lies too. But then A's words "B
+is lying" are true: a contradiction.</li>
+</ul>
+<p>So <strong>only B</strong> tells the truth.</p>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Some A are B, no B is C</td>
+<td>some A are not C</td>
+</tr>
+<tr>
+<td>All A are B turned round</td>
+<td>some B are A</td>
+</tr>
+<tr>
+<td>Silver, gold, aluminium coins (ACP 2024)</td>
+<td>only conclusion I</td>
+</tr>
+<tr>
+<td>Scientists are males (Programmer 2024)</td>
+<td>both follow</td>
+</tr>
+<tr>
+<td>Swimming dogs (ACP 2011)</td>
+<td>they like to run</td>
+</tr>
+<tr>
+<td>Quality of life (ACP 2024)</td>
+<td>only II is implicit</td>
+</tr>
+<tr>
+<td>Plastic bags (Programmer 2024)</td>
+<td>both arguments strong</td>
+</tr>
+<tr>
+<td>Same as p → q</td>
+<td>∼p ∨ q, and ∼q → ∼p</td>
+</tr>
+<tr>
+<td>Negation of p → q</td>
+<td>p ∧ ∼q</td>
+</tr>
+<tr>
+<td>Negation of the intervals (Programmer 2013)</td>
+<td>x &lt; −2 or 2 &lt; x or −1 ≤ x &lt; 1</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>A conclusion follows only if no picture of the statements breaks
+it.</li>
+<li>Use the statements only, never your own knowledge.</li>
+<li>"Either … or" needs a pair of opposites about the same two
+classes.</li>
+<li>An argument is strong when it is serious and about the question
+itself.</li>
+<li>p → q equals its contrapositive, never its converse.</li>
+</ul>
+</div>

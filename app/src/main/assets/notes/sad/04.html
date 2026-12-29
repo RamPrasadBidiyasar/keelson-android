@@ -1,0 +1,329 @@
+<div class="chap-head"><div class="chap-num">04</div><div><div class="chap-kicker">Chapter 4</div><h1>DFD, decision tables and other tools</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> Each tool answers one
+question: <strong>DFD</strong> – where do the data go?
+<strong>Dictionary</strong> – what does a name mean? <strong>Decision
+table</strong> – which action in which case? <strong>Structure
+chart</strong> – which modules?</p>
+</blockquote>
+<p><strong>In past papers:</strong> 46 questions, <strong>7 in
+Programmer 2024 and 8 in ACP 2024</strong>. This is one of the most
+reliable topics of Paper II.</p>
+<h2 id="data-flow-diagram">Data flow diagram</h2>
+<p>It <strong>depicts the information flow and the transformations as
+data move from input to output</strong> (Programmer 2024). It is a
+<strong>flow model</strong> (ACP 2024).</p>
+<figure><img src="diagrams/dfd-symbols.svg" alt="The four symbols"><figcaption>The four symbols</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Name it with</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Process</strong></td>
+<td>verb + object</td>
+<td>Calculate fine</td>
+</tr>
+<tr>
+<td><strong>Data store</strong></td>
+<td>noun</td>
+<td><strong>Patient records</strong> (ACP 2024)</td>
+</tr>
+<tr>
+<td><strong>External entity</strong></td>
+<td>noun</td>
+<td>Customer, tax office</td>
+</tr>
+<tr>
+<td><strong>Data flow</strong></td>
+<td>noun</td>
+<td>Payment details</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>External entity:</strong> outside the system, works
+independently of it. (The ACP 2014 key said "external unit which will be
+designed". That does not fit the usual definition.)</li>
+<li><strong>Dotted arrow: control flow</strong> (ACP 2014).</li>
+<li>A DFD shows <strong>no order, no loops, no decisions</strong>. That
+is the job of a flowchart.</li>
+</ul>
+<h3 id="rules">Rules</h3>
+<figure><img src="diagrams/dfd-rules.svg" alt="Allowed and not allowed"><figcaption>Allowed and not allowed</figcaption></figure>
+<p><strong>At least one end of each flow is a process.</strong> Entity
+to entity is not drawn: <strong>both are outside the context of the
+system</strong> (ACP 2011).</p>
+<ul>
+<li><strong>Black hole:</strong> input but no output.</li>
+<li><strong>Miracle:</strong> output but no input.</li>
+<li><strong>Grey hole:</strong> the input is not enough for the
+output.</li>
+</ul>
+<h3 id="levels">Levels</h3>
+<figure><img src="diagrams/dfd-levels.svg" alt="From the context diagram to level 1"><figcaption>From the context diagram to level 1</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Context</strong></td>
+<td>one process and the entities, <strong>no stores</strong>;
+<strong>defines the scope</strong> (ACP 2014)</td>
+</tr>
+<tr>
+<td><strong>Level 0</strong></td>
+<td><strong>all major processes</strong> and how they are related</td>
+</tr>
+<tr>
+<td><strong>Level 1</strong></td>
+<td>one level 0 process in greater detail</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>As many level 1 diagrams <strong>as there are processes on level
+0</strong>, at most.</li>
+<li><strong>Wrong</strong> (ACP 2014): every level 1 process must be
+broken down again.</li>
+<li>Why levels? <strong>Small diagrams are easier to read</strong> (ACP
+2011).</li>
+<li><strong>Balancing:</strong> inputs and outputs of parent and child
+agree.</li>
+<li><strong>Logical:</strong> what is done. <strong>Physical:</strong>
+how, by whom, with what.</li>
+</ul>
+<p><em>ACP 2011</em> also asked what a context diagram is used for. The
+question was cancelled. The textbook answer: the first step towards a
+detailed DFD.</p>
+<h2 id="data-dictionary">Data dictionary</h2>
+<blockquote>
+<p><strong>A structured repository of data about data</strong> (both
+2024 papers).</p>
+</blockquote>
+<p>It holds information about <strong>every data element in a data
+flow</strong> (asked three times) and is developed <strong>when the DFD
+is developed</strong> (ACP 2011). <strong>Metadata = data about
+data.</strong> It serves <strong>documenting, input form design and
+temporarily stored items: all three</strong> (ACP 2014).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sign</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>=</td>
+<td>is composed of</td>
+</tr>
+<tr>
+<td>+</td>
+<td>and</td>
+</tr>
+<tr>
+<td>{ }</td>
+<td>repeated; 1{item}5 = one to five</td>
+</tr>
+<tr>
+<td>( )</td>
+<td>optional</td>
+</tr>
+<tr>
+<td>[ a | b ]</td>
+<td>exactly one</td>
+</tr>
+<tr>
+<td>* *</td>
+<td>comment</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Example:</em> order = number + date + 1{item} + (remark)</p>
+<h2 id="decision-table">Decision table</h2>
+<p>For <strong>complex business policies and decision rules</strong>
+(ACP 2024), as a <strong>complete and compact table</strong> (credit
+card question, ACP 2024).</p>
+<figure><img src="diagrams/decision-table.svg" alt="Four quarters of a decision table"><figcaption>Four quarters of a decision table</figcaption></figure>
+<ul>
+<li><strong>Condition stub:</strong> lists the conditions (Programmer
+2024). It relates conditions to <strong>actions</strong> (Programmer
+2011).</li>
+<li><strong>Rule:</strong> one column. <strong>Dash:</strong> the
+condition does not matter.</li>
+</ul>
+<p><strong>Counting rules:</strong> n yes/no conditions give
+<strong>2ⁿ</strong> rules.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conditions</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">5</th>
+<th style="text-align: right;">6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rules</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">64</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Other numbers of values: multiply. 3 × 2 × 4 = 24.</li>
+<li>Each dash <strong>doubles</strong>: (Y, –, N, –) stands for 4 simple
+rules.</li>
+<li><strong>Missing?</strong> (Y,–,–) + (N,Y,–) + (N,N,Y) = 4 + 2 + 1 =
+7 of 8, so one is missing.</li>
+<li><em>Programmer 2013:</em> 3 variables but only 3 rules: <strong>the
+specification may not be complete</strong>.</li>
+<li>Same conditions, other actions: <strong>contradiction</strong>. Same
+actions: <strong>redundancy</strong>.</li>
+</ul>
+<h2 id="decision-tree-and-structured-english">Decision tree and
+structured English</h2>
+<p><strong>Nodes (questions) and branches (answers)</strong> (ACP 2024).
+It uses a picture of the alternatives, nodes and branches, and
+consequences: <strong>all of these</strong> (Programmer 2011 and
+2013).</p>
+<ul>
+<li><strong>Tree:</strong> the order matters, few cases.
+<strong>Table:</strong> many combinations, check for gaps.</li>
+<li><strong>Structured English:</strong> sequence, selection (IF),
+repetition (FOR EACH).</li>
+<li><strong>Pseudocode</strong> describes logic in words close to
+code.</li>
+</ul>
+<p><strong>Not a tool of structured analysis: bar chart</strong> (ACP
+2024).</p>
+<h2 id="structure-chart-and-flowcharts">Structure chart and
+flowcharts</h2>
+<p><strong>Structure chart:</strong> modules, their
+<strong>hierarchy</strong> and the <strong>interfaces</strong> between
+them (Programmer 2024). It is the <strong>primary tool of structured
+design</strong> (ACP 2011, Programmer 2011).</p>
+<figure><img src="diagrams/structure-chart.svg" alt="A structure chart"><figcaption>A structure chart</figcaption></figure>
+<ul>
+<li><strong>Fan-out:</strong> modules called directly.
+<strong>Fan-in:</strong> number of callers.</li>
+<li><strong>Transform analysis:</strong> input – centre – output.
+<strong>Transaction analysis:</strong> one of several paths.</li>
+<li>Developed after <strong>designing</strong> (ACP 2014 key).</li>
+</ul>
+<p><strong>Program flowchart:</strong> the <strong>program
+logic</strong> (Programmer 2024). Diamond = decision, parallelogram =
+input/output, oval = start/stop.</p>
+<p><strong>System flowchart:</strong> files, devices, programs. Manual
+input has the <strong>keyboard symbol</strong> (Programmer 2013).</p>
+<p><strong>Nassi-Shneiderman chart: boxes within boxes</strong>
+(Programmer 2011).</p>
+<h2 id="hipo-case-walkthrough">HIPO, CASE, walkthrough</h2>
+<p><strong>HIPO</strong> = hierarchical input process output. <strong>A
+hierarchy chart plus a set of IPO charts</strong> (ACP 2024). Also a
+design aid and a documentation technique: <strong>all of these</strong>
+(Programmer 2013). In IPO, <strong>P = process</strong>. The
+organisation chart is an example of <strong>HIPO</strong> (ACP
+2014).</p>
+<p><strong>CASE</strong> = computer-aided software engineering:
+<strong>automation of anything that humans do to develop
+systems</strong> (Programmer 2024).</p>
+<ul>
+<li><strong>Upper:</strong> planning, analysis, design.
+<strong>Lower:</strong> coding, testing, maintenance.</li>
+<li>The <strong>repository</strong> joins the tools.</li>
+</ul>
+<p><strong>Structured walkthrough:</strong> colleagues review the work
+<strong>to find errors early</strong>.</p>
+<ul>
+<li>Errors are found <strong>by an outsider</strong> (Programmer 2011),
+corrected later by the author.</li>
+<li>First reviewed: documents of the <strong>analysis phase</strong>
+(ACP 2014).</li>
+<li>Users take part for feedback and training, <strong>not to decide the
+price</strong> (ACP 2014).</li>
+<li>No managers, about two hours at most, a <strong>scribe</strong>
+takes notes.</li>
+</ul>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flow and transformation of data</td>
+<td>DFD</td>
+</tr>
+<tr>
+<td>Patient records</td>
+<td>Data store</td>
+</tr>
+<tr>
+<td>Dotted arrow</td>
+<td>Control flow</td>
+</tr>
+<tr>
+<td>Scope of the problem</td>
+<td>Context diagram</td>
+</tr>
+<tr>
+<td>Repository of data about data</td>
+<td>Data dictionary</td>
+</tr>
+<tr>
+<td>Lists the conditions</td>
+<td>Condition stub</td>
+</tr>
+<tr>
+<td>3 yes/no conditions</td>
+<td>8 rules</td>
+</tr>
+<tr>
+<td>Nodes and branches</td>
+<td>Decision tree</td>
+</tr>
+<tr>
+<td>Hierarchy of modules</td>
+<td>Structure chart</td>
+</tr>
+<tr>
+<td>Program logic</td>
+<td>Program flowchart</td>
+</tr>
+<tr>
+<td>Hierarchy chart + IPO charts</td>
+<td>HIPO</td>
+</tr>
+<tr>
+<td>Not structured analysis</td>
+<td>Bar chart</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>One end of each flow is always a process.</li>
+<li>Data flow: DFD. Control flow: flowchart. Modules: structure
+chart.</li>
+<li>2ⁿ rules, and each dash doubles.</li>
+<li>Read the wish in the question: "table" means decision table, "nodes
+and branches" means tree.</li>
+</ul>
+</div>

@@ -1,0 +1,295 @@
+<div class="chap-head"><div class="chap-num">05</div><div><div class="chap-kicker">Chapter 5</div><h1>Scheduling and tracking</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> Divide the work into tasks,
+join them to a network, find the <strong>longest path</strong>, and
+compare the plan with reality every week.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 20 questions: 7 in ACP 2024, 8 in
+2014 and 5 in 2011. Two of the 2024 questions were PERT
+calculations.</p>
+<h2 id="scheduling-and-its-principles">Scheduling and its
+principles</h2>
+<p><strong>Software project scheduling distributes the estimated effort
+across the planned duration by allotting it to tasks</strong> (ACP
+2014). It splits the project and estimates time and resources for each
+task (ACP 2011).</p>
+<p><strong>Tracking</strong> compares the progress with this plan.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compartmentalisation</td>
+<td>manageable activities and tasks</td>
+</tr>
+<tr>
+<td>Interdependency</td>
+<td>what waits for what</td>
+</tr>
+<tr>
+<td>Time allocation</td>
+<td><strong>each task has a start and an end date</strong></td>
+</tr>
+<tr>
+<td>Effort validation</td>
+<td>no more people planned than available</td>
+</tr>
+<tr>
+<td>Defined responsibilities</td>
+<td>each task has its team member</td>
+</tr>
+<tr>
+<td>Defined outcomes, milestones</td>
+<td>each task has a result</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Wrong principle in ACP 2024:</strong> "every task may
+<em>not</em> be assigned a start and completion date".</li>
+<li><strong>Market assessment is not a principle</strong> (ACP
+2011).</li>
+<li><strong>Interdependency and time allocation both guide
+scheduling</strong> (ACP 2014).</li>
+<li><strong>Any process model:</strong> linear, sequential or iterative
+(ACP 2011: all of the above).</li>
+</ul>
+<h3 id="effort-is-not-duration">Effort is not duration</h3>
+<p><strong>"Effort and duration are always the same" and "10 person-days
+always take 10 calendar days" are both false</strong> (ACP 2024).</p>
+<p>10 person-days = 5 days for two people = 20 days for one person at
+half time.</p>
+<p><strong>40-20-40:</strong> 40% analysis and design, 20% coding, 40%
+testing.</p>
+<h3 id="why-projects-are-late">Why projects are late</h3>
+<p>Unrealistic deadline, changed requirements, honest underestimate,
+risks not considered, technical or human difficulties, poor
+communication, no reaction to delay. <strong>"Customer not releasing
+payment" is not a general reason</strong> (ACP 2014).</p>
+<h2 id="tools">Tools</h2>
+<p><strong>Network diagrams, Gantt charts and critical path analysis are
+all tools of time management.</strong></p>
+<blockquote class="warn">
+<p><strong>⚠️ Doubtful official key</strong> (ACP 2014) The key gives
+only <strong>Gantt charts</strong>. All three serve time management, so
+we answer "All of these".</p>
+</blockquote>
+<p><strong>The waterfall model is not a scheduling technique</strong>
+(ACP 2024). It is a process model.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WBS</td>
+<td>division of the work</td>
+</tr>
+<tr>
+<td>Task network</td>
+<td>dependencies</td>
+</tr>
+<tr>
+<td>Gantt chart</td>
+<td>dates as bars, milestones as diamonds</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="critical-path-method">Critical path method</h2>
+<p><strong>The critical path is the chain of activities that determines
+the duration</strong> (ACP 2024). <strong>CPM gives early start, early
+finish, late start and late finish</strong> (ACP 2014).</p>
+<figure><img src="diagrams/cpm.svg" alt="A network with its critical path"><figcaption>A network with its critical path</figcaption></figure>
+<p><strong>Worked example:</strong> A (3 days), B (4, after A), C (2,
+after A), D (5, after B), E (1, after C), F (2, after D and E).</p>
+<ol type="1">
+<li><strong>Paths:</strong> A-B-D-F = 3 + 4 + 5 + 2 =
+<strong>14</strong>. A-C-E-F = 3 + 2 + 1 + 2 = 8.</li>
+<li><strong>Forward pass</strong> (largest value where paths meet): F
+can start after max(12, 6) = 12.</li>
+<li><strong>Backward pass</strong> (smallest value where paths part): C
+must start by day 9.</li>
+<li><strong>Float of C</strong> = late start − early start = 9 − 3 =
+<strong>6</strong> days.</li>
+</ol>
+<figure><img src="diagrams/gantt.svg" alt="The same plan as a Gantt chart"><figcaption>The same plan as a Gantt chart</figcaption></figure>
+<blockquote class="warn">
+<p><strong>⚠️ Traps</strong></p>
+<ul>
+<li>Critical = <strong>longest</strong> path, not the shortest.</li>
+<li>Critical tasks have <strong>zero float</strong>.</li>
+<li>Shortening a task that is not critical does not help.</li>
+<li>After some shortening, <strong>another path</strong> becomes
+critical.</li>
+</ul>
+</blockquote>
+<p><strong>Crashing:</strong> more resources on critical tasks.
+<strong>Fast tracking:</strong> tasks in parallel.</p>
+<h2 id="pert">PERT</h2>
+<p>CPM uses <strong>one</strong> time, PERT <strong>three</strong>:
+optimistic O, most likely M, pessimistic P.</p>
+<blockquote>
+<p><strong>TE = (O + 4M + P) / 6</strong>, <strong>σ = (P − O) /
+6</strong></p>
+</blockquote>
+<p><strong>ACP 2024:</strong> 5, 8 and 12 days: (5 + 32 + 12) / 6 = 49 /
+6 = <strong>8.2</strong> days.</p>
+<p><strong>ACP 2024:</strong> 9 activities on the critical path, each
+with σ = 3. <strong>Add the variances:</strong> 9 × 9 = 81, √81 =
+<strong>9</strong>.</p>
+<blockquote class="warn">
+<p><strong>⚠️ Trap</strong> Never add standard deviations. 9 × 3 = 27
+was one of the wrong options, 81 (the variance) another.</p>
+</blockquote>
+<p><strong>Probability:</strong> z = (deadline − mean) / σ. z = 0 gives
+50%, z = 1 gives 84%, z = 2 gives 98%.</p>
+<h2 id="tracking">Tracking</h2>
+<p><strong>The best indicator of progress is the completion and
+successful review of a defined work product</strong> (ACP 2011).</p>
+<p><strong>A progress report</strong> gives an overview, informs the
+stakeholders regularly and names issues that need action. <strong>It is
+not a document for customer satisfaction</strong> (ACP 2014). It needs
+the period, the author and the date, but <strong>not the time taken to
+write it</strong> (ACP 2014).</p>
+<h2 id="earned-value">Earned value</h2>
+<p><strong>A quantitative means of assessing progress</strong> (ACP
+2011, and again ACP 2024).</p>
+<figure><img src="diagrams/earned-value.svg" alt="Planned value, earned value, actual cost"><figcaption>Planned value, earned value, actual cost</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Old name</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PV</strong></td>
+<td>BCWS</td>
+<td>what should be done by now?</td>
+</tr>
+<tr>
+<td><strong>EV</strong></td>
+<td>BCWP</td>
+<td>what is the finished work worth by the plan?</td>
+</tr>
+<tr>
+<td><strong>AC</strong></td>
+<td>ACWP</td>
+<td>what did it really cost?</td>
+</tr>
+<tr>
+<td>BAC</td>
+<td></td>
+<td>whole budget</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Good if</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SV = EV − PV</td>
+<td>positive</td>
+</tr>
+<tr>
+<td>CV = EV − AC</td>
+<td>positive</td>
+</tr>
+<tr>
+<td><strong>SPI = EV / PV</strong></td>
+<td>above 1</td>
+</tr>
+<tr>
+<td><strong>CPI = EV / AC</strong></td>
+<td>above 1</td>
+</tr>
+<tr>
+<td>EAC = BAC / CPI</td>
+<td>near BAC</td>
+</tr>
+<tr>
+<td>Percent complete = EV / BAC</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Example:</strong> PV 200, EV 180, AC 240: SPI =
+<strong>0.9</strong> (behind), CPI = <strong>0.75</strong> (over
+budget).</p>
+<p><em>Order of the steps in ACP 2014:</em> first the budgeted cost of
+the work scheduled, then the planned effort, then the budget of the work
+performed (key: ii, i, iii). The wording is loose, and we follow the
+key.</p>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Critical path</td>
+<td>longest, determines the duration</td>
+</tr>
+<tr>
+<td>ES, EF, LS, LF</td>
+<td>critical path method</td>
+</tr>
+<tr>
+<td>Expected time</td>
+<td>(O + 4M + P) / 6</td>
+</tr>
+<tr>
+<td>σ of a path</td>
+<td>root of the sum of variances</td>
+</tr>
+<tr>
+<td>Not a scheduling technique</td>
+<td>waterfall model</td>
+</tr>
+<tr>
+<td>Not a principle</td>
+<td>market assessment</td>
+</tr>
+<tr>
+<td>Best sign of progress</td>
+<td>reviewed work product</td>
+</tr>
+<tr>
+<td>Quantitative progress</td>
+<td>earned value analysis</td>
+</tr>
+<tr>
+<td>SPI, CPI</td>
+<td>EV / PV, EV / AC</td>
+</tr>
+<tr>
+<td>Float</td>
+<td>late start − early start</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>The longest path gives the shortest possible time.</li>
+<li>In all earned value formulas <strong>EV stands first</strong> or
+above the line.</li>
+<li>Add variances, never deviations.</li>
+<li>Effort in person-days and duration in days are two different
+things.</li>
+</ul>
+</div>

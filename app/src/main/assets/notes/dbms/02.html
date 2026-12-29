@@ -1,0 +1,360 @@
+<div class="chap-head"><div class="chap-num">02</div><div><div class="chap-kicker">Chapter 2</div><h1>The entity-relationship model</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> Before making tables, draw
+the <strong>things</strong> (entities), the <strong>facts about
+them</strong> (attributes) and the <strong>links between them</strong>
+(relationships). Then a few fixed rules turn the drawing into
+tables.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 16 questions, with 3 in Programmer
+2024 and 3 in ACP 2024. They ask the symbols, the kind of attribute,
+degree against cardinality, and weak entities.</p>
+<p>An E-R diagram describes the <strong>conceptual schema</strong>. It
+does not depend on the DBMS. Indexes and pointers are
+<strong>not</strong> part of it.</p>
+<h2 id="the-symbols">The symbols</h2>
+<figure><img src="diagrams/er-symbols.svg" alt="The symbols of an E-R diagram in Chen notation"><figcaption>The symbols of an E-R diagram in Chen notation</figcaption></figure>
+<blockquote class="warn">
+<p><strong>⚠️ Three "double" symbols, three meanings</strong> Double
+<strong>rectangle</strong>: weak entity set. Double
+<strong>ellipse</strong>: multivalued attribute. Double
+<strong>line</strong>: total participation. A double
+<strong>diamond</strong> is the identifying relationship of a weak
+entity set.</p>
+</blockquote>
+<h2 id="attributes">Attributes</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Simple (atomic)</strong></td>
+<td>Cannot be divided</td>
+<td>Roll number</td>
+</tr>
+<tr>
+<td><strong>Composite</strong></td>
+<td>Has parts</td>
+<td>Name = first + last</td>
+</tr>
+<tr>
+<td><strong>Multivalued</strong></td>
+<td>Many values for one entity</td>
+<td>Phone numbers, <strong>skills</strong></td>
+</tr>
+<tr>
+<td><strong>Derived</strong></td>
+<td>Calculated from other data</td>
+<td><strong>Age</strong> from date of birth</td>
+</tr>
+<tr>
+<td><strong>Key</strong></td>
+<td>Different for every entity</td>
+<td>Aadhaar number</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Composite has <strong>different parts</strong>. Multivalued has
+<strong>several values of the same kind</strong>. An attribute can be
+both, such as several addresses.</li>
+<li>The set of allowed values is the <strong>domain</strong>.</li>
+<li><strong>Null</strong> means not known or not applicable. It is not
+zero and not blank.</li>
+<li>A relationship can have attributes too: the enrolment date belongs
+to "student enrols in course", not to the student alone.</li>
+</ul>
+<h2 id="degree-and-cardinality-do-not-mix-them">Degree and cardinality:
+do not mix them</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Counts</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Degree</strong></td>
+<td>Entity <strong>sets</strong> in the relationship</td>
+<td>1 unary, 2 binary, 3 ternary</td>
+</tr>
+<tr>
+<td><strong>Cardinality ratio</strong></td>
+<td><strong>Entities</strong> that one entity can be linked to</td>
+<td>1:1, 1:N, N:1, M:N</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="warn">
+<p><strong>⚠️ Two official keys that pull apart</strong> ACP 2024: "the
+number of entities that participate in a relationship" is the
+<strong>degree</strong>. Programmer 2013 gave almost the same words as
+the meaning of <strong>cardinality</strong>. If both words are among the
+options, choose <strong>degree</strong> for the count of participating
+entity sets.</p>
+</blockquote>
+<p>A <strong>recursive</strong> (unary) relationship links an entity set
+with <strong>itself</strong>: employee supervises employee. <strong>Role
+names</strong> show which side is which.</p>
+<h3 id="mapping-cardinalities">Mapping cardinalities</h3>
+<figure><img src="diagrams/cardinality.svg" alt="One-to-one, one-to-many and many-to-many between sets A and B"><figcaption>One-to-one, one-to-many and many-to-many between sets A and B</figcaption></figure>
+<p>Read in the direction of the question. DEPARTMENT to EMPLOYEE is
+<strong>one-to-many</strong>. EMPLOYEE to DEPARTMENT is
+<strong>many-to-one</strong>. A person and an Aadhaar card are
+<strong>one-to-one</strong>.</p>
+<h3 id="counting-links">Counting links</h3>
+<p>For A with <em>a</em> entities and B with <em>b</em> entities:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Relationship</th>
+<th>Most links possible</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1:1</td>
+<td>the smaller of <em>a</em> and <em>b</em></td>
+</tr>
+<tr>
+<td>1:N from A to B</td>
+<td><em>b</em> (the many side)</td>
+</tr>
+<tr>
+<td>M:N</td>
+<td><em>a</em> × <em>b</em></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Total participation gives the least number.</strong> If B
+(150 accounts) must take part, there are at least 150 links. If each
+entity on the many side must take part in a 1:N link, there are
+<strong>exactly</strong> as many links as entities on the many side.</p>
+<h2 id="participation">Participation</h2>
+<ul>
+<li><strong>Total</strong> (double line): every entity must take part.
+"Every loan must belong to a customer."</li>
+<li><strong>Partial</strong> (single line): some may not. "A customer
+need not have a loan."</li>
+<li><strong>(min, max)</strong> notation: (1, 1) means exactly one, (0,
+N) means any number. <strong>Minimum 1 or more means
+total.</strong></li>
+<li><strong>Crow's foot:</strong> circle = zero, bar = one, three prongs
+= many. The circle or bar near the middle of the line is the
+minimum.</li>
+</ul>
+<h2 id="weak-entity-sets">Weak entity sets</h2>
+<p>A <strong>weak entity set</strong> has no key of its own. It needs an
+<strong>owner</strong>.</p>
+<figure><img src="diagrams/weak-entity.svg" alt="PAYMENT depends on LOAN for its identity"><figcaption>PAYMENT depends on LOAN for its identity</figcaption></figure>
+<ul>
+<li>Its partial key is the <strong>discriminator</strong>, with a
+<strong>dashed underline</strong>.</li>
+<li><strong>Primary key = primary key of the owner +
+discriminator</strong>: (loan_no, payment_no).</li>
+<li>Its participation in the identifying relationship is <strong>always
+total</strong>.</li>
+<li>The mapping is usually one-to-many from owner to weak set.</li>
+<li>It may also take part in other relationships, and may own another
+weak entity set.</li>
+</ul>
+<blockquote class="warn">
+<p><strong>⚠️ Trap</strong> Weak implies total participation.
+<strong>Total participation does not imply weak</strong>: LOAN with its
+own loan number is strong, even if every loan must have a customer.</p>
+</blockquote>
+<h2 id="extended-e-r">Extended E-R</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Direction</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Generalisation</strong></td>
+<td>Bottom-up</td>
+<td>CAR and TRUCK become VEHICLE</td>
+</tr>
+<tr>
+<td><strong>Specialisation</strong></td>
+<td>Top-down</td>
+<td>EMPLOYEE into ENGINEER, SECRETARY</td>
+</tr>
+<tr>
+<td><strong>Aggregation</strong></td>
+<td>Relationship treated as an entity set</td>
+<td>MANAGER checks WORKS_ON</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Both of the first two are drawn with an <strong>ISA</strong>
+triangle. Lower sets <strong>inherit</strong> the attributes and
+relationships of the upper set, never the other way.</li>
+<li><strong>Disjoint</strong>: at most one sub-group.
+<strong>Overlapping</strong>: several allowed.</li>
+<li><strong>Total</strong>: must be in some sub-group.
+<strong>Partial</strong>: may be in none.</li>
+<li>Several parents give a <strong>lattice</strong> with multiple
+inheritance. One parent gives a hierarchy.</li>
+</ul>
+<h2 id="from-diagram-to-tables">From diagram to tables</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>In the diagram</th>
+<th>In the tables</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strong entity set</td>
+<td>One table</td>
+</tr>
+<tr>
+<td>Composite attribute</td>
+<td>Its parts become columns</td>
+</tr>
+<tr>
+<td><strong>Multivalued attribute</strong></td>
+<td><strong>Separate table</strong> (key + value)</td>
+</tr>
+<tr>
+<td>Derived attribute</td>
+<td>Usually not stored</td>
+</tr>
+<tr>
+<td>Weak entity set</td>
+<td>Table with owner's key + discriminator as key</td>
+</tr>
+<tr>
+<td>Identifying relationship</td>
+<td><strong>No table</strong></td>
+</tr>
+<tr>
+<td><strong>1:N</strong></td>
+<td>Foreign key on the <strong>N side</strong></td>
+</tr>
+<tr>
+<td><strong>1:1</strong></td>
+<td>Foreign key on either side; prefer the side with total
+participation</td>
+</tr>
+<tr>
+<td><strong>M:N</strong></td>
+<td><strong>Separate table</strong>, key = both keys</td>
+</tr>
+<tr>
+<td>Ternary, many on all sides</td>
+<td>Separate table with three foreign keys</td>
+</tr>
+</tbody>
+</table></div>
+<p>The result is always at least in <strong>1NF</strong> (asked in ACP
+2014), because composite and multivalued attributes are gone.</p>
+<h3 id="worked-example-count-the-tables">Worked example: count the
+tables</h3>
+<p>EMPLOYEE has a multivalued attribute <em>skill</em> and a weak entity
+set DEPENDENT. EMPLOYEE and PROJECT are M:N.</p>
+<ol type="1">
+<li>EMPLOYEE</li>
+<li>PROJECT</li>
+<li>EMP_SKILL, for the multivalued attribute</li>
+<li>DEPENDENT, with the key (emp_id, name)</li>
+<li>WORKS_ON, for M:N</li>
+</ol>
+<p>The identifying relationship adds nothing. Answer: <strong>5
+tables</strong>.</p>
+<h3 id="key-of-a-relationship-set">Key of a relationship set</h3>
+<p>M:N uses <strong>both</strong> keys. 1:N uses the key of the
+<strong>many</strong> side. 1:1 uses the key of <strong>either</strong>
+side.</p>
+<h2 id="good-design-habits">Good design habits</h2>
+<ul>
+<li>If a fact has its own facts, make it an entity. A department with a
+name and a building should not be repeated in every employee.</li>
+<li>Do not write a foreign key as an attribute in the diagram. Draw the
+relationship.</li>
+<li>A ternary relationship cannot always be split into three binary
+ones: the pairs may not show <strong>which three</strong> went
+together.</li>
+<li>An <strong>associative entity</strong>, such as ENROLMENT, replaces
+one M:N link by two 1:N links.</li>
+</ul>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diamond, rectangle, oval</td>
+<td>Relationship, entity set, attribute</td>
+</tr>
+<tr>
+<td>Weak entity symbol</td>
+<td>Double rectangle</td>
+</tr>
+<tr>
+<td>Skills of an employee</td>
+<td>Multivalued</td>
+</tr>
+<tr>
+<td>Age from date of birth</td>
+<td>Derived</td>
+</tr>
+<tr>
+<td>Not in an E-R diagram</td>
+<td>Index, pointer</td>
+</tr>
+<tr>
+<td>Number of entity sets in a relationship</td>
+<td>Degree</td>
+</tr>
+<tr>
+<td>Link of an entity set with itself</td>
+<td>Recursive</td>
+</tr>
+<tr>
+<td>Key of a weak entity</td>
+<td>Owner's key + discriminator</td>
+</tr>
+<tr>
+<td>Department to employees</td>
+<td>One-to-many</td>
+</tr>
+<tr>
+<td>M:N in tables</td>
+<td>New table</td>
+</tr>
+<tr>
+<td>1:N in tables</td>
+<td>Foreign key on the many side</td>
+</tr>
+<tr>
+<td>E-R model by</td>
+<td>Peter Chen, 1976</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Learn the four double symbols and the two dashed ones (derived
+attribute, discriminator).</li>
+<li>Degree counts entity sets. Cardinality counts linked entities.</li>
+<li>Weak means total participation, but total does not mean weak.</li>
+<li>New tables come from M:N relationships and multivalued attributes,
+not from 1:N links or identifying relationships.</li>
+</ul>
+</div>

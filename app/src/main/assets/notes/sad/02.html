@@ -1,0 +1,308 @@
+<div class="chap-head"><div class="chap-num">02</div><div><div class="chap-kicker">Chapter 2</div><h1>The life cycle and the process models</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> The <strong>SDLC</strong>
+leads from a need to a running system. The <strong>process
+model</strong> decides in which order and how often its steps are
+taken.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 39 questions, <strong>9 in each 2024
+paper</strong>. Favourites: which model for which project, prototyping,
+spiral and risk, Scrum words, phases and their results.</p>
+<h2 id="the-phases-of-the-sdlc">The phases of the SDLC</h2>
+<figure><img src="diagrams/sdlc.svg" alt="The life cycle"><figcaption>The life cycle</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Key question</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Recognition of need</strong>, preliminary investigation</td>
+<td><strong>What is the problem or opportunity?</strong> (ACP 2024)</td>
+<td>request, feasibility report</td>
+</tr>
+<tr>
+<td><strong>Analysis</strong></td>
+<td>what must be done?</td>
+<td><strong>data model, process models, use cases</strong> (ACP
+2024)</td>
+</tr>
+<tr>
+<td><strong>Design</strong></td>
+<td>how?</td>
+<td>program, file, screen design; hardware and software
+specification</td>
+</tr>
+<tr>
+<td><strong>Implementation</strong></td>
+<td>does it work?</td>
+<td>tested programs, trained users, conversion</td>
+</tr>
+<tr>
+<td><strong>Maintenance</strong></td>
+<td>does it still fit?</td>
+<td>corrections, improvements</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Asked again and again:</strong></p>
+<ul>
+<li>First step: <strong>problem or opportunity identification</strong>
+(ACP 2011).</li>
+<li>Project requests are evaluated in the <strong>preliminary
+investigation</strong> (Programmer 2024).</li>
+<li>Detailed study of the present system: <strong>analysis</strong> (ACP
+2024).</li>
+<li><strong>Make or buy: design</strong> (ACP 2011, Programmer
+2011).</li>
+<li>The statement of goals in the analysis: <strong>program
+specification</strong> (ACP 2011, Programmer 2011).</li>
+<li>Programming: <strong>development and documentation</strong> (ACP
+2011).</li>
+<li>Not part of database design: <strong>input/output volume</strong>
+(Programmer 2024).</li>
+<li><strong>Order (ACP 2014):</strong> planning, analysis, design,
+document, implement, test, evaluate.</li>
+<li><strong>Identifying requirements and expectations</strong> = system
+analysis (Programmer 2024).</li>
+</ul>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: the earlier, the cheaper</strong> An error in the
+requirements costs little if found at once, and very much after
+delivery.</p>
+</blockquote>
+<h2 id="software-engineering">Software engineering</h2>
+<p><strong>Aim: reliable and cost-effective software</strong>
+(Programmer 2013).</p>
+<p><strong>Layers:</strong> quality focus, <strong>process, methods,
+tools</strong>. <strong>"Manufacturing" is not a layer</strong> (ACP
+2011).</p>
+<p><strong>Five framework activities</strong> (ACP 2024):
+<strong>communication, planning, modelling, construction,
+deployment</strong>.</p>
+<p><strong>Umbrella activities</strong> run all the time: risk
+management, quality assurance, reviews, configuration management.</p>
+<p><strong>Process flows:</strong> <strong>linear</strong> = the five
+activities in sequence (Programmer 2024); <strong>iterative</strong> =
+repeats some; <strong>evolutionary</strong> = circles, each more
+complete; <strong>parallel</strong> = at the same time.</p>
+<h2 id="the-models">The models</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Idea</th>
+<th>Choose it when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Waterfall</strong></td>
+<td>each stage completed before the next (ACP 2014)</td>
+<td><strong>requirements clear, no changes</strong> (ACP 2024)</td>
+</tr>
+<tr>
+<td><strong>V-model</strong></td>
+<td>a test level for each development level</td>
+<td>the same, with strong testing</td>
+</tr>
+<tr>
+<td><strong>Incremental</strong></td>
+<td>core first, then additions</td>
+<td><strong>core defined, features will evolve</strong> (ACP 2024)</td>
+</tr>
+<tr>
+<td><strong>Prototyping</strong></td>
+<td>quick model, feedback, refine</td>
+<td><strong>unsure about the human-machine interaction</strong> (ACP
+2024)</td>
+</tr>
+<tr>
+<td><strong>Spiral</strong></td>
+<td><strong>risk analysis in each round</strong></td>
+<td>large, risky, needs unclear</td>
+</tr>
+<tr>
+<td><strong>RAD</strong></td>
+<td>60 to 90 days, parallel teams</td>
+<td>modular, time short</td>
+</tr>
+<tr>
+<td><strong>Agile</strong></td>
+<td>short iterations, near the customer</td>
+<td>needs change often</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="waterfall-and-v-model">Waterfall and V-model</h3>
+<p>Waterfall is <strong>not suitable for changes</strong> (Programmer
+2024): the customer sees the result late.</p>
+<figure><img src="diagrams/v-model.svg" alt="Each level on the left has its test on the right"><figcaption>Each level on the left has its test on the right</figcaption></figure>
+<h3 id="prototyping">Prototyping</h3>
+<p>A <strong>usable system built quickly and at lesser cost, to be
+modified or replaced</strong> by the full one (Programmer 2024). It
+builds a simple system <strong>through trial and error and refines
+it</strong> (ACP 2024).</p>
+<ul>
+<li><strong>Throwaway:</strong> discarded.
+<strong>Evolutionary:</strong> grows into the final system.</li>
+<li>Purpose: <strong>programmers and users both understand</strong> how
+the system will look and work (ACP 2014).</li>
+<li>Tools: <strong>4GLs</strong> (Programmer 2011).</li>
+<li>Danger: the customer takes it for the finished product.</li>
+</ul>
+<h3 id="spiral-boehm">Spiral (Boehm)</h3>
+<figure><img src="diagrams/spiral.svg" alt="Four steps in each round"><figcaption>Four steps in each round</figcaption></figure>
+<ul>
+<li>Most important feature: <strong>risk management</strong> (Programmer
+2013, ACP 2014).</li>
+<li>Better than waterfall <strong>when requirements are not well
+understood</strong> (ACP 2014).</li>
+<li>Radius = cost so far. Too expensive for small projects.</li>
+</ul>
+<h3 id="rad">RAD</h3>
+<p>Joins <strong>structured techniques, prototyping and joint
+application development</strong> (ACP 2024). Phases: requirements
+planning, user design, construction, cutover. Fails if the system cannot
+be divided or the technical risk is high.</p>
+<h3 id="agile">Agile</h3>
+<p><strong>Easy to change, but not suitable for large high-risk or
+mission critical projects</strong> (Programmer 2024).</p>
+<p><strong>Four values:</strong> individuals and interactions; working
+software; customer collaboration; responding to change.</p>
+<ul>
+<li>Stages (XP): exploration, planning, iterations, productionising,
+maintenance. <strong>Documenting is not a stage</strong> (Programmer
+2024).</li>
+<li><strong>XP practices:</strong> pair programming, test first,
+refactoring, continuous integration, user stories.</li>
+</ul>
+<figure><img src="diagrams/scrum.svg" alt="Scrum"><figcaption>Scrum</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Scrum word</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sprint</strong></td>
+<td>the process pattern in which <strong>work tasks occur</strong>
+(Programmer 2024); at most one month</td>
+</tr>
+<tr>
+<td><strong>Product backlog</strong></td>
+<td>ordered list of needs, owned by the <strong>product
+owner</strong></td>
+</tr>
+<tr>
+<td><strong>Daily scrum</strong></td>
+<td>15 minutes</td>
+</tr>
+<tr>
+<td><strong>Sprint review</strong></td>
+<td>show the result</td>
+</tr>
+<tr>
+<td><strong>Retrospective</strong></td>
+<td>improve the way of working</td>
+</tr>
+<tr>
+<td><strong>Scrum master</strong></td>
+<td>helps the team</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="others">Others</h3>
+<ul>
+<li><strong>Unified Process:</strong> inception, elaboration,
+construction, transition; driven by use cases.</li>
+<li><strong>Component-based:</strong> ready-made parts.
+<strong>Cleanroom:</strong> proof instead of repair.</li>
+<li><strong>Not a life cycle model: capability maturity model</strong>
+(Programmer 2013).</li>
+<li><em>ACP 2014:</em> which model shows classification and abstraction
+of entities? Prototyping, data flow, RAD: <strong>none of these</strong>
+(an object model does).</li>
+</ul>
+<p><em>Programmer 2013</em> asked in which phase errors are most likely.
+The question was cancelled. Books say: in the requirements
+(specification).</p>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First step of the SDLC</td>
+<td>Problem or opportunity</td>
+</tr>
+<tr>
+<td>Requests evaluated</td>
+<td>Preliminary investigation</td>
+</tr>
+<tr>
+<td>Make or buy</td>
+<td>Design</td>
+</tr>
+<tr>
+<td>Results of analysis</td>
+<td>Data model, process models, use cases</td>
+</tr>
+<tr>
+<td>Framework activities</td>
+<td>Communication, planning, modelling, construction, deployment</td>
+</tr>
+<tr>
+<td>All five in sequence</td>
+<td>Linear flow</td>
+</tr>
+<tr>
+<td>Clear, fixed needs</td>
+<td>Waterfall</td>
+</tr>
+<tr>
+<td>Unsure about the interface</td>
+<td>Prototyping</td>
+</tr>
+<tr>
+<td>Risk</td>
+<td>Spiral</td>
+</tr>
+<tr>
+<td>Core clear, more later</td>
+<td>Incremental</td>
+</tr>
+<tr>
+<td>Prototyping + JAD + structured</td>
+<td>RAD</td>
+</tr>
+<tr>
+<td>Work in Scrum</td>
+<td>Sprint</td>
+</tr>
+<tr>
+<td>Not agile stage</td>
+<td>Documenting</td>
+</tr>
+<tr>
+<td>Not a model</td>
+<td>CMM</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Read the scenario: fixed needs, unclear screen, high risk or many
+changes.</li>
+<li>Spiral means risk.</li>
+<li>Analysis gives models, design gives specifications.</li>
+<li>Agile is not for safety-critical systems.</li>
+</ul>
+</div>

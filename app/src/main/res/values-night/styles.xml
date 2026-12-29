@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark start-up window when the phone is in night mode; screens then paint themselves from UI's dark palette. -->
+<resources>
+    <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#FF141311</item>
+        <item name="android:colorAccent">#FFA4A7F6</item>
+        <item name="android:colorPrimary">#FFA4A7F6</item>
+        <item name="android:textColorPrimary">#FFEEEAE3</item>
+        <item name="android:textColorSecondary">#FFBDB6AA</item>
+        <item name="android:statusBarColor">#FF141311</item>
+        <item name="android:navigationBarColor">#FF1F1D1A</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowAnimationStyle">@style/Motion</item>
+    </style>
+</resources>

@@ -1,0 +1,258 @@
+<div class="chap-head"><div class="chap-num">08</div><div><div class="chap-kicker">Chapter 8</div><h1>Coding, documentation and conversion</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> Write code that
+<strong>others can read</strong>, document it <strong>while</strong> you
+work, and choose the <strong>change-over</strong> by the risk.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 15 questions, <strong>2 in
+Programmer 2024</strong>, none in ACP 2024. The sure topic is the
+<strong>method of conversion</strong> (2011, 2011, 2013, 2024).</p>
+<h2 id="from-algorithm-to-program">From algorithm to program</h2>
+<p><strong>Order:</strong> define the problem → algorithm →
+<strong>coding</strong> → testing → documentation and maintenance.</p>
+<ul>
+<li><strong>Coding:</strong> translating the algorithm into a
+programming language (ACP 2011).</li>
+<li><strong>Programming:</strong> a task becomes a series of commands
+(ACP 2014).</li>
+<li><strong>Macros:</strong> small custom programs that automate
+features (Programmer 2011).</li>
+<li><strong>Pseudocode can replace flowcharts</strong> (Programmer
+2013).</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Paradigm</th>
+<th>The program is</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Imperative, procedural</strong></td>
+<td>steps and procedures</td>
+<td>C, Pascal</td>
+</tr>
+<tr>
+<td><strong>Object-oriented</strong></td>
+<td>objects and messages</td>
+<td>Java, Smalltalk</td>
+</tr>
+<tr>
+<td><strong>Functional</strong></td>
+<td>functions without changes of state</td>
+<td>Haskell, Lisp</td>
+</tr>
+<tr>
+<td><strong>Logic</strong></td>
+<td>facts and rules</td>
+<td>Prolog</td>
+</tr>
+<tr>
+<td><strong>Declarative</strong></td>
+<td>"what", not "how"</td>
+<td>SQL</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Structured program:</strong> <strong>can be reduced to
+control structures</strong> (Programmer 2013): sequence, selection,
+repetition; no goto.</p>
+<p><strong>Recursion: more clarity, less code</strong> (Programmer
+2013), but more stack memory. It needs a <strong>base case</strong>.</p>
+<p><em>Programmer 2013:</em> all programming languages are compatible,
+run on any system, have the same syntax: <strong>none of
+these</strong>.</p>
+<h2 id="good-code">Good code</h2>
+<blockquote>
+<p><strong>Readability:</strong> the quality that makes code
+<strong>easy to understand, modify and maintain by other
+developers</strong> (Programmer 2024).</p>
+</blockquote>
+<ul>
+<li>Names that tell the meaning, short functions, indentation.</li>
+<li>Constants (TAX_RATE) in place of numbers.</li>
+<li>A comment says <strong>why</strong>, not what.</li>
+</ul>
+<p><strong>Efficiency:</strong> first correct, then fast. A
+<strong>profiler</strong> finds the slow part.</p>
+<p><em>Worked example:</em> 100 s, of which 80 s in one function. It
+becomes 4 times as fast: 20 + 80 ÷ 4 = <strong>40 s</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Gains much</th>
+<th>Gains nothing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>better algorithm, index</td>
+<td>shorter names</td>
+</tr>
+<tr>
+<td>fewer disk accesses</td>
+<td>fewer comments</td>
+</tr>
+<tr>
+<td>constant work moved out of loops</td>
+<td>fewer blank lines</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="documentation">Documentation</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Reader</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>User manual</strong></td>
+<td>users</td>
+</tr>
+<tr>
+<td><strong>Operations manual</strong></td>
+<td>computer centre: start, backup, failures</td>
+</tr>
+<tr>
+<td><strong>System documentation</strong></td>
+<td>maintainers</td>
+</tr>
+<tr>
+<td><strong>Internal</strong></td>
+<td>in the code: header, comments</td>
+</tr>
+</tbody>
+</table></div>
+<p>Write it <strong>along with each phase</strong>. Outdated
+documentation misleads.</p>
+<h2 id="implementation">Implementation</h2>
+<p>Objective (ACP 2014): <strong>implement the designed system using
+computers</strong>, and <strong>write programs, create databases and
+test with live data</strong>.</p>
+<figure><img src="diagrams/conversion.svg" alt="Four ways to change over"><figcaption>Four ways to change over</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Idea</th>
+<th>Risk</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Direct</strong></td>
+<td>old stops, new starts</td>
+<td>highest</td>
+<td>lowest</td>
+</tr>
+<tr>
+<td><strong>Parallel</strong></td>
+<td><strong>both at the same time</strong> (Programmer 2013 and
+2024)</td>
+<td>lowest</td>
+<td>highest</td>
+</tr>
+<tr>
+<td><strong>Pilot</strong></td>
+<td>whole system in <strong>one place</strong></td>
+<td>medium</td>
+<td>medium</td>
+</tr>
+<tr>
+<td><strong>Phased</strong></td>
+<td><strong>one module at a time</strong> (ACP 2011)</td>
+<td>medium</td>
+<td>long time</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: pilot or phased?</strong> <strong>Pilot</strong>
+divides by <strong>place</strong>: one branch, all functions.
+<strong>Phased</strong> divides by <strong>function</strong>: all
+branches, one module.</p>
+</blockquote>
+<p><em>Two questions of Programmer 2011, for which RPSC published no
+key:</em></p>
+<ul>
+<li>Longest method of conversion: <strong>phased</strong> (our
+answer).</li>
+<li>Manner of coding and testing: top-down, bottom-up, cross action, ad
+hoc. Books mostly name <strong>top-down</strong>. We are not certain, so
+it is not in the practice questions.</li>
+</ul>
+<p><strong>Also part of it:</strong> file conversion (clean the data
+first, compare counts), site preparation, training <strong>shortly
+before the start</strong>.</p>
+<h2 id="evaluation">Evaluation</h2>
+<p><strong>After the system has been operational for a reasonable
+time</strong> (ACP 2011). Independent people compare plan and reality:
+benefits, costs, errors, satisfaction.</p>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Algorithm to language</td>
+<td>Coding</td>
+</tr>
+<tr>
+<td>Easy for other developers</td>
+<td>Readability</td>
+</tr>
+<tr>
+<td>Pseudocode replaces</td>
+<td>Flowcharts</td>
+</tr>
+<tr>
+<td>Recursion</td>
+<td>Clear logic, short code</td>
+</tr>
+<tr>
+<td>Structured program</td>
+<td>Control structures</td>
+</tr>
+<tr>
+<td>Old and new side by side</td>
+<td>Parallel</td>
+</tr>
+<tr>
+<td>One module at a time</td>
+<td>Phased</td>
+</tr>
+<tr>
+<td>One branch first</td>
+<td>Pilot</td>
+</tr>
+<tr>
+<td>All at once</td>
+<td>Direct</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>After a reasonable time in use</td>
+</tr>
+<tr>
+<td>Custom mini-programs</td>
+<td>Macros</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Parallel = safest and most expensive. Direct = cheapest and most
+risky.</li>
+<li>Pilot = place, phased = part.</li>
+<li>Readable code comes before fast code.</li>
+<li>Documentation grows with the project.</li>
+</ul>
+</div>

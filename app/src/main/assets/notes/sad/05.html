@@ -1,0 +1,283 @@
+<div class="chap-head"><div class="chap-num">05</div><div><div class="chap-kicker">Chapter 5</div><h1>Input, output, codes and forms</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> Good design
+<strong>prevents</strong> errors (clear forms, few keystrokes),
+<strong>codes</strong> make data short, and <strong>checks</strong>
+catch what still goes wrong.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 34 questions: 2 in Programmer 2024,
+3 in ACP 2024, <strong>12 in Programmer 2011</strong>. The same
+questions on codes come back word for word.</p>
+<h2 id="input-design">Input design</h2>
+<p><strong>Why careful? The volume of data handled is large</strong>
+(ACP and Programmer 2011).</p>
+<p><strong>Order of the stages (ACP 2014):</strong> identify the inputs
+→ determine their contents → choose the device → design the form.</p>
+<ul>
+<li><strong>Most errors:</strong> data <strong>handwritten by users and
+typed by an operator</strong> (2011, both).</li>
+<li><strong>On-line entry: immediate feedback</strong> on wrong data,
+but not the end of all errors (2011, both).</li>
+<li><strong>Fewer errors through</strong> forms with space, clear
+instructions, <strong>fewer keystrokes</strong>. A good keyboard is not
+system design. (Programmer 2013 offered only "forms and instructions" as
+the right pair.)</li>
+</ul>
+<p><strong>Interactive input</strong> (ACP 2011, Programmer 2013):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Means</th>
+<th>Used to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Menu</strong></td>
+<td><strong>select one out of many alternatives</strong></td>
+</tr>
+<tr>
+<td><strong>Command</strong></td>
+<td><strong>add or delete data</strong></td>
+</tr>
+<tr>
+<td><strong>Template</strong> (form)</td>
+<td>enter new data</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="devices">Devices</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Device</th>
+<th>Reads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OCR</strong></td>
+<td><strong>characters by their shape</strong> (ACP 2024)</td>
+</tr>
+<tr>
+<td><strong>OMR</strong></td>
+<td>marks at fixed places (answer sheet)</td>
+</tr>
+<tr>
+<td><strong>MICR</strong></td>
+<td>magnetic ink (bank cheque)</td>
+</tr>
+<tr>
+<td><strong>Bar code</strong></td>
+<td>lines of different width</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="codes">Codes</h2>
+<p><strong>Why code a key field? It is a concise representation of the
+field</strong> (ACP 2011, Programmer 2013). <strong>Key fields</strong>
+need coding.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Quality</th>
+<th>Meaning, as in the papers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Concise</strong></td>
+<td><strong>small length</strong></td>
+</tr>
+<tr>
+<td><strong>Meaningful</strong></td>
+<td><strong>conveys information on the item</strong></td>
+</tr>
+<tr>
+<td><strong>Comprehensive</strong></td>
+<td><strong>includes all relevant characteristics</strong></td>
+</tr>
+<tr>
+<td><strong>Expandable</strong></td>
+<td>new items can be added easily</td>
+</tr>
+<tr>
+<td><strong>Precise</strong></td>
+<td>one code, one item</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: four options, four definitions</strong> The four
+choices are always the same sentences. Only the word in the question
+changes, so learn the pairs exactly.</p>
+</blockquote>
+<figure><img src="diagrams/codes.svg" alt="Kinds of codes"><figcaption>Kinds of codes</figcaption></figure>
+<p><strong>Significant code:</strong> parts of it <strong>represent
+values</strong> (Programmer 2011). <strong>Validation: self-checking
+code</strong> (ACP 2014).</p>
+<h3 id="check-digit">Check digit</h3>
+<p>Errors in codes are found by <strong>redundant digits</strong>
+(Programmer 2011). Designing them needs <strong>statistics of the errors
+normally made in data entry</strong> (Programmer 2011).</p>
+<figure><img src="diagrams/check-digit.svg" alt="Modulus 11 for the code 1234"><figcaption>Modulus 11 for the code 1234</figcaption></figure>
+<ul>
+<li>Wrong digit = <strong>transcription</strong> error. Two digits
+exchanged = <strong>transposition</strong> error.</li>
+<li>Check digit 10 is written <strong>X</strong> (ISBN-10).</li>
+<li>Modulus 11 finds a wrong digit and an exchange. It cannot find a
+valid number of another customer.</li>
+</ul>
+<h2 id="checks-on-data">Checks on data</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Range</strong></td>
+<td>month 1 to 12</td>
+</tr>
+<tr>
+<td><strong>Type</strong></td>
+<td>digits only</td>
+</tr>
+<tr>
+<td><strong>Completeness</strong></td>
+<td>field not empty</td>
+</tr>
+<tr>
+<td><strong>Consistency</strong></td>
+<td>delivery not before order</td>
+</tr>
+<tr>
+<td><strong>Radix</strong></td>
+<td>seconds below 60</td>
+</tr>
+<tr>
+<td><strong>Sequence</strong></td>
+<td><strong>records out of order</strong> (Programmer 2011)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Batch controls:</strong></p>
+<ul>
+<li><strong>Batch control total</strong> finds <strong>a wrong entry and
+a missing record</strong>, not a wrong order (Programmer 2011).</li>
+<li><strong>Record total</strong> = <strong>total of selected fields of
+one record</strong> (Programmer 2011).</li>
+<li><strong>Hash total:</strong> sum without meaning, for example of
+customer numbers.</li>
+<li><strong>Not a programmed check: "consumable check"</strong>
+(Programmer 2024).</li>
+</ul>
+<p><strong>Audit trail:</strong> tracing any input or process in the
+order of time (Programmer 2013).</p>
+<p><em>Tip:</em> if a total differs by a multiple of 9, look for two
+exchanged digits. 340 typed as 430 differs by 90.</p>
+<h2 id="forms">Forms</h2>
+<figure><img src="diagrams/form-types.svg" alt="Three classes of forms"><figcaption>Three classes of forms</figcaption></figure>
+<ul>
+<li><strong>Memory form:</strong> <strong>historical data that stays in
+a file, for reference and control</strong> (Programmer 2024).</li>
+<li><strong>Report form:</strong> <strong>profit and loss
+statement</strong> (ACP 2024).</li>
+<li><strong>Action form:</strong> purchase order, shop order.</li>
+</ul>
+<p><strong>Requirements:</strong> clear title and form number; fields
+left to right and top to bottom; related fields together; enough space;
+short instructions; <strong>ask nothing twice</strong>.</p>
+<p><strong>Kinds of paper forms:</strong> flat (one sheet), unit-set
+(copies joined at an edge), continuous (long strip), NCR (copies without
+carbon).</p>
+<p><strong>Forms control:</strong> collect and classify all forms,
+remove doubles, approve new ones, give numbers.</p>
+<h2 id="output-and-screens">Output and screens</h2>
+<ul>
+<li>The <strong>output is designed first</strong>. It decides which
+input is needed. An <strong>error report</strong> is output (ACP
+2014).</li>
+<li><strong>Detail</strong> report: each transaction.
+<strong>Summary:</strong> totals. <strong>Exception:</strong> only the
+unusual.</li>
+<li><strong>External</strong> output leaves the company. A
+<strong>turnaround document</strong> comes back as input.</li>
+</ul>
+<p><strong>Three golden rules:</strong> user in control, less to
+remember, consistent.</p>
+<p><strong>Evaluation of an interface:</strong> heuristic evaluation,
+usability test, walkthrough. <strong>Integration testing is not
+one</strong> (ACP 2024).</p>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Why design input carefully</td>
+<td>Large volume</td>
+</tr>
+<tr>
+<td>Most errors</td>
+<td>Handwritten, then typed</td>
+</tr>
+<tr>
+<td>Menu</td>
+<td>One out of many</td>
+</tr>
+<tr>
+<td>Terminal command</td>
+<td>Add or delete data</td>
+</tr>
+<tr>
+<td>Characters by shape</td>
+<td>OCR</td>
+</tr>
+<tr>
+<td>Concise code</td>
+<td>Small length</td>
+</tr>
+<tr>
+<td>Meaningful code</td>
+<td>Conveys information</td>
+</tr>
+<tr>
+<td>Comprehensive code</td>
+<td>All characteristics</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>Self-checking code</td>
+</tr>
+<tr>
+<td>Records out of order</td>
+<td>Sequence check</td>
+</tr>
+<tr>
+<td>Historical data in a file</td>
+<td>Memory form</td>
+</tr>
+<tr>
+<td>Profit and loss</td>
+<td>Report form</td>
+</tr>
+<tr>
+<td>Trace in order of time</td>
+<td>Audit trail</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Concise = short, meaningful = tells, comprehensive =
+everything.</li>
+<li>A batch total misses a wrong order. A sequence check finds it.</li>
+<li>Order: act. Record: remember. Statement: report.</li>
+<li>Design the output first, then the input.</li>
+</ul>
+</div>

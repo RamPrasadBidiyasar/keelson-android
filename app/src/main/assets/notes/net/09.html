@@ -1,0 +1,331 @@
+<div class="chap-head"><div class="chap-num">09</div><div><div class="chap-kicker">Chapter 9</div><h1>Firewalls, intrusion detection and security</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> A <strong>firewall</strong>
+decides what may pass, an <strong>IDS</strong> watches, an
+<strong>IPS</strong> stops attacks, and <strong>encryption</strong>
+protects the data on the way.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 9 questions, but <strong>4 of them
+in ACP 2024</strong>. Favourites: firewall, DMZ, IDS, honeypot, WEP and
+WPA.</p>
+<h2 id="firewalls">Firewalls</h2>
+<p><strong>A system designed to prevent unauthorised access</strong>
+(ACP 2011). It stands <strong>between the internal network and the
+Internet</strong>, like a guard at the only door.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Looks at</th>
+<th>Layer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Packet filter</strong></td>
+<td>IP addresses, ports, protocol of <strong>each packet</strong></td>
+<td><strong>network and transport</strong></td>
+</tr>
+<tr>
+<td><strong>Stateful</strong></td>
+<td>the same + state of the <strong>connection</strong></td>
+<td>network and transport</td>
+</tr>
+<tr>
+<td><strong>Circuit-level gateway</strong></td>
+<td>the set-up of connections</td>
+<td>session</td>
+</tr>
+<tr>
+<td><strong>Application gateway (proxy)</strong></td>
+<td>the <strong>content</strong></td>
+<td>application</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="warn">
+<p><strong>⚠️ Trap (ACP 2024)</strong> "A packet filter filters at the
+<strong>data link layer</strong>" is <strong>false</strong>. It works at
+the network and transport layers.</p>
+</blockquote>
+<ul>
+<li>A firewall <strong>can</strong> block one host and
+<strong>can</strong> work as a proxy.</li>
+<li>A <strong>layer-4 firewall cannot</strong> block one
+<strong>user</strong> of a multi-user system (Programmer 2011). The
+user's name is not in the headers. It <strong>can</strong> block HTTP by
+port and time, all ICMP, or one direction.</li>
+<li>Rules are read from the top; the first that fits counts. Safe end:
+<strong>default deny</strong>.</li>
+<li>No help against attacks <strong>from inside</strong>.</li>
+</ul>
+<h2 id="dmz">DMZ</h2>
+<p><strong>Demilitarised zone:</strong> servers for the public. It lies
+<strong>outside the security perimeter</strong> (ACP 2024).</p>
+<figure><img src="diagrams/dmz.svg" alt="A DMZ between two firewalls"><figcaption>A DMZ between two firewalls</figcaption></figure>
+<p><strong>Advantage: several zones of trust</strong> (Programmer 2024).
+It does not make the network faster and does not share out load.</p>
+<p>A <strong>bastion host</strong> is a hardened computer that is
+exposed to attacks.</p>
+<h2 id="ids-ips-honeypot">IDS, IPS, honeypot</h2>
+<figure><img src="diagrams/ids-ips.svg" alt="The IDS listens, the IPS stands in the way"><figcaption>The IDS listens, the IPS stands in the way</figcaption></figure>
+<ul>
+<li><strong>IDS:</strong> its main function is to <strong>watch network
+traffic for malicious activity</strong> (ACP 2024). It reports.</li>
+<li><strong>IPS:</strong> also <strong>stops</strong> the attack.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Detection by</th>
+<th>Good</th>
+<th>Bad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Signature</strong></td>
+<td>exact for known attacks</td>
+<td>blind to new ones, needs updates</td>
+</tr>
+<tr>
+<td><strong>Anomaly</strong></td>
+<td>finds new attacks</td>
+<td>more false alarms</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>False positive:</strong> alarm without attack. <strong>False
+negative:</strong> attack without alarm (more dangerous).</li>
+<li><strong>Host-based:</strong> logs and files of one computer.
+<strong>Network-based:</strong> traffic of a segment.</li>
+</ul>
+<p><strong>Honeypot:</strong> a trap for attackers. Its goals (ACP
+2024):</p>
+<ol type="1">
+<li><strong>divert</strong> attackers from critical systems</li>
+<li><strong>collect</strong> information about them</li>
+<li><strong>keep them busy</strong> until administrators respond</li>
+</ol>
+<p><strong>Not a goal:</strong> letting them reach critical systems.</p>
+<h2 id="goals-and-attacks">Goals and attacks</h2>
+<p><strong>Confidentiality, integrity, availability.</strong> Also
+authentication (who?), authorisation (what may they do?),
+<strong>non-repudiation</strong> (cannot deny).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Attack</th>
+<th>Idea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sniffing</strong></td>
+<td>listening; <strong>passive</strong></td>
+</tr>
+<tr>
+<td><strong>Spoofing</strong></td>
+<td>false address</td>
+</tr>
+<tr>
+<td><strong>DoS, DDoS</strong></td>
+<td>overload; harms availability</td>
+</tr>
+<tr>
+<td><strong>Man in the middle</strong></td>
+<td>between the partners</td>
+</tr>
+<tr>
+<td><strong>Replay</strong></td>
+<td>send a recorded message again</td>
+</tr>
+<tr>
+<td><strong>Phishing</strong></td>
+<td>false mails and pages</td>
+</tr>
+<tr>
+<td><strong>SQL injection</strong></td>
+<td>SQL in a form field</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Malware</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Virus</strong></td>
+<td>attaches itself to files</td>
+</tr>
+<tr>
+<td><strong>Worm</strong></td>
+<td>spreads <strong>by itself</strong></td>
+</tr>
+<tr>
+<td><strong>Trojan horse</strong></td>
+<td>looks useful</td>
+</tr>
+<tr>
+<td><strong>Ransomware</strong></td>
+<td>encrypts files, asks for money</td>
+</tr>
+<tr>
+<td><strong>Logic bomb</strong></td>
+<td>acts at a time or event</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="encryption">Encryption</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Symmetric</th>
+<th>Public key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keys</td>
+<td><strong>one</strong> shared key</td>
+<td><strong>public + private</strong></td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>fast</td>
+<td>slow</td>
+</tr>
+<tr>
+<td>Keys for n people</td>
+<td>n(n − 1)/2</td>
+<td>2n</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td><strong>DES</strong> (56 bits), <strong>AES</strong> (128, 192,
+256), RC4</td>
+<td><strong>RSA</strong>, Diffie-Hellman</td>
+</tr>
+</tbody>
+</table></div>
+<figure><img src="diagrams/public-key.svg" alt="Which key for what"><figcaption>Which key for what</figcaption></figure>
+<ul>
+<li><strong>Secret message:</strong> the <strong>receiver's
+public</strong> key.</li>
+<li><strong>Signature:</strong> the <strong>sender's private</strong>
+key. It proves sender and content, but <strong>hides
+nothing</strong>.</li>
+<li><strong>Hash</strong> (SHA-256, MD5): a short fingerprint, no way
+back.</li>
+<li><strong>Certificate</strong> (X.509): connects a public key with a
+name, signed by an authority.</li>
+</ul>
+<p><strong>RSA by example:</strong> p = 3, q = 11, e = 7.</p>
+<ol type="1">
+<li>n = 33, φ = 2 × 10 = 20</li>
+<li>d: 7 × 3 = 21 = 20 + 1, so d = <strong>3</strong></li>
+<li>Encrypt 2: 2⁷ mod 33 = 128 mod 33 = <strong>29</strong>. Decrypt:
+29³ mod 33 = 2</li>
+</ol>
+<h2 id="protocols">Protocols</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>Place</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IPsec</strong></td>
+<td>network layer; AH checks, <strong>ESP</strong> encrypts</td>
+</tr>
+<tr>
+<td><strong>TLS</strong></td>
+<td>between TCP and application (HTTPS)</td>
+</tr>
+<tr>
+<td><strong>PGP</strong></td>
+<td>e-mail</td>
+</tr>
+<tr>
+<td><strong>WEP, WPA</strong></td>
+<td><strong>security protocols for Wi-Fi</strong> (Programmer 2013)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>VPN:</strong> a private network in <strong>tunnels</strong>
+over a public one.</li>
+<li>WEP is broken. WPA2 uses AES. WPA3 is the newest.</li>
+</ul>
+<p><em>ACP 2014</em> asked for the "guard post in the lobby":
+<strong>firewall</strong>. The question was cancelled.</p>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Firewall</td>
+<td>Prevents unauthorised access</td>
+</tr>
+<tr>
+<td>Packet filter works at</td>
+<td>Network and transport layers</td>
+</tr>
+<tr>
+<td>Layer-4 firewall cannot</td>
+<td>Block a single user</td>
+</tr>
+<tr>
+<td>DMZ lies</td>
+<td>Outside the security perimeter</td>
+</tr>
+<tr>
+<td>Advantage of a DMZ</td>
+<td>Several zones of trust</td>
+</tr>
+<tr>
+<td>IDS</td>
+<td>Watches for malicious activity</td>
+</tr>
+<tr>
+<td>IPS</td>
+<td>Also stops it</td>
+</tr>
+<tr>
+<td>Honeypot does not</td>
+<td>Let attackers reach critical systems</td>
+</tr>
+<tr>
+<td>WEP, WPA</td>
+<td>Security protocols</td>
+</tr>
+<tr>
+<td>Secret message</td>
+<td>Receiver's public key</td>
+</tr>
+<tr>
+<td>Signature</td>
+<td>Sender's private key</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>IDS detects, IPS prevents.</li>
+<li>Public servers go into the DMZ, data stay inside.</li>
+<li>Encrypt with the receiver's public key, sign with your own private
+key.</li>
+<li>A signature gives no secrecy.</li>
+</ul>
+</div>

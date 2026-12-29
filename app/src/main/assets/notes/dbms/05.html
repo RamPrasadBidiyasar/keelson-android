@@ -1,0 +1,406 @@
+<div class="chap-head"><div class="chap-num">05</div><div><div class="chap-kicker">Chapter 5</div><h1>Functional dependencies and normalisation</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> Every fact should be stored
+<strong>once</strong>, in a table where it depends on <strong>the key,
+the whole key and nothing but the key</strong>.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 29 questions, with 3 in Programmer
+2024 and 4 in ACP 2024. Most need a small calculation: a closure, a key,
+a normal form or a test of a decomposition. All use the same few steps,
+so practise them until they are quick.</p>
+<h2 id="why-normalise">Why normalise</h2>
+<p>STUDCOURSE(sid, sname, cid, cname, teacher), with the key (sid,
+cid):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Insertion anomaly</strong></td>
+<td>A new course cannot be stored until a student joins (ACP 2024)</td>
+</tr>
+<tr>
+<td><strong>Deletion anomaly</strong></td>
+<td>The last student leaves, and the course is lost too</td>
+</tr>
+<tr>
+<td><strong>Update anomaly</strong></td>
+<td>A new teacher must be changed in 60 rows</td>
+</tr>
+</tbody>
+</table></div>
+<p>The cure is <strong>decomposition</strong>: splitting the table (ACP
+2011). Normalisation is <strong>not</strong> for speed. Adding
+redundancy back for speed is <strong>denormalisation</strong>.
+"Converting data to a canonical form for schema integration" is also
+<strong>not</strong> its purpose (ACP 2014).</p>
+<h2 id="functional-dependency">Functional dependency</h2>
+<p><strong>X → Y</strong>: rows with the same X always have the same Y.
+X is the <strong>determinant</strong>.</p>
+<ul>
+<li><strong>Trivial:</strong> Y is a part of X, such as AB → A
+(Programmer 2013).</li>
+<li><strong>Partial:</strong> a part of the key determines a non-key
+attribute.</li>
+<li><strong>Transitive:</strong> X → Y → Z, where Y is not a key.</li>
+<li>An FD comes from the <strong>meaning</strong> of the data. The
+present rows can disprove it, never prove it.</li>
+</ul>
+<h3 id="rules-armstrong">Rules (Armstrong)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Reflexivity</strong></td>
+<td>If Y ⊆ X then X → Y</td>
+</tr>
+<tr>
+<td><strong>Augmentation</strong></td>
+<td>If X → Y then XZ → YZ</td>
+</tr>
+<tr>
+<td><strong>Transitivity</strong></td>
+<td>If X → Y and Y → Z then X → Z</td>
+</tr>
+<tr>
+<td>Union</td>
+<td>X → Y and X → Z give X → YZ</td>
+</tr>
+<tr>
+<td>Decomposition</td>
+<td>X → YZ gives X → Y and X → Z</td>
+</tr>
+<tr>
+<td>Pseudotransitivity</td>
+<td>X → Y and WY → Z give WX → Z</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first three are the axioms. They are <strong>sound</strong>
+(never wrong) and <strong>complete</strong> (find everything).</p>
+<p><em>ACP 2014:</em> A → B and DB → C. Then <strong>DA → C</strong>, by
+pseudotransitivity.</p>
+<blockquote class="warn">
+<p><strong>⚠️ You may split the right side, never the left</strong>
+(roll, subject) → marks does <strong>not</strong> give roll → marks.</p>
+</blockquote>
+<h2 id="step-1-closure">Step 1: closure</h2>
+<p>X⁺ is everything that X determines. Start with X, and keep adding
+right sides whose left side you already have.</p>
+<p><em>R(A, B, C, D, E), A → B, B → C, CD → E. Find AD⁺.</em></p>
+<ol type="1">
+<li>AD</li>
+<li>A → B: ABD</li>
+<li>B → C: ABCD</li>
+<li>CD → E: <strong>ABCDE</strong>, so AD is a super key.</li>
+</ol>
+<p><strong>Does X → Y follow?</strong> Look whether Y is inside X⁺.</p>
+<h2 id="step-2-candidate-keys">Step 2: candidate keys</h2>
+<figure><img src="diagrams/find-key.svg" alt="Three groups of attributes tell where to look for a key"><figcaption>Three groups of attributes tell where to look for a key</figcaption></figure>
+<ol type="1">
+<li>Attributes on <strong>no right side</strong> are in
+<strong>every</strong> key.</li>
+<li>Take their closure. If it is everything, it is the
+<strong>only</strong> key.</li>
+<li>If not, add the other attributes one at a time, skipping those that
+appear only on right sides.</li>
+<li>Each result must be <strong>minimal</strong>.</li>
+</ol>
+<p><em>R(A, B, C, D), A → B, C → D</em> (ACP 2024): A and C are on no
+right side. AC⁺ = ABCD. The key is <strong>AC</strong>.</p>
+<p><em>R(A..F), C → F, E → A, EC → D, A → B</em> (Programmer 2013): C
+and E are on no right side. EC⁺ = ECFADB, everything. The key is
+<strong>EC</strong>.</p>
+<p><em>R(A, B, C, D), AB → C, C → D, D → A</em>: B is in every key. B⁺ =
+B. Add A, C, D in turn: <strong>AB, BC and BD</strong> are all keys.</p>
+<p><strong>Prime</strong> attributes are those in <strong>some</strong>
+candidate key.</p>
+<h2 id="step-3-the-normal-forms">Step 3: the normal forms</h2>
+<figure><img src="diagrams/normal-forms.svg" alt="Each normal form removes one more kind of dependency"><figcaption>Each normal form removes one more kind of dependency</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1NF</strong></td>
+<td>Atomic values, no repeating groups</td>
+</tr>
+<tr>
+<td><strong>2NF</strong></td>
+<td>No non-prime attribute depends on a <strong>part</strong> of a
+key</td>
+</tr>
+<tr>
+<td><strong>3NF</strong></td>
+<td>For X → A: X is a super key <strong>or</strong> A is prime</td>
+</tr>
+<tr>
+<td><strong>BCNF</strong></td>
+<td>For X → A: X is a super key</td>
+</tr>
+<tr>
+<td><strong>4NF</strong></td>
+<td>The same for multivalued dependencies</td>
+</tr>
+<tr>
+<td><strong>5NF</strong> (PJNF)</td>
+<td>No join dependency except those from keys</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="how-to-find-the-highest-form">How to find the highest form</h3>
+<p>First find <strong>all</strong> candidate keys. Then test each FD X →
+A:</p>
+<ol type="1">
+<li>X is a super key: no problem.</li>
+<li>X is not a super key, A is <strong>prime</strong>: stops at
+<strong>3NF</strong>.</li>
+<li>X is not a super key, A is non-prime, X is <strong>not</strong> a
+part of a key: stops at <strong>2NF</strong>.</li>
+<li>X is a <strong>part of a key</strong>, A is non-prime: only
+<strong>1NF</strong>.</li>
+</ol>
+<p>The worst FD decides.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Example</th>
+<th>Key</th>
+<th>Worst FD</th>
+<th>Form</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AB → C, B → D</td>
+<td>AB</td>
+<td>B → D, partial</td>
+<td><strong>1NF</strong></td>
+</tr>
+<tr>
+<td>A → B, B → C, C → D (Programmer 2024)</td>
+<td>A</td>
+<td>B → C, transitive</td>
+<td><strong>2NF</strong>, not BCNF</td>
+</tr>
+<tr>
+<td>AB → C, C → B</td>
+<td>AB, AC</td>
+<td>C → B, B is prime</td>
+<td><strong>3NF</strong></td>
+</tr>
+<tr>
+<td>A → BCD, B → A</td>
+<td>A, B</td>
+<td>none</td>
+<td><strong>BCNF</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Programmer 2024, worked:</strong> S(S1, S2, S3, E1, E2) with
+S1 → S2 S3; E1 S3 S2 → S1; E2 → S3 S2 E1.</p>
+<ol type="1">
+<li>E2 is on no right side. E2⁺ = E2, S3, S2, E1, then S1: everything.
+The only key is <strong>E2</strong>.</li>
+<li>The key has one attribute, so there is no partial dependency: 2NF
+holds.</li>
+<li>S1 → S2: S1 is not a super key and S2 is non-prime. 3NF fails.</li>
+<li>Answer: <strong>2NF</strong>.</li>
+</ol>
+<blockquote class="beyond">
+<p><strong>➕ Quick facts</strong></p>
+<ul>
+<li>All candidate keys have <strong>one</strong> attribute: at least
+<strong>2NF</strong>, and then 3NF and BCNF are the same.</li>
+<li><strong>All</strong> attributes prime: at least
+<strong>3NF</strong>.</li>
+<li><strong>Two</strong> attributes in the table: always
+<strong>BCNF</strong>.</li>
+<li>3NF but not BCNF: there are <strong>overlapping</strong> candidate
+keys.</li>
+<li>3NF with only one candidate key: also BCNF.</li>
+<li>S → T → U → V → S, a <strong>circle</strong>: every attribute is a
+key, so every part of any split is in BCNF, and so in 2NF and 3NF
+(Programmer 2013).</li>
+</ul>
+</blockquote>
+<p>We tested these five facts on 6,000 random cases.</p>
+<h3 id="3nf-or-bcnf">3NF or BCNF?</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>3NF</th>
+<th>BCNF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Redundancy from FDs</td>
+<td>A little may stay</td>
+<td><strong>None</strong></td>
+</tr>
+<tr>
+<td>Lossless split exists</td>
+<td>Always</td>
+<td>Always</td>
+</tr>
+<tr>
+<td>Dependency-preserving split</td>
+<td><strong>Always</strong></td>
+<td><strong>Not always</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>3NF is usually <strong>adequate</strong> for design (Programmer
+2013). It may still have redundancy, from FDs whose right side is
+<strong>prime</strong>. The goal of BCNF is to remove redundancy caused
+by <strong>functional dependencies</strong> (ACP 2024).</p>
+<h2 id="step-4-test-a-decomposition">Step 4: test a decomposition</h2>
+<figure><img src="diagrams/lossless.svg" alt="The common attributes decide whether a split is lossless"><figcaption>The common attributes decide whether a split is lossless</figcaption></figure>
+<p><strong>Lossless</strong> (for two parts): the <strong>common
+attributes</strong> must be a super key of R1 or of R2.</p>
+<p><strong>Dependency preserving:</strong> every FD can be checked
+inside one part, or follows from those that can.</p>
+<p><em>R(A, B, C, D), A → B, C → D, split into AB and CD</em> (ACP 2014
+and Programmer 2024):</p>
+<ul>
+<li>Common attributes: none. The join is a product, so it is
+<strong>lossy</strong>.</li>
+<li>A → B is in the first part and C → D in the second:
+<strong>preserved</strong>.</li>
+<li>Answer: <strong>dependency preserving but not
+lossless</strong>.</li>
+<li>Adding a third table AC, the key, makes it lossless.</li>
+</ul>
+<p><em>R(A, B, C), AB → C, C → B, split into AC and BC:</em> C → B makes
+it lossless. AB → C is in no single part, so it is <strong>not
+preserved</strong>.</p>
+<p>A lossy join gives <strong>more</strong> rows, not fewer. The extra
+ones are <strong>spurious</strong>.</p>
+<h2 id="step-5-make-the-tables">Step 5: make the tables</h2>
+<p><em>ORDERLINE(order_no, item_no, item_name, qty), item_no →
+item_name:</em> take the bad FD out into its own table and leave its
+left side behind.</p>
+<ul>
+<li>(item_no, item_name)</li>
+<li>(order_no, item_no, qty)</li>
+</ul>
+<p><em>STUDENT(roll, name, course_no, max_marks, year, address)</em>
+(Programmer 2011) needs <strong>three</strong> tables:</p>
+<ul>
+<li>student(roll, name, year, address)</li>
+<li>course(course_no, max_marks)</li>
+<li>takes(roll, course_no): without it, nobody knows who takes
+what.</li>
+</ul>
+<p><strong>From 3NF to BCNF</strong> (Programmer 2011): the attributes
+of the overlapping composite keys that depend on each other go to a
+<strong>separate relation</strong>. For X → Y with X not a super key,
+make (X, Y), and drop Y from the old table.</p>
+<h3 id="3nf-by-synthesis">3NF by synthesis</h3>
+<ol type="1">
+<li>Find a <strong>minimal cover</strong>.</li>
+<li>Make one table for each left side.</li>
+<li>If no table contains a candidate key, add one that does.</li>
+</ol>
+<h2 id="minimal-canonical-cover">Minimal (canonical) cover</h2>
+<ol type="1">
+<li>Put one attribute on each right side.</li>
+<li>Remove extra attributes on the left. In A → B, AB → C, the B is
+extra, so write A → C.</li>
+<li>Remove FDs that follow from the others.</li>
+<li>Join FDs with the same left side.</li>
+</ol>
+<p><em>P → QR, Q → R, R → S, PR → S:</em> P → R follows from P → Q → R.
+PR → S follows from R → S. Left: <strong>P → Q, Q → R, R →
+S</strong>.</p>
+<p>A set may have <strong>more than one</strong> minimal cover.</p>
+<h2 id="4nf-and-5nf">4NF and 5NF</h2>
+<p>EMP(name, project, hobby): 3 projects and 4 hobbies that have nothing
+to do with each other need 3 × 4 = <strong>12</strong> rows. There is no
+FD, so the table is in BCNF, but not in 4NF.</p>
+<ul>
+<li>4NF is needed when a composite key holds <strong>independent
+multivalued facts</strong> (Programmer 2011).</li>
+<li><strong>MVD</strong> X →→ Y: the set of Y values for an X does not
+depend on the rest.</li>
+<li>If X →→ Y then X →→ Z also (the rest). Every FD is also an MVD.</li>
+<li>Split into (name, project) and (name, hobby): 3 + 4 =
+<strong>7</strong> rows.</li>
+<li><strong>5NF</strong> deals with join dependencies, when only three
+or more parts together can rebuild the table.</li>
+</ul>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fully dependent on the key</td>
+<td>2NF</td>
+</tr>
+<tr>
+<td>No transitive dependency</td>
+<td>3NF</td>
+</tr>
+<tr>
+<td>Every determinant is a key</td>
+<td>BCNF</td>
+</tr>
+<tr>
+<td>Multivalued, join dependency</td>
+<td>4NF, 5NF</td>
+</tr>
+<tr>
+<td>New course cannot be stored</td>
+<td>Insertion anomaly</td>
+</tr>
+<tr>
+<td>Lossless but may lose FDs</td>
+<td>BCNF</td>
+</tr>
+<tr>
+<td>3NF adequate?</td>
+<td>Yes, for most designs</td>
+</tr>
+<tr>
+<td>A → B, C → D into AB, CD</td>
+<td>Preserving, not lossless</td>
+</tr>
+<tr>
+<td>Trivial X → Y</td>
+<td>Y ⊆ X</td>
+</tr>
+<tr>
+<td>Not a normalisation rule</td>
+<td>Moving non-numeric fields to another table</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Closure first, then keys, then the form. Do not guess the form
+before all keys are known.</li>
+<li>On no right side means in every key.</li>
+<li>Common attributes must be a key of one part for a lossless
+split.</li>
+<li>3NF can always be lossless and preserving. BCNF promises only
+lossless.</li>
+</ul>
+</div>

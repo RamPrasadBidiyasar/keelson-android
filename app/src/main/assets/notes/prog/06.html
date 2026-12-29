@@ -1,0 +1,318 @@
+<div class="chap-head"><div class="chap-num">06</div><div><div class="chap-kicker">Chapter 6</div><h1>Files, streams and console</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> A <strong>stream</strong>
+carries data from a source to a destination. Names with
+<strong>Stream</strong> carry bytes, names with <strong>Reader</strong>
+or <strong>Writer</strong> carry characters.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 6 questions, <strong>4 of them in
+Programmer 2024</strong>. They ask for the right class or the right
+method name.</p>
+<h2 id="two-families">Two families</h2>
+<figure><img src="diagrams/streams.svg" alt="Byte streams and character streams"><figcaption>Byte streams and character streams</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Byte streams</th>
+<th>Character streams</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit</td>
+<td>8-bit byte</td>
+<td>16-bit Unicode character</td>
+</tr>
+<tr>
+<td>Top classes</td>
+<td>InputStream, OutputStream</td>
+<td>Reader, Writer</td>
+</tr>
+<tr>
+<td>For</td>
+<td>pictures, sound, any file</td>
+<td>text</td>
+</tr>
+<tr>
+<td>File classes</td>
+<td>FileInputStream, FileOutputStream</td>
+<td>FileReader, FileWriter</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>All of them stand in <strong>java.io</strong>. They are abstract at
+the top.</li>
+<li><strong>InputStreamReader</strong> is the bridge from bytes to
+characters.</li>
+<li><strong>Buffered…</strong> reads or writes large blocks, so it is
+faster. BufferedReader adds <strong>readLine()</strong>.</li>
+</ul>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: how the end is shown</strong> <code>read()</code>
+returns <strong>-1</strong>. <code>readLine()</code> returns
+<strong>null</strong>. DataInputStream throws
+<strong>EOFException</strong>.</p>
+</blockquote>
+<h2 id="the-class-file">The class File</h2>
+<p><strong>The class responsible for handling files is
+<code>File</code></strong> (Programmer 2024). It stands for a
+<strong>path</strong>, not for the content.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exists()</code>, <code>isFile()</code>,
+<code>isDirectory()</code></td>
+<td>true or false</td>
+</tr>
+<tr>
+<td><code>length()</code></td>
+<td>size in bytes, 0 if missing</td>
+</tr>
+<tr>
+<td><code>createNewFile()</code></td>
+<td>makes an empty file, false if it exists</td>
+</tr>
+<tr>
+<td><code>mkdir()</code>, <code>mkdirs()</code></td>
+<td>one folder, or with its parents</td>
+</tr>
+<tr>
+<td><code>delete()</code>, <code>renameTo()</code>,
+<code>list()</code></td>
+<td>as the names say</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>new File("a.txt")</code> creates <strong>nothing</strong> on
+the disk.</p>
+<h2 id="write-and-read-text">Write and read text</h2>
+<pre><code>FileWriter w = new FileWriter(&quot;a.txt&quot;);
+w.write(&quot;Hello&quot;);
+w.close();
+
+BufferedReader r =
+    new BufferedReader(new FileReader(&quot;a.txt&quot;));
+String s;
+while ((s = r.readLine()) != null)
+  System.out.println(s);
+r.close();</code></pre>
+<ul>
+<li><strong>Close the writer: <code>fileWriter.close();</code></strong>
+(Programmer 2024). File itself has no close().</li>
+<li><code>new FileWriter("a.txt")</code> <strong>empties</strong> the
+file. <code>new FileWriter("a.txt", true)</code>
+<strong>appends</strong>.</li>
+<li>Without close() or flush() the text may stay in the buffer and be
+lost.</li>
+<li>A missing file for reading: <strong>FileNotFoundException</strong>.
+It is checked, like every IOException.</li>
+</ul>
+<p><strong>Better, since Java 7:</strong> the file is closed by
+itself.</p>
+<pre><code>try (FileWriter w = new FileWriter(&quot;a.txt&quot;)) {
+  w.write(&quot;Hello&quot;);
+}</code></pre>
+<h2 id="binary-values">Binary values</h2>
+<p><strong>DataOutputStream has methods for the binary form of primitive
+values</strong> (Programmer 2013): writeInt, writeDouble,
+writeBoolean.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Value 123456</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FileWriter, as text</td>
+<td>6 bytes</td>
+</tr>
+<tr>
+<td>DataOutputStream.writeInt</td>
+<td>always 4 bytes</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Note:</em> ObjectOutputStream has these methods too, but the key
+names DataOutputStream.</p>
+<p><strong>RandomAccessFile</strong> can jump to any byte with
+<code>seek(position)</code>. Modes: "r" and "rw".</p>
+<h2 id="objects-serialisation">Objects: serialisation</h2>
+<figure><img src="diagrams/serial.svg" alt="An object becomes bytes and comes back"><figcaption>An object becomes bytes and comes back</figcaption></figure>
+<ul>
+<li><strong>ObjectOutputStream</strong> writes with writeObject().
+<strong>ObjectInputStream deserialises primitive data and
+objects</strong> (Programmer 2024) with readObject().</li>
+<li>The class must implement <strong>Serializable</strong>. This
+interface has <strong>no methods</strong> (Programmer 2013). It is a
+<strong>marker interface</strong>.</li>
+<li><strong>transient</strong> and <strong>static</strong> fields are
+not written. A transient int comes back as 0, a reference as null.</li>
+<li>The constructor of the class is <strong>not</strong> called when the
+object is read.</li>
+<li>readObject() returns Object, so a cast is needed.</li>
+</ul>
+<blockquote class="warn">
+<p><strong>⚠️ Trap</strong> A class without Serializable compiles. The
+mistake shows at run time:
+<strong>NotSerializableException</strong>.</p>
+</blockquote>
+<h2 id="console">Console</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System.in</td>
+<td>InputStream</td>
+</tr>
+<tr>
+<td>System.out, System.err</td>
+<td>PrintStream</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Read a whole number</strong> (Programmer 2024):</p>
+<pre><code>Scanner sc = new Scanner(System.in);
+int num = sc.nextInt();</code></pre>
+<p>There is no readInt, getInt or inputInt in Scanner. Scanner stands in
+<strong>java.util</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Reads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>next()</code></td>
+<td>up to the next space</td>
+</tr>
+<tr>
+<td><code>nextLine()</code></td>
+<td>the whole line</td>
+</tr>
+<tr>
+<td><code>nextInt()</code>, <code>nextDouble()</code></td>
+<td>a number</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="warn">
+<p><strong>⚠️ Trap</strong> After <code>nextInt()</code> the line end is
+still waiting. A following <code>nextLine()</code> returns an
+<strong>empty</strong> text.</p>
+</blockquote>
+<p><strong>The older way:</strong>
+<code>new BufferedReader(new InputStreamReader(System.in))</code>.
+readLine() gives a String, so use Integer.parseInt().</p>
+<h2 id="formatted-output">Formatted output</h2>
+<p><code>System.out.printf(format, values)</code> prints.
+<code>String.format</code> only returns the text.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Value</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%.2f</code></td>
+<td>3.14159</td>
+<td><code>3.14</code></td>
+</tr>
+<tr>
+<td><code>[%5d]</code></td>
+<td>42</td>
+<td><code>[   42]</code></td>
+</tr>
+<tr>
+<td><code>[%-5d]</code></td>
+<td>42</td>
+<td><code>[42   ]</code></td>
+</tr>
+<tr>
+<td><code>[%05d]</code></td>
+<td>42</td>
+<td><code>[00042]</code></td>
+</tr>
+<tr>
+<td><code>%x</code>, <code>%o</code></td>
+<td>26</td>
+<td><code>1a</code>, <code>32</code></td>
+</tr>
+<tr>
+<td><code>%d%%</code></td>
+<td>75</td>
+<td><code>75%</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>%s</code> text, <code>%c</code> character, <code>%b</code>
+truth value, <code>%n</code> new line. <code>%d</code> with 3.5
+compiles, but throws an exception.</p>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Class for handling files</td>
+<td>File</td>
+</tr>
+<tr>
+<td>Close after writing</td>
+<td>fileWriter.close()</td>
+</tr>
+<tr>
+<td>Deserialise objects</td>
+<td>ObjectInputStream</td>
+</tr>
+<tr>
+<td>Binary primitive values</td>
+<td>DataOutputStream</td>
+</tr>
+<tr>
+<td>Methods in Serializable</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Read an int</td>
+<td>sc.nextInt()</td>
+</tr>
+<tr>
+<td>Append to a file</td>
+<td>new FileWriter(name, true)</td>
+</tr>
+<tr>
+<td>Left out of serialisation</td>
+<td>transient, static</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Stream means bytes, Reader and Writer mean characters.</li>
+<li>File is only a path. Close the stream.</li>
+<li>read gives -1, readLine gives null.</li>
+<li>Serializable is empty, and transient fields are skipped.</li>
+</ul>
+</div>

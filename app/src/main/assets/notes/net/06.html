@@ -1,0 +1,447 @@
+<div class="chap-head"><div class="chap-num">06</div><div><div class="chap-kicker">Chapter 6</div><h1>IP: addresses, subnets, headers and helpers</h1></div></div><blockquote class="idea">
+<p><strong>💡 The idea in one line</strong> IP carries packets from host
+to host. An address has a <strong>network part</strong> and a
+<strong>host part</strong>, and the <strong>mask</strong> shows where
+they meet.</p>
+</blockquote>
+<p><strong>In past papers:</strong> 52 questions, the <strong>most of
+all network topics</strong>, with <strong>9 in Programmer 2024</strong>.
+Favourites: subnet masks, hosts per subnet, network address, ARP, ICMP,
+header field sizes.</p>
+<h2 id="ipv4-addresses">IPv4 addresses</h2>
+<p><strong>32 bits = 4 bytes</strong> in decimal. Two parts:
+<strong>network and host</strong> (ACP 2011).</p>
+<figure><img src="diagrams/ip-classes.svg" alt="The five classes"><figcaption>The five classes</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Default mask</th>
+<th>Networks</th>
+<th>Hosts in each</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td><strong>255.0.0.0</strong></td>
+<td>126 usable, <strong>the fewest</strong></td>
+<td>2²⁴ − 2</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>255.255.0.0</td>
+<td>2¹⁴</td>
+<td>65,534</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>255.255.255.0</td>
+<td>2²¹</td>
+<td><strong>254</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>ACP 2014:</em> 191.1.2.3 is <strong>class B</strong>.</p>
+<h3 id="special-addresses">Special addresses</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Address</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>host bits all <strong>0</strong></td>
+<td>the network itself</td>
+</tr>
+<tr>
+<td>host bits all <strong>1</strong></td>
+<td><strong>broadcast</strong> in this network (Programmer 2013)</td>
+</tr>
+<tr>
+<td>255.255.255.255</td>
+<td>broadcast in the <strong>own</strong> network, not routed</td>
+</tr>
+<tr>
+<td>0.0.0.0</td>
+<td>"I do not know my address yet"</td>
+</tr>
+<tr>
+<td><strong>127.0.0.1</strong></td>
+<td><strong>loopback</strong>, localhost (Programmer 2013)</td>
+</tr>
+<tr>
+<td>169.254.x.x</td>
+<td>chosen by the host itself, no DHCP answer</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Private (never routed in the Internet):</strong></p>
+<ul>
+<li>10.0.0.0/8</li>
+<li><strong>172.16.0.0/12: 172.16 to 172.31</strong></li>
+<li>192.168.0.0/16</li>
+</ul>
+<p><em>Programmer 2013:</em> 172.17.225.125 is <strong>private</strong>.
+172.32.x.x would be public.</p>
+<h2 id="subnetting">Subnetting</h2>
+<p>Borrow bits from the <strong>host part</strong>. Every address needs
+a <strong>mask</strong> (ACP 2011).</p>
+<ul>
+<li><strong>s borrowed bits: 2^s subnets</strong></li>
+<li><strong>h host bits left: 2^h − 2 hosts</strong></li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Prefix</th>
+<th>Last mask byte</th>
+<th style="text-align: right;">Step</th>
+<th style="text-align: right;">Hosts (in a /24)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/25</td>
+<td>128</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">126</td>
+</tr>
+<tr>
+<td>/26</td>
+<td><strong>192</strong></td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;"><strong>62</strong></td>
+</tr>
+<tr>
+<td>/27</td>
+<td>224</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td>/28</td>
+<td><strong>240</strong></td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<td>/29</td>
+<td>248</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>/30</td>
+<td>252</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Learn the mask bytes: <strong>128, 192, 224, 240, 248, 252, 254,
+255</strong>. The same bytes in the third place give 256 times the
+size.</p>
+<h3 id="type-1-find-the-network-address">Type 1: find the network
+address</h3>
+<p>Address <strong>AND</strong> mask. Quick way: <strong>step = 256 −
+mask byte</strong>, go down to the nearest multiple.</p>
+<figure><img src="diagrams/subnet-steps.svg" alt="Programmer 2024: the network address is 172.16.123.208"><figcaption>Programmer 2024: the network address is 172.16.123.208</figcaption></figure>
+<p><em>ACP 2024:</em> first address of the block with 205.16.37.39/28:
+step 16, 39 → <strong>205.16.37.32</strong>.</p>
+<h3 id="type-2-hosts-per-subnet">Type 2: hosts per subnet</h3>
+<p><em>Programmer 2024:</em> mask 255.255.248.0 = /21, 11 host bits: 2¹¹
+− 2 = <strong>2,046</strong>.</p>
+<p><em>Programmer 2013:</em> 255.255.255.192: 2⁶ − 2 =
+<strong>62</strong>.</p>
+<h3 id="type-3-which-mask">Type 3: which mask?</h3>
+<p><em>For a number of subnets (Programmer 2013 and 2024):</em> class B,
+64 departments. 2⁶ = 64: 6 bits. /22 =
+<strong>255.255.252.0</strong>.</p>
+<p><em>For a number of hosts (Programmer 2013):</em> 131.107.0.0, 600
+hosts, most subnets. 2¹⁰ − 2 = 1,022 ≥ 600: 10 host bits. /22 =
+<strong>255.255.252.0</strong>.</p>
+<p><em>Number of subnets (ACP 2011):</em> 10.0.0.0 with 255.255.224.0 =
+/19: 19 − 8 = 11 bits: <strong>2,048</strong>.</p>
+<blockquote class="warn">
+<p><strong>⚠️ Trap: minus 2 or not?</strong> Hosts: always − 2. Subnets:
+today <strong>all</strong> are used. Programmer 2011 used the old rule:
+6 bits, <strong>62 subnets, 1,022 hosts</strong>.</p>
+</blockquote>
+<h3 id="type-4-same-network">Type 4: same network?</h3>
+<p>Both addresses AND the mask must give the same.</p>
+<p><em>Programmer 2011:</em> 10.105.1.113 and 10.105.1.91. With
+255.255.255.<strong>224</strong>: 96 and 64:
+<strong>different</strong>.</p>
+<p><em>Programmer 2011:</em> C1 = 203.197.2.53 with /17, C2 =
+203.197.75.201 with /18. C1 finds 203.197.0.0 for both. C2 finds 64.0
+for itself and 0.0 for C1. So <strong>C1 thinks they are together, C2
+does not</strong>.</p>
+<p><strong>VLSM:</strong> masks of different length in one network.
+Largest subnet first.</p>
+<h2 id="cidr">CIDR</h2>
+<p><strong>Classless Inter-Domain Routing</strong> (ACP 2024).
+<strong>/24 = 24 bits for the network</strong> (Programmer 2024).</p>
+<ul>
+<li>Number of addresses: a <strong>power of 2</strong> (Programmer
+2013).</li>
+<li>The first address is divisible by the size of the block.</li>
+<li><strong>Supernetting:</strong> join neighbours, the mask gets
+<strong>shorter</strong>, routing tables get smaller. 192.168.8.0/24 to
+192.168.11.0/24 = 192.168.8.0/<strong>22</strong>.</li>
+<li>Mask 255.255.248.0: the router looks at <strong>21 bits</strong>
+(ACP 2011).</li>
+<li><strong>Longest prefix match:</strong> of all fitting entries, the
+longest prefix wins. 0.0.0.0/0 is the default route.</li>
+</ul>
+<h2 id="the-ipv4-header">The IPv4 header</h2>
+<figure><img src="diagrams/ipv4-header.svg" alt="Fields and their sizes"><figcaption>Fields and their sizes</figcaption></figure>
+<ul>
+<li><strong>Total length: 16 bits</strong> (Programmer 2024): at most
+65,535 bytes. <strong>Fragment offset: 13 bits</strong> (Programmer
+2024).</li>
+<li><strong>HLEN</strong> counts words of 4 bytes: 5 = 20 bytes.</li>
+<li><strong>TTL:</strong> each router takes 1 away, at 0 the packet is
+dropped. It <strong>prevents looping</strong> (ACP 2014, Programmer
+2011).</li>
+<li><strong>Protocol:</strong> 1 ICMP, 6 TCP, 17 UDP, 89 OSPF.</li>
+<li>The checksum covers <strong>only the header</strong> and is computed
+again at each router.</li>
+</ul>
+<p>IP is <strong>best effort</strong>: no guarantee, no order. Packets
+of one session may take <strong>different paths with TCP and with
+UDP</strong> (Programmer 2011). One computer may have several
+addresses.</p>
+<p><em>Programmer 2011</em> asked for the <strong>false</strong>
+statement about IP. Two are false: "a packet is
+<strong>forwarded</strong> when its hops are used up" (it is
+<strong>discarded</strong>), and "the source <strong>cannot</strong> set
+the route" (<strong>source routing</strong> can). There is no official
+key.</p>
+<h3 id="fragmentation">Fragmentation</h3>
+<p>It uses the <strong>more fragments</strong> flag and the
+<strong>fragment offset</strong> (Programmer 2024). The
+<strong>destination</strong> puts the pieces together.</p>
+<figure><img src="diagrams/fragments.svg" alt="4,000 bytes over an MTU of 1,500"><figcaption>4,000 bytes over an MTU of 1,500</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>MF</th>
+<th>Offset</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Middle</td>
+<td>1</td>
+<td>&gt; 0</td>
+</tr>
+<tr>
+<td>Last</td>
+<td><strong>0</strong></td>
+<td>&gt; 0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>DF = 1:</strong> do not fragment; if too long, drop and
+report. One lost fragment loses the whole datagram.</p>
+<h2 id="the-helpers">The helpers</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>From</th>
+<th>To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ARP</strong></td>
+<td>IP address</td>
+<td><strong>MAC address</strong></td>
+</tr>
+<tr>
+<td><strong>RARP</strong></td>
+<td>MAC address</td>
+<td><strong>IP address</strong></td>
+</tr>
+<tr>
+<td><strong>DHCP</strong></td>
+<td></td>
+<td>gives IP address, mask, gateway</td>
+</tr>
+<tr>
+<td><strong>NAT</strong></td>
+<td>private address</td>
+<td>global address</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ARP</strong> (asked in 2011, 2013 and 2024): request by
+<strong>broadcast</strong>, reply by <strong>unicast</strong>. For
+another network the host asks for the MAC address of its
+<strong>router</strong>.</p>
+<p><strong>ICMP</strong> is a <strong>network layer</strong> protocol
+(Programmer 2024) for <strong>error and control messages</strong>
+(Programmer 2013).</p>
+<ul>
+<li><strong>Ping = Packet InterNet Groper</strong> (ACP 2011): echo
+request, echo reply.</li>
+<li>Traceroute uses TTL 1, 2, 3 and "time exceeded".</li>
+<li><strong>No</strong> error message for: an ICMP error, a fragment
+after the first, a multicast (Programmer 2013: "none").</li>
+</ul>
+<p><strong>Addresses are given manually or automatically</strong> (ACP
+2011). By hand for <strong>servers, printers, routers</strong>. DHCP:
+<strong>D</strong>iscover, <strong>O</strong>ffer,
+<strong>R</strong>equest, <strong>A</strong>cknowledge; UDP 67 and
+68.</p>
+<p><strong>NAT:</strong> private addresses inside, a few global ones
+outside (Programmer 2013). It changes the <strong>IP address of the
+sender</strong> (ACP 2011). With ports (PAT), many hosts share one
+address.</p>
+<figure><img src="diagrams/nat.svg" alt="NAT with ports"><figcaption>NAT with ports</figcaption></figure>
+<h2 id="ipv6">IPv6</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>IPv4</th>
+<th>IPv6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Address</td>
+<td>32 bits</td>
+<td><strong>128 bits</strong></td>
+</tr>
+<tr>
+<td>Header</td>
+<td>20 to 60 bytes</td>
+<td><strong>40 bytes, fixed</strong></td>
+</tr>
+<tr>
+<td>Checksum</td>
+<td>yes</td>
+<td><strong>no</strong></td>
+</tr>
+<tr>
+<td>Fragmentation</td>
+<td>routers too</td>
+<td><strong>only the source</strong></td>
+</tr>
+<tr>
+<td>Hop counter</td>
+<td>TTL</td>
+<td>hop limit</td>
+</tr>
+<tr>
+<td>Broadcast</td>
+<td>yes</td>
+<td><strong>no</strong>; multicast and <strong>anycast</strong></td>
+</tr>
+<tr>
+<td>Options</td>
+<td>in the header</td>
+<td>extension headers</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>8 groups of 4 hexadecimal digits. Drop leading zeros. One run of
+zero groups becomes <strong>::</strong>, once only.</li>
+<li>::1 loopback, fe80::/10 link-local, fc00::/7 unique local, ff00::/8
+multicast.</li>
+<li>Living together: <strong>dual stack</strong>,
+<strong>tunnelling</strong>, header translation.</li>
+</ul>
+<p><em>ACP 2011:</em> 10.25.135.123 in hexadecimal is 0A19:877B. No
+option was right, so the question was cancelled.</p>
+<h2 id="one-page-revision">One-page revision</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Asked</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IPv4, IPv6 size</td>
+<td>32 bits, 128 bits</td>
+</tr>
+<tr>
+<td>Class with 254 hosts</td>
+<td>C</td>
+</tr>
+<tr>
+<td>Loopback</td>
+<td>127.0.0.1</td>
+</tr>
+<tr>
+<td>Broadcast</td>
+<td>Host bits all 1</td>
+</tr>
+<tr>
+<td>64 subnets in class B</td>
+<td>255.255.252.0</td>
+</tr>
+<tr>
+<td>Hosts with 255.255.248.0</td>
+<td>2,046</td>
+</tr>
+<tr>
+<td>Hosts with 255.255.255.192</td>
+<td>62</td>
+</tr>
+<tr>
+<td>172.16.123.213/28</td>
+<td>Network 172.16.123.208</td>
+</tr>
+<tr>
+<td>Total length, offset</td>
+<td>16 bits, 13 bits</td>
+</tr>
+<tr>
+<td>Need for TTL</td>
+<td>Prevents looping</td>
+</tr>
+<tr>
+<td>IP to MAC</td>
+<td>ARP</td>
+</tr>
+<tr>
+<td>MAC to IP</td>
+<td>RARP</td>
+</tr>
+<tr>
+<td>Errors and control</td>
+<td>ICMP, network layer</td>
+</tr>
+<tr>
+<td>Private to global</td>
+<td>NAT</td>
+</tr>
+<tr>
+<td>/24</td>
+<td>24 network bits</td>
+</tr>
+</tbody>
+</table></div>
+<div class="takeaways"><h3>Remember</h3><ul>
+<li>Step = 256 − mask byte. The network address is the multiple just
+below.</li>
+<li>Hosts: 2^h − 2. Subnets: 2^s.</li>
+<li>Offset × 8 = first data byte of the fragment.</li>
+<li>ARP finds the MAC address, DNS finds the IP address.</li>
+</ul>
+</div>
