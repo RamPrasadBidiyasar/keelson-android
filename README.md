@@ -6,6 +6,18 @@ Notes, practice, revision cards and timed tests. Plain Android framework Java bu
 It started as a copy of `../bstc-android` and is separate from it: own package (`com.keelson.app`), signing key and
 saved data. Nothing here changes the CET or BSTC apps.
 
+## Screenshots
+
+| Today | Subject | Practice | Notes |
+| --- | --- | --- | --- |
+| <img src="docs/screenshots/home.webp" width="200" alt="Today: exam countdown, daily goal and what to study next"> | <img src="docs/screenshots/topic.webp" width="200" alt="Topics of one subject and the ways to practise"> | <img src="docs/screenshots/answer.webp" width="200" alt="A practice question with its explanation"> | <img src="docs/screenshots/reader.webp" width="200" alt="A chapter of the notes"> |
+
+| Tests | Result | Revision | Progress |
+| --- | --- | --- | --- |
+| <img src="docs/screenshots/mocks.webp" width="200" alt="List of mock tests"> | <img src="docs/screenshots/analysis.webp" width="200" alt="Result and analysis of a mock test"> | <img src="docs/screenshots/revision.webp" width="200" alt="Past mistakes and flashcards"> | <img src="docs/screenshots/progress.webp" width="200" alt="Progress by subject"> |
+
+The progress and scores shown are sample data.
+
 ## Build
 
 ```
